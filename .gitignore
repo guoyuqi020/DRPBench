@@ -13,3 +13,16 @@ __pycache__
 linePairs.pkl
 !Qwen2.5-Coder-Instruct-32B.py
 !Qwen2.5-Coder-Instruct-32B_greedy.py
+*.svg
+sv-backup
+sft_*
+lora_*
+swanlog
+Qwen/
+deagle_logs_old
+multi_file_dataset
+multi_file_logs
+no-race-deagle_logs
+no_prompt_logs
+no-race-logs
+sft-dataset
