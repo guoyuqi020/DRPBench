@@ -2,7 +2,7 @@
 
 DRDBench is a benchmark designed to evaluate the capabilities of Large Language Models (LLMs) in detecting data races in pthread-based programs.
 
-The benchmark consists of 226 programs and 555 annotated data races. Each data race is documented with precise locations, including the variable name and line numbers.
+The benchmark consists of 1,003 programs and 555 annotated data races. Each data race is documented with precise locations, including the variable name and line numbers.
 
 ## Dataset Usage
 To use the benchmark, invoke the `SVBench()` method defined in the `SVBench.py` script.
