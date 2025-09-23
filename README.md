@@ -11,7 +11,7 @@ To use the benchmark, invoke the `SVBench()` method defined in the `SVBench.py` 
 
 ```json
 {
-    "label": 1,
+    "label": 1 (contain race) or 0 (race free),
     "code": "the code of the program",
     "filename": "the filename of the program",
     "race_label": "race location annotations"
