@@ -178,7 +178,7 @@ def dataset_transform(item):
 def getSVBench(sub_category=None, max_tokens=np.inf):
     dataset = getSVBenchDataset(sub_category=sub_category, max_tokens=max_tokens)
     transformed = list(map(dataset_transform, dataset))
-    return list(filter(lambda x: x["label"] == 1, transformed))
+    return transformed
 
 
 def isLocationCorrect(label, prediction):
@@ -223,5 +223,7 @@ def isLocationCorrect(label, prediction):
 # %%
 if __name__ == "__main__":
     ds = getSVBench()
-
+    
+# %%
+        
 # %%
