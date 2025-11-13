@@ -188,7 +188,7 @@ You are an expert at concurrent program design and data race detection. In the f
                             json_response["races"][idx]["lineA"] = int(
                                 json_item["lineA"]
                             )
-                            json_response["races"][idx]["slineB"] = int(
+                            json_response["races"][idx]["lineB"] = int(
                                 json_item["lineB"]
                             )
 

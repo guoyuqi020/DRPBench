@@ -188,7 +188,7 @@ You are an expert at concurrent program design and data race detection. In the f
                             json_response["races"][idx]["lineA"] = int(
                                 json_item["lineA"]
                             )
-                            json_response["races"][idx]["slineB"] = int(
+                            json_response["races"][idx]["lineB"] = int(
                                 json_item["lineB"]
                             )
 
@@ -428,11 +428,12 @@ def getModelData(model, dataset, max_samples=np.inf):
         detected_races_uni,
     )
 
-
+# %%
 if __name__ == "__main__":
     SAMPLES = 1
     pool = multiprocessing.Pool(8)
-    OUTPUT_DIR = "./baseline_qwen2.5-coder-instruct-32B_greedy"
+    MODEL_NAME="qwen2.5-coder-instruct-32B_greedy"
+    OUTPUT_DIR = f"./baseline_{MODEL_NAME}"
     dataset = getSVBench()
     dataset = list(filter(lambda x: x["label"] == 1, dataset))
     l1_predictions = [[] for i in range(SAMPLES)]
@@ -521,7 +522,7 @@ if __name__ == "__main__":
         detected_races_maj,
         detected_races_int,
         detected_races_uni,
-    ) = getModelData("qwen2.5-coder-instruct-32B_greedy", dataset, SAMPLES)
+    ) = getModelData(MODEL_NAME, dataset, SAMPLES)
     print("PassK rate: {}".format(passKRate))
     print("Majority statistics: " + str(majority_eval))
     print("Intersection statistics: " + str(intersection_eval))
