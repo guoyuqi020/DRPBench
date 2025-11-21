@@ -28,7 +28,8 @@ def formatter(code):
     tmpfile = getRandomStr(6) + ".c"
     with open(tmpfile, "w") as f:
         f.write(code)
-    process = check_output(["clang-format", "--style=microsoft", tmpfile], shell=False)
+    process = check_output(
+        ["clang-format", "--style=microsoft", tmpfile], shell=False)
     os.remove(tmpfile)
     return process.decode()
 
@@ -85,7 +86,8 @@ def getDataset(
         with open("{}/c/{}.set".format(ds_path, PROPERTY_SET), mode="r") as f:
             lines = list(
                 filter(
-                    lambda line: False if line.startswith("#") else True, f.readlines()
+                    lambda line: False if line.startswith(
+                        "#") else True, f.readlines()
                 )
             )
             lines = list(map(lambda line: line.strip(), lines))
@@ -134,7 +136,8 @@ def getDataset(
                         )
                     else:
                         if ground_truth == 1:
-                            print(f"WARNING: {race_label_path} does not exist!")
+                            print(
+                                f"WARNING: {race_label_path} does not exist!")
                         raw_data.append(
                             {
                                 "label": 1 if ground_truth else 0,
@@ -176,7 +179,8 @@ def dataset_transform(item):
 
 
 def getSVBench(sub_category=None, max_tokens=np.inf):
-    dataset = getSVBenchDataset(sub_category=sub_category, max_tokens=max_tokens)
+    dataset = getSVBenchDataset(
+        sub_category=sub_category, max_tokens=max_tokens)
     transformed = list(map(dataset_transform, dataset))
     return transformed
 
@@ -186,6 +190,14 @@ def isLocationCorrect(label, prediction):
         prediction = json.loads(prediction.replace("'", '"'))
     label_lineA = label["lineA"]
     label_lineB = label["lineB"]
+    if type(label_lineA) is str:
+        label_lineA = eval(label_lineA)
+    if type(label_lineB) is str:
+        label_lineB = eval(label_lineB)
+    if type(label_lineA) is not list and type(label_lineB) is list:
+        label_lineA = [label_lineA]
+    if type(label_lineB) is not list and type(label_lineA) is list:
+        label_lineB = [label_lineB]
     prediction_lineA = int(prediction["lineA"])
     prediction_lineB = int(prediction["lineB"])
     if (
@@ -220,10 +232,70 @@ def isLocationCorrect(label, prediction):
     return False
 
 
+def isLocationCorrectWild(label, prediction):
+    if type(prediction) is str:
+        prediction = json.loads(prediction.replace("'", '"'))
+    label_fileA = label["fileA"]
+    label_fileB = label["fileB"]
+    label_lineA = label["lineA"]
+    label_lineB = label["lineB"]
+    if type(label_lineA) is str:
+        label_lineA = eval(label_lineA)
+    if type(label_lineB) is str:
+        label_lineB = eval(label_lineB)
+    if type(label_lineA) is not list and type(label_lineB) is list:
+        label_lineA = [label_lineA]
+    if type(label_lineB) is not list and type(label_lineA) is list:
+        label_lineB = [label_lineB]
+    prediction_lineA = int(prediction["lineA"])
+    prediction_lineB = int(prediction["lineB"])
+    prediction_fileA = str(prediction["fileA"])
+    prediction_fileB = str(prediction["fileB"])
+    if (
+        type(label_lineA) is int
+        and type(label_lineB) is int
+        and label_lineA == prediction_lineA
+        and label_lineB == prediction_lineB
+        and label_fileA == prediction_fileA
+        and label_fileB == prediction_fileB
+
+    ):
+        return True
+    if (
+        type(label_lineA) is int
+        and type(label_lineB) is int
+        and label_lineB == prediction_lineA
+        and label_lineA == prediction_lineB
+        and label_fileA == prediction_fileB
+        and label_fileB == prediction_fileA
+    ):
+        return True
+    if (
+        type(label_lineA) is list
+        and type(label_lineB) is list
+        and prediction_lineA in label_lineA
+        and prediction_lineB in label_lineB
+        and label_fileA == prediction_fileA
+        and label_fileB == prediction_fileB
+    ):
+        return True
+    if (
+        type(label_lineA) is list
+        and type(label_lineB) is list
+        and prediction_lineB in label_lineA
+        and prediction_lineA in label_lineB
+        and label_fileA == prediction_fileB
+        and label_fileB == prediction_fileA
+    ):
+        return True
+
+    return False
+
+
 # %%
 if __name__ == "__main__":
     ds = getSVBench()
-    
+
 # %%
-        
+
 # %%

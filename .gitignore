@@ -26,3 +26,16 @@ no-race-deagle_logs
 no_prompt_logs
 no-race-logs
 sft-dataset
+multi_file_dataset_norace
+NoFormatting*
+openhands_*
+WildCode
+WithComment*
+ICLR*
+*.csv
+agent*
+code.c
+*.log
+task.txt
+template
+run_lora.sh
