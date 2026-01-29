@@ -11,8 +11,6 @@ __pycache__
 *.py
 !SVBench.py
 linePairs.pkl
-!Qwen2.5-Coder-Instruct-32B.py
-!Qwen2.5-Coder-Instruct-32B_greedy.py
 *.svg
 sv-backup
 sft_*
@@ -39,3 +37,6 @@ code.c
 task.txt
 template
 run_lora.sh
+!eval-racing.py
+!eval-racefree.py
+!run_openhands.py

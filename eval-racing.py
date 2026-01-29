@@ -96,11 +96,12 @@ You are an expert at concurrent program design and data race detection. In the f
                             "stream": False,
                             "seed": len(cache[str(msg)]) + seed,
                             "timeout": 1200,
-                            "temperature": 0.7,
-                            "top_p": 0.8,
-                            "top_k": 20,
+                            "extra_body":{
+                                "reasoning": {"effort": "high", "enabled": True},
+                            }
+                            
                         },
-                    }
+                    },
                 )
                 for seed in range(samples - len(cache[str(msg)]))
             ]
@@ -239,9 +240,11 @@ You are an expert at concurrent program design and data race detection. In the f
 
 
 def worker(worker_item, output_dir, samples):
-    detector = LLMRaceDetector("Qwen2.5-Coder-Instruct", num_workers=2)
+    detector = LLMRaceDetector("Empty", num_workers=4, peek=True)
     casename = os.path.splitext(worker_item["filename"])[0]
-    save_path = os.path.join(output_dir, casename)
+    save_path = os.path.join(
+        output_dir if worker_item["label"] == 1 else output_dir + "-no-race", casename
+    )
     tries = 0
     while True:
         try:
@@ -269,6 +272,7 @@ def worker(worker_item, output_dir, samples):
         pickle.dump(result, f)
 
     return result, token_usage, worker_item
+
 
 def getPredsandLabels(result, case):
     labels = []
@@ -316,7 +320,7 @@ def getModelData(model, dataset, max_samples=np.inf):
     detected_races_uni = set()
     for case in dataset:
         casename = os.path.splitext(case["filename"])[0]
-        with open(f"baseline_{model}/{casename}/result.pkl", "rb") as f:
+        with open(f"{model}/{casename}/result.pkl", "rb") as f:
             res = pickle.load(f)
         voting_count = dict()
         passK = False
@@ -335,6 +339,7 @@ def getModelData(model, dataset, max_samples=np.inf):
             for item in result["races"]:
                 str_race = json.dumps(
                     {
+                        "shared_variable": item["shared_variable"],
                         "lineA": min(int(item["lineA"]), int(item["lineB"])),
                         "lineB": max(int(item["lineA"]), int(item["lineB"])),
                     }
@@ -428,17 +433,23 @@ def getModelData(model, dataset, max_samples=np.inf):
     )
 
 
-
+# %%
 if __name__ == "__main__":
-    SAMPLES = 5
-    pool = multiprocessing.Pool(8)
-    OUTPUT_DIR = "./baseline_qwen2.5-coder-instruct-32B"
+    SAMPLES = 1
+    pool = multiprocessing.Pool(16)
+    OUTPUT_DIR = "./baseline_claude_sonnet4.5"
     dataset = getSVBench()
     dataset = list(filter(lambda x: x["label"] == 1, dataset))
+    random.seed(42)
+    dataset = list(random.sample(dataset, k=100))
+    
+    
+    # random.seed(42)
+    # dataset=list(random.sample(dataset, k=20))
+    
     l1_predictions = [[] for i in range(SAMPLES)]
     l2_predictions_summary = [[] for i in range(SAMPLES)]
     metric = evaluate.combine(["accuracy", "recall", "precision", "f1"])
-    metric2 = evaluate.combine(["recall", "precision"])
     l1_labels = [[] for i in range(SAMPLES)]
     l2_labels_summary = [[] for i in range(SAMPLES)]
     futures = [
@@ -461,6 +472,7 @@ if __name__ == "__main__":
                 summary_usage[res_idx][i] += usage[res_idx][i]
             if isinstance(result, dict) and "races" in result:
                 l1_predictions[res_idx].append(1 if len(result["races"]) > 0 else 0)
+                
             else:
                 l1_predictions[res_idx].append(1 - case["label"])
             l1_labels[res_idx].append(case["label"])
@@ -495,6 +507,7 @@ if __name__ == "__main__":
                 l2_predictions += [1] * (
                     len(result["races"]) - len(prediction_label_hit)
                 )
+                print(casename, len(result["races"]) - len(prediction_label_hit))
                 l2_labels_summary[res_idx] += l2_labels
                 l2_predictions_summary[res_idx] += l2_predictions
     pool.terminate()
@@ -504,28 +517,39 @@ if __name__ == "__main__":
             predictions=l1_predictions[res_idx], references=l1_labels[res_idx]
         )
         print("L1 statistics: " + str(eval))
-        eval2 = metric2.compute(
+        print("L1P: " + str(np.sum(l1_predictions[res_idx])))
+        print(
+            "L1N: "
+            + str(len(l1_predictions[res_idx]) - np.sum(l1_predictions[res_idx]))
+        )
+        eval2 = metric.compute(
             predictions=l2_predictions_summary[res_idx],
             references=l2_labels_summary[res_idx],
         )
         print("L2 statistics (all): {}".format(eval2))
-        summary_detector = LLMRaceDetector("Qwen2.5-Coder-Instruct")
+        L2TP = int(eval2["precision"] * np.sum(l2_predictions_summary[res_idx]))
+        L2FP = np.sum(l2_predictions_summary[res_idx]) - L2TP
+        L2FN = np.sum(l2_labels_summary[res_idx]) - L2TP
+        print("L2TP: " + str(L2TP))
+        print("L2FP: " + str(L2FP))
+        print("L2FN: " + str(L2FN))
+        summary_detector = LLMRaceDetector("Empty")
         summary_detector.token_usage = summary_usage[res_idx]
         summary_detector.printUsage()
-    
-    (
-        passKRate,
-        union_eval,
-        intersection_eval,
-        majority_eval,
-        l2_summary,
-        detected_races_maj,
-        detected_races_int,
-        detected_races_uni,
-    ) = getModelData("qwen2.5-coder-instruct-32B", dataset, SAMPLES)
-    print("PassK rate: {}".format(passKRate))
-    print("Majority statistics: " + str(majority_eval))
-    print("Intersection statistics: " + str(intersection_eval))
-    print("Union statistics: " + str(union_eval))
+    # (
+    #     passKRate,
+    #     union_eval,
+    #     intersection_eval,
+    #     majority_eval,
+    #     l2_summary,
+    #     detected_races_maj,
+    #     detected_races_int,
+    #     detected_races_uni,
+    # ) = getModelData(OUTPUT_DIR, dataset, SAMPLES)
+
+    # print("PassK rate: {}".format(passKRate))
+    # print("Majority statistics: " + str(majority_eval))
+    # print("Intersection statistics: " + str(intersection_eval))
+    # print("Union statistics: " + str(union_eval))
 
 # %%

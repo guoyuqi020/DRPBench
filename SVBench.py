@@ -28,8 +28,7 @@ def formatter(code):
     tmpfile = getRandomStr(6) + ".c"
     with open(tmpfile, "w") as f:
         f.write(code)
-    process = check_output(
-        ["clang-format", "--style=microsoft", tmpfile], shell=False)
+    process = check_output(["clang-format", "--style=microsoft", tmpfile], shell=False)
     os.remove(tmpfile)
     return process.decode()
 
@@ -86,8 +85,7 @@ def getDataset(
         with open("{}/c/{}.set".format(ds_path, PROPERTY_SET), mode="r") as f:
             lines = list(
                 filter(
-                    lambda line: False if line.startswith(
-                        "#") else True, f.readlines()
+                    lambda line: False if line.startswith("#") else True, f.readlines()
                 )
             )
             lines = list(map(lambda line: line.strip(), lines))
@@ -136,8 +134,7 @@ def getDataset(
                         )
                     else:
                         if ground_truth == 1:
-                            print(
-                                f"WARNING: {race_label_path} does not exist!")
+                            print(f"WARNING: {race_label_path} does not exist!")
                         raw_data.append(
                             {
                                 "label": 1 if ground_truth else 0,
@@ -179,9 +176,11 @@ def dataset_transform(item):
 
 
 def getSVBench(sub_category=None, max_tokens=np.inf):
-    dataset = getSVBenchDataset(
-        sub_category=sub_category, max_tokens=max_tokens)
+    if os.path.exists("dataset_cache.pkl"):
+        return pickle.load(open("dataset_cache.pkl", "rb"))
+    dataset = getSVBenchDataset(sub_category=sub_category, max_tokens=max_tokens)
     transformed = list(map(dataset_transform, dataset))
+    pickle.dump(transformed, open("dataset_cache.pkl", "wb+"))
     return transformed
 
 
@@ -200,6 +199,8 @@ def isLocationCorrect(label, prediction):
         label_lineB = [label_lineB]
     prediction_lineA = int(prediction["lineA"])
     prediction_lineB = int(prediction["lineB"])
+    if "shared_variable" not in prediction or label["shared_variable"] != str(prediction["shared_variable"]):
+        return False
     if (
         type(label_lineA) is int
         and type(label_lineB) is int
@@ -258,7 +259,6 @@ def isLocationCorrectWild(label, prediction):
         and label_lineB == prediction_lineB
         and label_fileA == prediction_fileA
         and label_fileB == prediction_fileB
-
     ):
         return True
     if (
