@@ -1,6 +1,6 @@
-## DRDBench
+## DRPBench
 
-DRDBench is a benchmark designed to evaluate the capabilities of Large Language Models (LLMs) in detecting data races in pthread-based programs.
+DRPBench is a benchmark designed to evaluate the capabilities of Large Language Models (LLMs) in detecting data races in pthread-based programs.
 
 The benchmark consists of 1,003 programs and 549 annotated data races. Each data race is documented with precise locations, including the variable name and line numbers.
 
@@ -34,7 +34,7 @@ Here’s an example:
 ```
 
 ## Evaluation Usage
-To evaluate LLMs on DRDBench, we provide the following templates:
+To evaluate LLMs on DRPBench, we provide the following templates:
 - `eval-racing.py`: used for evaluating racing programs.
 - `eval-racefree.py`: used for evaluating race-free programs.
 - `run_openhands.py`: used for evaluating agentic LLMs with OpenHands.
@@ -48,7 +48,7 @@ To evaluate an LLM, please follow these steps:
 ## License
 For the programs within SV-Benchmarks, please refer to the licenses included with each code file in the `sv-benchmarks` folder for detailed licensing information.
 
-The race annotations and the evaluation code of DRDBench are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+The race annotations and the evaluation code of DRPBench are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 
 
