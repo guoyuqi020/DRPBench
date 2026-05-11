@@ -6,7 +6,7 @@ os.environ["HF_HOME"] = "/Data1/LLM-based/.cache/HuggingFace"
 
 import numpy as np
 import sys
-from openai import InternalServerError, APIConnectionError, RateLimitError
+from openai import InternalServerError, APIConnectionError, RateLimitError, APIStatusError
 import traceback
 from numpy import inf
 import copy
@@ -102,7 +102,7 @@ You are an expert at concurrent program design and data race detection. In the f
                             # "max_tokens": 8*1024,
                             "timeout": 1200,
                             "extra_body":{
-                                "reasoning": {"effort": "high", "enabled": True},
+                                "reasoning": {"effort": "low", "enabled": False},
                             }
                         },
                         **({"temperature": temperature} if temperature is not None else {})
@@ -124,6 +124,10 @@ You are an expert at concurrent program design and data race detection. In the f
                     continue
                 except RateLimitError:
                     print("RateLimitError, retrying...")
+                    time.sleep(1)
+                    continue
+                except APIStatusError:
+                    print("APIStatusError, retrying...")
                     time.sleep(1)
                     continue
                 except Exception as e:

@@ -1,9 +1,16 @@
 # %%
+import os
+os.environ["HF_ENDPOINT"] = "hf-mirror.com"
+os.environ["HF_HOME"] = "/Data1/LLM-based/.cache/HuggingFace"
+envs = os.environ
+envs["LOG_ALL_EVENTS"] = "true"
+
+
 import datetime
 import time
 import evaluate
 import subprocess
-import os
+
 from typing import Dict, List
 from SVBench import (
     getSVBench,
@@ -40,10 +47,7 @@ from openhands.sdk import (
 import shutil
 from openhands.tools.preset import get_default_agent
 
-os.environ["HF_ENDPOINT"] = "hf-mirror.com"
-os.environ["HF_HOME"] = "/Data1/LLM-based/.cache/HuggingFace"
-envs = os.environ
-envs["LOG_ALL_EVENTS"] = "true"
+
 
 # %%
 
@@ -90,6 +94,7 @@ You are an expert at concurrent program design and data race detection. In the f
         return jsonstr
 
     def getResponse(self, system_prompt, user_input, output_dir, task_name):
+        
         if os.path.exists(os.path.join(output_dir, "result.json")):
             try:
                 with open(os.path.join(output_dir, "result.json"), "r") as f:
@@ -150,6 +155,7 @@ You are an expert at concurrent program design and data race detection. In the f
     def baseline(self, case, output_dir):
         result = []
         start_time = time.time()
+        
         json_response = self.getResponse(
             self.prompts["detection"],
             case["code"],
@@ -191,7 +197,7 @@ You are an expert at concurrent program design and data race detection. In the f
 
 
 def worker(worker_item, output_dir):
-    detector = LLMRaceDetector("google/gemini-3-flash-preview", num_workers=1)
+    detector = LLMRaceDetector("Empty", num_workers=1)
     casename = os.path.splitext(worker_item["filename"])[0]
     save_path = os.path.join(output_dir, casename)
     result = detector.baseline(
@@ -206,24 +212,7 @@ def worker(worker_item, output_dir):
 if __name__ == "__main__":
     SAMPLES = 1
     OUTPUT_DIR = "./openhands_gemini3"
-    # if os.path.exists("agent_dataset.pkl"):
-    #     dataset = pickle.load(open("agent_dataset.pkl", "rb"))
-    #     pos_split = list(filter(lambda x: x["label"] == 1, dataset))
-    #     neg_split = list(filter(lambda x: x["label"] == 0, dataset))
-    #     print(
-    #         "Positive cases: {}, Negative cases: {}".format(
-    #             len(pos_split), len(neg_split)
-    #         )
-    #     )
-    # else:
-    #     dataset = getSVBench()
-    #     pos_split = list(filter(lambda x: x["label"] == 1, dataset))
-    #     neg_split = list(filter(lambda x: x["label"] == 0, dataset))
-    #     random.seed(42)
-    #     pos_split = random.sample(pos_split, 22)
-    #     neg_split = random.sample(neg_split, 78)
-    #     dataset = pos_split + neg_split
-    #     pickle.dump(dataset, open("agent_dataset.pkl", "wb+"))
+
     dataset = getSVBench()
     dataset_pos = list(filter(lambda x: x["label"] == 1, dataset))
     random.seed(42)
@@ -242,6 +231,7 @@ if __name__ == "__main__":
     l1_predictions = [[] for i in range(SAMPLES)]
     l2_predictions_summary = [[] for i in range(SAMPLES)]
     metric = evaluate.combine(["recall", "precision", "f1"])
+    metric2 = evaluate.combine(["recall", "precision", "f1"])
     l1_labels = [[] for i in range(SAMPLES)]
     l2_labels_summary = [[] for i in range(SAMPLES)]
     summary_usage = [[0, 0, 0, 0] for i in range(SAMPLES)]
@@ -265,6 +255,8 @@ if __name__ == "__main__":
             prediction_label_hit = set()
             l2_labels = []
             l2_predictions = []
+            if len(result["races"])>10:
+                print("Warning: {} races detected in case {}, which is unlikely. Please check the result.".format(len(result["races"]), case["filename"]))
             if case["race_label"] is not None:
                 for ground_label in case["race_label"]:
                     for prediction_label in result["races"]:
@@ -300,7 +292,8 @@ if __name__ == "__main__":
         )
         print(eval)
         print("L1 statistics: " + str(eval))
-        eval2 = metric.compute(
+        print(sum(l1_predictions[res_idx]))
+        eval2 = metric2.compute(
             predictions=l2_predictions_summary[res_idx],
             references=l2_labels_summary[res_idx],
         )

@@ -17,7 +17,7 @@ import multiprocessing
 import copy
 from numpy import inf
 import traceback
-from openai import InternalServerError
+from openai import InternalServerError, APIStatusError
 import sys
 import numpy as np
 
@@ -97,7 +97,7 @@ You are an expert at concurrent program design and data race detection. In the f
                             "seed": len(cache[str(msg)]) + seed,
                             "timeout": 1200,
                             "extra_body":{
-                                "reasoning": {"effort": "high", "enabled": True},
+                                "reasoning": {"effort": "low", "enabled": False},
                             }
                             
                         },
@@ -110,6 +110,10 @@ You are an expert at concurrent program design and data race detection. In the f
                 try:
                     response = item.result()
                 except InternalServerError:
+                    continue
+                except APIStatusError:
+                    print("APIStatusError, retrying...")
+                    time.sleep(1)
                     continue
                 except Exception as e:
                     print(e)
@@ -442,9 +446,10 @@ if __name__ == "__main__":
     dataset = list(filter(lambda x: x["label"] == 1, dataset))
     random.seed(42)
     dataset = list(random.sample(dataset, k=100))
-    
+# %%
     
     # random.seed(42)
+    
     # dataset=list(random.sample(dataset, k=20))
     
     l1_predictions = [[] for i in range(SAMPLES)]

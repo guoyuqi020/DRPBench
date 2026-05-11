@@ -40,3 +40,7 @@ run_lora.sh
 !eval-racing.py
 !eval-racefree.py
 !run_openhands.py
+deepseek_v3_tokenizer/
+failure/*.pkl
+ICML_rebuttal
+UGemCutter-linux

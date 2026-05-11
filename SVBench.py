@@ -184,7 +184,7 @@ def getSVBench(sub_category=None, max_tokens=np.inf):
     return transformed
 
 
-def isLocationCorrect(label, prediction):
+def isLocationCorrect(label, prediction, allow_noname=False):
     if type(prediction) is str:
         prediction = json.loads(prediction.replace("'", '"'))
     label_lineA = label["lineA"]
@@ -199,7 +199,7 @@ def isLocationCorrect(label, prediction):
         label_lineB = [label_lineB]
     prediction_lineA = int(prediction["lineA"])
     prediction_lineB = int(prediction["lineB"])
-    if "shared_variable" not in prediction or label["shared_variable"] != str(prediction["shared_variable"]):
+    if ("shared_variable" not in prediction or label["shared_variable"] != str(prediction["shared_variable"])) and not allow_noname:
         return False
     if (
         type(label_lineA) is int
