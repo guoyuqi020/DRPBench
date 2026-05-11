@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+<key id="programfile" attr.name="programfile" for="graph"/>
+<key id="programhash" attr.name="programhash" for="graph"/>
+<key id="sourcecodelang" attr.name="sourcecodelang" for="graph"/>
+<key id="producer" attr.name="producer" for="graph"/>
+<key id="specification" attr.name="specification" for="graph"/>
+<key id="creationtime" attr.name="creationtime" for="graph"/>
+<key id="witness-type" attr.name="witness-type" for="graph"/>
+<key id="architecture" attr.name="architecture" for="graph"/>
+<key id="entry" attr.name="entry" for="node">
+<default>false</default>
+</key>
+<key id="nodetype" attr.name="nodetype" for="node">
+<default>path</default>
+</key>
+<key id="violation" attr.name="violation" for="node">
+<default>false</default>
+</key>
+<key id="invariant" attr.name="invariant" for="node">
+<default>true</default>
+</key>
+<key id="endline" attr.name="endline" for="edge"/>
+<key id="enterLoopHead" attr.name="enterLoopHead" for="edge">
+<default>false</default>
+</key>
+<key id="enterFunction" attr.name="enterFunction" for="edge"/>
+<key id="startline" attr.name="startline" for="edge"/>
+<key id="returnFrom" attr.name="returnFrom" for="edge"/>
+<key id="assumption" attr.name="assumption" for="edge"/>
+<key id="tokens" attr.name="tokens" for="edge"/>
+<key id="originfile" attr.name="originfile" for="edge">
+<default>/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/36-apron_41-threadenter-no-locals_unknown_1_neg/code.c</default>
+</key>
+<key id="sourcecode" attr.name="sourcecode" for="edge"/>
+<graph edgedefault="directed">
+<data key="programfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/36-apron_41-threadenter-no-locals_unknown_1_neg/code.c</data>
+<data key="programhash">56f361a42001a5714c49bfc5c9ff388f7651223c703d8ba301ba1fc7600ba0c3</data>
+<data key="sourcecodelang">C</data>
+<data key="producer">GemCutter</data>
+<data key="specification">CHECK( init(main()), LTL(G ! data-race) )
+
+</data>
+<data key="creationtime">2026-03-30T10:49:58Z</data>
+<data key="witness-type">correctness_witness</data>
+<data key="architecture">32bit</data>
+<node id="N0">
+<data key="entry">true</data>
+</node>
+<node id="N1"/>
+<node id="N2"/>
+<node id="N3"/>
+<node id="N4"/>
+<edge id="E0" source="N0" target="N1">
+<data key="endline">27</data>
+<data key="startline">27</data>
+<data key="sourcecode">int x = 3;</data>
+</edge>
+<edge id="E1" source="N1" target="N2">
+<data key="endline">28</data>
+<data key="startline">28</data>
+<data key="sourcecode">pthread_t id;</data>
+</edge>
+<edge id="E2" source="N2" target="N3">
+<data key="endline">29</data>
+<data key="startline">29</data>
+<data key="sourcecode">pthread_create(&amp;id, NULL, t_fun, NULL)</data>
+</edge>
+<edge id="E3" source="N3" target="N4">
+<data key="endline">30</data>
+<data key="startline">30</data>
+<data key="sourcecode">return 0;</data>
+</edge>
+</graph>
+</graphml>

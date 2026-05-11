@@ -1,0 +1,32 @@
+[L11]               0  int data[10];
+       VAL             [data={1:0}]
+[L19]               0  int i = __VERIFIER_nondet_int();
+       VAL             [data={1:0}, i=4]
+[L20]  CALL         0  assume_abort_if_not(0 <= i && i < 10)
+[L5]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, data={1:0}]
+[L20]  RET          0  assume_abort_if_not(0 <= i && i < 10)
+[L21]               0  pthread_t id;
+       VAL             [data={1:0}, i=4]
+[L22]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, data={1:0}, i=4, id=-1]
+[L14]  EXPR         1  data[4]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L14]               1  data[4]++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L23]  EXPR         0  data[i]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, i=4, id=-1]
+[L23]               0  data[i]++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, i=4, id=-1]
+[L14]               1  data[4]++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [data[4]++] [14]
+	* C: [data[4]++] [14]
+	* C: [data[4]++] [14]
+	* C: [data[i]++] [23]
+	* C: [data[4]++] [14]
+and
+	C: [data[4]++] [14]
+

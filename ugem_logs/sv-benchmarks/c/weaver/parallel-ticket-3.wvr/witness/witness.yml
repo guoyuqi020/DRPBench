@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: ad311757-034e-4591-bf2f-313a7072e9dc
+    creation_time: '2026-03-30T10:54:42Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/parallel-ticket-3.wvr/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/parallel-ticket-3.wvr/code.c: be2dcc9f1f4774c157bdc086720c5f9c8bff514add53fd39f3060e05031bd1d5
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

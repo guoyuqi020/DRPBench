@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: 0635d577-2648-4eba-8906-67f555d0c95c
+    creation_time: '2026-03-30T10:52:31Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/parallel-parallel-sum-1.wvr/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/parallel-parallel-sum-1.wvr/code.c: 621dc68fb16efb091dc96a52cd032f0429539fbbd835fd30b7590a21db3acb94
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

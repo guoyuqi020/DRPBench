@@ -1,0 +1,38 @@
+[L21]               0  int myglobal;
+       VAL             [myglobal=0]
+[L22]               0  pthread_mutex_t mymutex = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [myglobal=0, mymutex=0]
+[L37]               0  pthread_t mythread;
+       VAL             [myglobal=0, mymutex=0]
+[L38]               0  int i;
+       VAL             [myglobal=0, mymutex=0]
+[L39]  FCALL, FORK  0  pthread_create(&mythread, NULL, thread_function_datarace, NULL)
+       VAL             [\at(arg, Pre)={0:0}, myglobal=0, mymutex=0, mythread=-1]
+[L25]               1  int i, j;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, myglobal=0, mymutex=0]
+[L26]               1  i = 0
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, myglobal=0, mymutex=0]
+[L26]  COND TRUE    1  i < 20
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, myglobal=0, mymutex=0]
+[L28]               1  j = myglobal
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, j=0, myglobal=0, mymutex=0]
+[L29]               1  j = j + 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, j=1, myglobal=0, mymutex=0]
+[L31]               1  myglobal = j
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, j=1, myglobal=1, mymutex=0]
+[L39]  COND FALSE   0  !(pthread_create(&mythread, NULL, thread_function_datarace, NULL))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, j=1, myglobal=1, mymutex=0, mythread=-1]
+[L49]               0  i = 0
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, i=0, j=1, myglobal=1, mymutex=0, mythread=-1]
+[L49]  COND TRUE    0  i < 20
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, i=0, j=1, myglobal=1, mymutex=0, mythread=-1]
+[L51]               0  myglobal + 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, i=0, j=1, myglobal=1, mymutex=0, mythread=-1]
+[L31]               1  myglobal = j
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=0, j=1, myglobal=1, mymutex=0]
+
+Now there is a data race on ~myglobal~0 between 
+	C: [myglobal + 1] [51]
+and
+	C: [myglobal = j] [31]
+

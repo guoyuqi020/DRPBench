@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: 7b13a0a6-0c58-4ed9-bed0-38a72f647990
+    creation_time: '2026-03-30T10:50:10Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/stack_longest-2/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/stack_longest-2/code.c: af55e06ab8199546cf466158c3fc5dde0a8e6ad14068377afa4be46188d876d7
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

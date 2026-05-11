@@ -1,0 +1,136 @@
+[L3]                0  int glob;
+       VAL             [glob=0]
+[L4]                0  pthread_mutex_t *p, *q;
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L14]               0  pthread_t t1, t2;
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L15]               0  int i;
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L16]               0  pthread_mutex_t *a;
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L17]               0  i = 0
+       VAL             [glob=0, i=0, p={0:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-2:0}, glob=0, i=0, p={0:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-2:0}, glob=0, i=0, p={0:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-2:0}, glob=0, i=0, p={0:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-2:0}, glob=0, i=1, p={0:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-3:0}, glob=0, i=1, p={0:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-3:0}, glob=0, i=1, p={0:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-3:0}, glob=0, i=1, p={0:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-3:0}, glob=0, i=2, p={0:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-4:0}, glob=0, i=2, p={0:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-4:0}, glob=0, i=2, p={0:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-4:0}, glob=0, i=2, p={0:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-4:0}, glob=0, i=3, p={0:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={0:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-5:0}, glob=0, i=3, p={0:0}, q={0:0}]
+[L21]  COND TRUE    0  i == 3
+       VAL             [a={-5:0}, glob=0, i=3, p={0:0}, q={0:0}]
+[L22]               0  p = a
+       VAL             [a={-5:0}, glob=0, i=3, p={-5:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-5:0}, glob=0, i=3, p={-5:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-5:0}, glob=0, i=4, p={-5:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={-5:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-6:0}, glob=0, i=4, p={-5:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-6:0}, glob=0, i=4, p={-5:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-6:0}, glob=0, i=4, p={-5:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-6:0}, glob=0, i=5, p={-5:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={-5:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-7:0}, glob=0, i=5, p={-5:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-7:0}, glob=0, i=5, p={-5:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-7:0}, glob=0, i=5, p={-5:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-7:0}, glob=0, i=6, p={-5:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={-5:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-8:0}, glob=0, i=6, p={-5:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-8:0}, glob=0, i=6, p={-5:0}, q={0:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-8:0}, glob=0, i=6, p={-5:0}, q={0:0}]
+[L17]               0  i++
+       VAL             [a={-8:0}, glob=0, i=7, p={-5:0}, q={0:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={-5:0}, q={0:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-9:0}, glob=0, i=7, p={-5:0}, q={0:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-9:0}, glob=0, i=7, p={-5:0}, q={0:0}]
+[L23]  COND TRUE    0  i == 7
+       VAL             [a={-9:0}, glob=0, i=7, p={-5:0}, q={0:0}]
+[L24]               0  q = a
+       VAL             [a={-9:0}, glob=0, i=7, p={-5:0}, q={-9:0}]
+[L17]               0  i++
+       VAL             [a={-9:0}, glob=0, i=8, p={-5:0}, q={-9:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={-5:0}, q={-9:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-10:0}, glob=0, i=8, p={-5:0}, q={-9:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-10:0}, glob=0, i=8, p={-5:0}, q={-9:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-10:0}, glob=0, i=8, p={-5:0}, q={-9:0}]
+[L17]               0  i++
+       VAL             [a={-10:0}, glob=0, i=9, p={-5:0}, q={-9:0}]
+[L17]  COND TRUE    0  i < 10
+       VAL             [glob=0, p={-5:0}, q={-9:0}]
+[L19]               0  a = malloc(sizeof(pthread_mutex_t))
+       VAL             [a={-11:0}, glob=0, i=9, p={-5:0}, q={-9:0}]
+[L21]  COND FALSE   0  !(i == 3)
+       VAL             [a={-11:0}, glob=0, i=9, p={-5:0}, q={-9:0}]
+[L23]  COND FALSE   0  !(i == 7)
+       VAL             [a={-11:0}, glob=0, i=9, p={-5:0}, q={-9:0}]
+[L17]               0  i++
+       VAL             [a={-11:0}, glob=0, i=10, p={-5:0}, q={-9:0}]
+[L17]  COND FALSE   0  !(i < 10)
+       VAL             [glob=0, p={-5:0}, q={-9:0}]
+[L26]  FCALL, FORK  0  pthread_create(&t1, 0, f, 0)
+       VAL             [\at(x, Pre)={0:0}, a={-11:0}, glob=0, i=10, p={-5:0}, q={-9:0}, t1=-1]
+[L27]               0  pthread_mutex_lock(p)
+       VAL             [\at(x, Pre)={0:0}, a={-11:0}, glob=0, i=10, p={-5:0}, q={-9:0}, t1=-1]
+[L28]               0  glob++
+       VAL             [\at(x, Pre)={0:0}, a={-11:0}, glob=1, i=10, p={-5:0}, q={-9:0}, t1=-1]
+[L7]                1  pthread_mutex_lock(q)
+       VAL             [\at(x, Pre)={0:0}, glob=1, p={-5:0}, q={-9:0}, x={0:0}]
+[L8]                1  glob++
+       VAL             [\at(x, Pre)={0:0}, glob=1, p={-5:0}, q={-9:0}, x={0:0}]
+[L28]               0  glob++
+       VAL             [\at(x, Pre)={0:0}, a={-11:0}, glob=1, i=10, p={-5:0}, q={-9:0}, t1=-1, x={0:0}]
+
+Now there is a data race on ~glob~0 between 
+	C: [glob++] [8]
+and
+	C: [glob++] [28]
+

@@ -1,0 +1,174 @@
+[L23]                0  pthread_t t1, t2;
+        VAL             [t1=0, t2=0]
+[L24]                0  pthread_mutex_t mutex;
+        VAL             [mutex={1:0}, t1=0, t2=0]
+[L25]                0  int pdev;
+        VAL             [mutex={1:0}, pdev=0, t1=0, t2=0]
+[L78]                0  int ldv_usb_state;
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=0, t1=0, t2=0]
+[L145]  CALL, EXPR   0  module_init()
+[L123]               0  pdev = 1
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=0, t2=0]
+[L124]  EXPR         0  pdev == 1
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=0, t2=0]
+[L124]  CALL         0  ldv_assert(pdev == 1)
+[L14]   COND FALSE   0  !(!expression)
+        VAL             [\at(expression, Pre)=1, expression=1, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=0, t2=0]
+[L124]  RET          0  ldv_assert(pdev == 1)
+[L125]  COND TRUE    0  __VERIFIER_nondet_int()
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=0, t2=0]
+[L127]               0  pthread_create(&t1, NULL, thread_usb, NULL)
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L127]  FCALL, FORK  0  pthread_create(&t1, NULL, thread_usb, NULL)
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L81]                1  ldv_usb_state = 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L82]                1  int probe_ret;
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L83]   COND TRUE    1  1
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L88]                1  ldv_usb_state == 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L90]   CALL, EXPR   1  ath_ahb_probe()
+[L66]                1  int error;
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L67]   CALL, EXPR   1  ieee80211_register_hw()
+[L51]   COND TRUE    1  __VERIFIER_nondet_int()
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=0]
+[L53]                1  pthread_create(&t2, NULL, thread_ath9k, NULL)
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=-1]
+[L53]   FCALL, FORK  1  pthread_create(&t2, NULL, thread_ath9k, NULL)
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=-1]
+[L54]                1  return 0;
+        VAL             [\result=0, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=-1]
+[L67]   RET, EXPR    1  ieee80211_register_hw()
+[L67]                1  error = ieee80211_register_hw()
+        VAL             [error=0, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=-1]
+[L68]   COND FALSE   1  !(\read(error))
+        VAL             [error=0, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=-1]
+[L70]                1  return 0;
+        VAL             [\result=0, error=0, ldv_usb_state=0, mutex={1:0}, pdev=1, t1=-2, t2=-1]
+[L90]   RET, EXPR    1  ath_ahb_probe()
+[L90]                1  probe_ret = ath_ahb_probe()
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, probe_ret=0, t1=-2, t2=-1]
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=1, probe_ret=0, t1=-2, t2=-1]
+[L93]                1  ldv_usb_state = 1
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=1, probe_ret=0, t1=-2, t2=-1]
+[L94]                1  pdev = 7
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L95]   EXPR         1  pdev == 7
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L95]   CALL         1  ldv_assert(pdev == 7)
+[L14]   COND FALSE   1  !(!expression)
+        VAL             [\at(expression, Pre)=1, expression=1, ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L95]   RET          1  ldv_assert(pdev == 7)
+[L83]   COND TRUE    1  1
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L88]                1  ldv_usb_state == 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L83]   COND TRUE    1  1
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L98]                1  case 1:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L99]                1  ldv_usb_state == 1
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L98]                1  case 1:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L101]  CALL         1  ath_ahb_disconnect()
+[L76]   CALL         1  ieee80211_deregister_hw()
+[L60]                1  void *status;
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, status={3:0}, t1=-2, t2=-1]
+[L61]                1  pthread_join(t2, &status)
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, status={3:0}, t1=-2, t2=-1]
+[L128]               0  return 0;
+        VAL             [\result=0, ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L145]  RET, EXPR    0  module_init()
+[L145]  COND FALSE   0  !(module_init() != 0)
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L147]  CALL         0  module_exit()
+[L137]               0  void *status;
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, status={2:0}, t1=-2, t2=-1]
+[L138]               0  pthread_join(t1, &status)
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, status={2:0}, t1=-2, t2=-1]
+[L35]   COND TRUE    2  1
+[L39]                2  case 1:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L42]                2  case 2:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L47]                2  return 0;
+        VAL             [\at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L61]   FCALL, JOIN  2  pthread_join(t2, &status)
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, status={3:0}, t1=-2, t2=-1]
+[L62]                1  return;
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=-1]
+[L76]   RET          1  ieee80211_deregister_hw()
+[L101]  RET          1  ath_ahb_disconnect()
+[L102]               1  ldv_usb_state = 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=-1]
+[L103]               1  pdev = 8
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=-1]
+[L104]  EXPR         1  pdev == 8
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=-1]
+[L104]  CALL         1  ldv_assert(pdev == 8)
+[L14]   COND FALSE   1  !(!expression)
+        VAL             [\at(expression, Pre)=1, expression=1, ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=-1]
+[L104]  RET          1  ldv_assert(pdev == 8)
+[L83]   COND TRUE    1  1
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=-1]
+[L88]                1  ldv_usb_state == 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=-1]
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=-1]
+[L90]   CALL, EXPR   1  ath_ahb_probe()
+[L66]                1  int error;
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=-1]
+[L67]   CALL, EXPR   1  ieee80211_register_hw()
+[L51]   COND TRUE    1  __VERIFIER_nondet_int()
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=-1]
+[L53]                1  pthread_create(&t2, NULL, thread_ath9k, NULL)
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=0]
+[L53]   FCALL, FORK  1  pthread_create(&t2, NULL, thread_ath9k, NULL)
+        VAL             [ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=0]
+[L54]                1  return 0;
+        VAL             [\result=0, ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=0]
+[L67]   RET, EXPR    1  ieee80211_register_hw()
+[L67]                1  error = ieee80211_register_hw()
+        VAL             [error=0, ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=0]
+[L68]   COND FALSE   1  !(\read(error))
+        VAL             [error=0, ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=0]
+[L70]                1  return 0;
+        VAL             [\result=0, error=0, ldv_usb_state=0, mutex={1:0}, pdev=8, t1=-2, t2=0]
+[L90]   RET, EXPR    1  ath_ahb_probe()
+[L90]                1  probe_ret = ath_ahb_probe()
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=0]
+[L87]                1  case 0:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=0, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=0]
+[L93]                1  ldv_usb_state = 1
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=8, probe_ret=0, t1=-2, t2=0]
+[L94]                1  pdev = 7
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=0]
+[L95]                1  pdev == 7
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, probe_ret=0, t1=-2, t2=0]
+[L35]   COND TRUE    2  1
+[L39]                2  case 1:
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=7, t1=-2, t2=0]
+[L40]   CALL         2  ath9k_flush()
+[L29]                2  pdev = 6
+        VAL             [ldv_usb_state=1, mutex={1:0}, pdev=6, t1=-2, t2=0]
+[L95]                1  pdev == 7
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, ldv_usb_state=1, mutex={1:0}, pdev=6, probe_ret=0, t1=-2, t2=0]
+
+Now there is a data race on ~pdev~0 between 
+	C: [pdev = 6] [29]
+and
+	C: [pdev == 7] [95]
+

@@ -1,0 +1,40 @@
+[L20]               0  int s;
+       VAL             [s=0]
+[L31]               0  s = __VERIFIER_nondet_int()
+       VAL             [s=0]
+[L32]               0  pthread_t t;
+       VAL             [s=0]
+[L33]  COND TRUE    0  1
+[L34]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [s=0, t=-3]
+[L33]  COND TRUE    0  1
+[L34]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [s=0, t=-2]
+[L33]  COND TRUE    0  1
+[L34]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [s=0, t=-1]
+[L23]               3  int l = __VERIFIER_nondet_int();
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, s=0]
+[L24]               3  l = 4
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=0]
+[L25]               3  s = l
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=4]
+[L26]               3  assert(s == l)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=4]
+[L33]  COND TRUE    0  1
+[L34]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [s=4, t=0]
+[L23]               1  int l = __VERIFIER_nondet_int();
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=4]
+[L24]               1  l = 4
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=4]
+[L25]               1  s = l
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=4]
+[L26]               3  assert(s == l)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=4, s=4]
+
+Now there is a data race on ~s~0 between 
+	C: [s = l] [25]
+and
+	C: [assert(s == l)] [26]
+

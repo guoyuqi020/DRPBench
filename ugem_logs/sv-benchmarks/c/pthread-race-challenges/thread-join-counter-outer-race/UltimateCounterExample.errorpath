@@ -1,0 +1,40 @@
+[L11]               0  int threads_alive = 0;
+       VAL             [threads_alive=0]
+[L12]               0  int data = 0;
+       VAL             [data=0, threads_alive=0]
+[L13]               0  pthread_mutex_t data_mutex = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [data=0, data_mutex={1:0}, threads_alive=0]
+[L24]               0  int threads_total = __VERIFIER_nondet_int();
+       VAL             [data=0, data_mutex={1:0}, threads_alive=0, threads_total=2]
+[L25]  CALL         0  assume_abort_if_not(threads_total >= 0)
+[L5]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, data=0, data_mutex={1:0}, threads_alive=0]
+[L25]  RET          0  assume_abort_if_not(threads_total >= 0)
+[L26]               0  int i = 0;
+       VAL             [data=0, data_mutex={1:0}, i=0, threads_alive=0, threads_total=2]
+[L26]  COND TRUE    0  i < threads_total
+       VAL             [data=0, data_mutex={1:0}, i=0, threads_alive=0, threads_total=2]
+[L28]               0  threads_alive++
+       VAL             [data=0, data_mutex={1:0}, i=0, threads_alive=1, threads_total=2]
+[L29]               0  pthread_t tid;
+       VAL             [data=0, data_mutex={1:0}, i=0, threads_alive=1, threads_total=2]
+[L30]  FCALL, FORK  0  pthread_create(&tid, NULL, &thread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, data=0, data_mutex={1:0}, i=0, threads_alive=1, threads_total=2, tid=-1]
+[L17]               1  data = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={1:0}, threads_alive=1]
+[L19]               1  threads_alive--
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={1:0}, threads_alive=0]
+[L26]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={1:0}, i=1, threads_alive=0, threads_total=2]
+[L26]  COND TRUE    0  i < threads_total
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={1:0}, i=1, threads_alive=0, threads_total=2]
+[L28]               0  threads_alive++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={1:0}, i=1, threads_alive=0, threads_total=2]
+[L19]               1  threads_alive--
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={1:0}, threads_alive=0]
+
+Now there is a data race on ~threads_alive~0 between 
+	C: [threads_alive++] [28]
+and
+	C: [threads_alive--] [19]
+

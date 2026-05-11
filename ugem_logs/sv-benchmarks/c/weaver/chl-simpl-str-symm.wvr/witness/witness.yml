@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: 3c7bc092-20d2-4784-9cbd-00fababbba9f
+    creation_time: '2026-03-30T10:50:02Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/chl-simpl-str-symm.wvr/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/chl-simpl-str-symm.wvr/code.c: 3f69db663331d616f4d5db980933c3f56b49161e1b66b67438eba212a03ca2ab
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

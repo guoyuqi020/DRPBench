@@ -1,0 +1,20 @@
+[L11]               0  int (*fp)() = f1;
+       VAL             [fp={-1:0}]
+[L12]               0  pthread_mutex_t mutex1 = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [fp={-1:0}, mutex1={1:0}]
+[L13]               0  pthread_mutex_t mutex2 = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [fp={-1:0}, mutex1={1:0}, mutex2={2:0}]
+[L23]               0  pthread_t id;
+       VAL             [fp={-1:0}, mutex1={1:0}, mutex2={2:0}]
+[L24]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, fp={-1:0}, id=-1, mutex1={1:0}, mutex2={2:0}]
+[L17]               1  fp = f2
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, fp={-1:2}, mutex1={1:0}, mutex2={2:0}]
+[L17]               1  fp = f2
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, fp={-1:2}, mutex1={1:0}, mutex2={2:0}]
+
+Now there is a data race on ~fp~0 between 
+	C: [fp()] [26]
+and
+	C: [fp = f2] [17]
+

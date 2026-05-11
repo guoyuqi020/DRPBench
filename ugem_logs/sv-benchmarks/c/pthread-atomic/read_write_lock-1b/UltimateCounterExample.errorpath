@@ -1,0 +1,50 @@
+[L20]               0  int w = 0, r = 0, x, y;
+       VAL             [r=0, w=0, x=0, y=0]
+[L54]               0  pthread_t t1, t2, t3, t4;
+       VAL             [r=0, w=0, x=0, y=0]
+[L55]  FCALL, FORK  0  pthread_create(&t1, 0, writer, 0)
+       VAL             [r=0, t1=-3, w=0, x=0, y=0]
+[L56]  FCALL, FORK  0  pthread_create(&t2, 0, reader, 0)
+       VAL             [r=0, t1=-3, t2=-2, w=0, x=0, y=0]
+[L57]  FCALL, FORK  0  pthread_create(&t3, 0, writer, 0)
+       VAL             [r=0, t1=-3, t2=-2, t3=-1, w=0, x=0, y=0]
+[L58]  FCALL, FORK  0  pthread_create(&t4, 0, reader, 0)
+       VAL             [r=0, t1=-3, t2=-2, t3=-1, t4=0, w=0, x=0, y=0]
+[L44]               4  int l;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, r=0, w=0, x=0, y=0]
+[L45]  CALL         4  __VERIFIER_atomic_take_read_lock()
+[L28]  EXPR         4  w == 0
+[L28]  CALL         4  assume_abort_if_not(w == 0)
+[L4]   COND FALSE   4  !(!cond)
+[L28]  RET          4  assume_abort_if_not(w == 0)
+[L29]  EXPR         4  r + 1
+[L29]               4  r = r + 1
+[L45]  RET          4  __VERIFIER_atomic_take_read_lock()
+[L46]               4  l = x
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=1, w=0, x=0, y=0]
+[L47]               4  y = l
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=1, w=0, x=0, y=0]
+[L48]               4  assert(y == x)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=1, w=0, x=0, y=0]
+[L44]               2  int l;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=1, w=0, x=0, y=0]
+[L45]  CALL         2  __VERIFIER_atomic_take_read_lock()
+[L28]  EXPR         2  w == 0
+[L28]  CALL         2  assume_abort_if_not(w == 0)
+[L4]   COND FALSE   2  !(!cond)
+[L28]  RET          2  assume_abort_if_not(w == 0)
+[L29]  EXPR         2  r + 1
+[L29]               2  r = r + 1
+[L45]  RET          2  __VERIFIER_atomic_take_read_lock()
+[L46]               2  l = x
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=2, w=0, x=0, y=0]
+[L47]               2  y = l
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=2, w=0, x=0, y=0]
+[L48]               4  assert(y == x)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, r=2, w=0, x=0, y=0]
+
+Now there is a data race on ~y~0 between 
+	C: [y = l] [47]
+and
+	C: [assert(y == x)] [48]
+

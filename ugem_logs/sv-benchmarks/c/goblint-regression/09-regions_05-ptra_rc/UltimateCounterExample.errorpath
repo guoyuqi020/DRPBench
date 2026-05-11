@@ -1,0 +1,110 @@
+[L5-L9]               0  struct s
+{
+    int datum;
+    struct s *next;
+} *A, *B;
+         VAL             [A={0:0}, B={0:0}]
+[L15]                 0  pthread_mutex_t A_mutex = PTHREAD_MUTEX_INITIALIZER;
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}]
+[L16]                 0  pthread_mutex_t B_mutex = PTHREAD_MUTEX_INITIALIZER;
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}]
+[L32]                 0  pthread_t t1;
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}]
+[L33]                 0  int *ip;
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}]
+[L34]                 0  struct s *sp;
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}]
+[L35]                 0  struct s *p = malloc(sizeof(struct s));
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, p={-2:0}]
+[L36]    CALL         0  init(p, 9)
+[L12]                 0  p->datum = x
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, \at(p, Pre)={-2:0}, \at(x, Pre)=9, p={-2:0}, x=9]
+[L13]                 0  p->next = NULL
+         VAL             [A={0:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, \at(p, Pre)={-2:0}, \at(x, Pre)=9, p={-2:0}, x=9]
+[L36]    RET          0  init(p, 9)
+[L37]                 0  A = malloc(sizeof(struct s))
+         VAL             [A={-3:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, p={-2:0}]
+[L38]                 0  init(A, 3)
+         VAL             [A={-3:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, p={-2:0}]
+[L38]    CALL         0  init(A, 3)
+[L12]                 0  p->datum = x
+         VAL             [A={-3:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, \at(p, Pre)={-3:0}, \at(x, Pre)=3, p={-3:0}, x=3]
+[L13]                 0  p->next = NULL
+         VAL             [A={-3:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, \at(p, Pre)={-3:0}, \at(x, Pre)=3, p={-3:0}, x=3]
+[L38]    RET          0  init(A, 3)
+[L39]    EXPR         0  A->next
+         VAL             [A={-3:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, p={-2:0}]
+[L39]                 0  A->next = p
+         VAL             [A={-3:0}, A_mutex={1:0}, B={0:0}, B_mutex={2:0}, p={-2:0}]
+[L40]                 0  B = malloc(sizeof(struct s))
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, p={-2:0}]
+[L41]                 0  init(B, 5)
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, p={-2:0}]
+[L41]    CALL         0  init(B, 5)
+[L12]                 0  p->datum = x
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(p, Pre)={-4:0}, \at(x, Pre)=5, p={-4:0}, x=5]
+[L13]                 0  p->next = NULL
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(p, Pre)={-4:0}, \at(x, Pre)=5, p={-4:0}, x=5]
+[L41]    RET          0  init(B, 5)
+[L42]    FCALL, FORK  0  pthread_create(&t1, NULL, t_fun, NULL)
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, p={-2:0}, t1=-1]
+[L19]                 1  int *ip;
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}]
+[L20]                 1  struct s *t;
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}]
+[L21]                 1  struct s *p = malloc(sizeof(struct s));
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-5:0}]
+[L22]    CALL         1  init(p, 7)
+[L12]                 1  p->datum = x
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(p, Pre)={-5:0}, \at(x, Pre)=7, p={-5:0}, x=7]
+[L13]                 1  p->next = NULL
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(p, Pre)={-5:0}, \at(x, Pre)=7, p={-5:0}, x=7]
+[L22]    RET          1  init(p, 7)
+[L24]    EXPR         1  A->next
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-5:0}]
+[L24]                 1  t = A->next
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-5:0}, t={-2:0}]
+[L25]    EXPR         1  A->next
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-5:0}, t={-2:0}]
+[L25]                 1  A->next = p
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-5:0}, t={-2:0}]
+[L43]                 0  ip = &p->datum
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, ip={-2:0}, p={-2:0}, t1=-1]
+[L44]                 0  sp = list_entry(ip, struct s, datum)
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, ip={-2:0}, p={-2:0}, sp={-2:0}, t1=-1]
+[L46]    EXPR         0  A->next
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, ip={-2:0}, p={-2:0}, sp={-2:0}, t1=-1]
+[L46]                 0  p = A->next
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, ip={-2:0}, p={-2:0}, sp={-2:0}, t1=-1]
+[L25]                 1  A->next = p
+         VAL             [A={-3:0}, A_mutex={1:0}, B={-4:0}, B_mutex={2:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-5:0}, t={-2:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [A->next = p] [39]
+	* C: [p->datum = x] [12]
+	* C: [p->next = NULL] [13]
+	* C: [t = A->next] [24]
+	* C: [p->datum = x] [12]
+	* C: [A->next = p] [39]
+	* C: [A->next] [24]
+	* C: [B = malloc(sizeof(struct s))] [40]
+	* C: [A->next] [25]
+	* C: [p = A->next] [46]
+	* C: [p->datum = x] [12]
+	* C: [A = malloc(sizeof(struct s))] [37]
+	* C: [p->next = NULL] [13]
+	* C: [init(A, 3)] [38]
+	* C: [p->datum = x] [12]
+	* C: [A->next = p] [39]
+	* C: [A->next] [39]
+	* C: [p->next = NULL] [13]
+	* C: [A->next] [46]
+	* C: [t = A->next] [24]
+	* C: [init(B, 5)] [41]
+	* C: [A->next = p] [39]
+	* C: [t = A->next] [24]
+	* C: [t = A->next] [24]
+	* C: [p->next = NULL] [13]
+and
+	C: [A->next = p] [25]
+

@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: a4812bc4-e2b9-4f09-be0c-5bd7330dae87
+    creation_time: '2026-03-30T10:53:30Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/popl20-more-min-le-max.wvr/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/popl20-more-min-le-max.wvr/code.c: 66656ce1d4c90103a4ce5c01618417a5da0d217a338c1af450956b1c48701cec
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

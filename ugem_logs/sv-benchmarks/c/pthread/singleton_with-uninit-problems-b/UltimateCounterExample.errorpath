@@ -1,0 +1,39 @@
+[L21]               0  char *v;
+       VAL             [v={0:0}]
+[L54]               0  pthread_t t;
+       VAL             [v={0:0}]
+[L55]  FCALL, FORK  0  pthread_create(&t, 0, thread0, 0)
+       VAL             [\at(arg, Pre)={0:0}, t=-5, v={0:0}]
+[L39]               1  pthread_t t1, t2, t3, t4, t5;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, v={0:0}]
+[L40]  FCALL, FORK  1  pthread_create(&t1, 0, thread1, 0)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, t1=-4, v={0:0}]
+[L24]               2  v = malloc(sizeof(char))
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, arg={0:0}, t1=-4, v={-1:0}]
+[L25]               2  return 0;
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, t1=-4, v={-1:0}]
+[L41]  FCALL, JOIN  2  pthread_join(t1, 0)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, t1=-4, v={-1:0}]
+[L42]  FCALL, FORK  1  pthread_create(&t2, 0, thread2, 0)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, v={-1:0}]
+[L43]  FCALL, FORK  1  pthread_create(&t3, 0, thread3, 0)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, v={-1:0}]
+[L44]  FCALL, FORK  1  pthread_create(&t4, 0, thread2, 0)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, t4=-1, v={-1:0}]
+[L45]  FCALL, FORK  1  pthread_create(&t5, 0, thread2, 0)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, t4=-1, t5=0, v={-1:0}]
+[L29]  EXPR         6  v[0]
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, t4=-1, t5=0, v={-1:0}]
+[L29]               6  v[0] = 'X'
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, t4=-1, t5=0, v={-1:0}]
+[L29]  EXPR         3  v[0]
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, t4=-1, t5=0, v={-1:0}]
+[L29]               3  v[0] = 'X'
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result={0:0}, arg={0:0}, arg={0:0}, arg={0:0}, t1=-4, t2=-3, t3=-2, t4=-1, t5=0, v={-1:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [v = malloc(sizeof(char))] [24]
+	* C: [v[0]] [29]
+and
+	C: [v[0] = 'X'] [29]
+

@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+<key id="programfile" attr.name="programfile" for="graph"/>
+<key id="programhash" attr.name="programhash" for="graph"/>
+<key id="sourcecodelang" attr.name="sourcecodelang" for="graph"/>
+<key id="producer" attr.name="producer" for="graph"/>
+<key id="specification" attr.name="specification" for="graph"/>
+<key id="creationtime" attr.name="creationtime" for="graph"/>
+<key id="witness-type" attr.name="witness-type" for="graph"/>
+<key id="architecture" attr.name="architecture" for="graph"/>
+<key id="entry" attr.name="entry" for="node">
+<default>false</default>
+</key>
+<key id="nodetype" attr.name="nodetype" for="node">
+<default>path</default>
+</key>
+<key id="violation" attr.name="violation" for="node">
+<default>false</default>
+</key>
+<key id="invariant" attr.name="invariant" for="node">
+<default>true</default>
+</key>
+<key id="endline" attr.name="endline" for="edge"/>
+<key id="enterLoopHead" attr.name="enterLoopHead" for="edge">
+<default>false</default>
+</key>
+<key id="enterFunction" attr.name="enterFunction" for="edge"/>
+<key id="startline" attr.name="startline" for="edge"/>
+<key id="returnFrom" attr.name="returnFrom" for="edge"/>
+<key id="assumption" attr.name="assumption" for="edge"/>
+<key id="tokens" attr.name="tokens" for="edge"/>
+<key id="originfile" attr.name="originfile" for="edge">
+<default>/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/popl20-more-min-le-max.wvr/code.c</default>
+</key>
+<key id="sourcecode" attr.name="sourcecode" for="edge"/>
+<graph edgedefault="directed">
+<data key="programfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/popl20-more-min-le-max.wvr/code.c</data>
+<data key="programhash">66656ce1d4c90103a4ce5c01618417a5da0d217a338c1af450956b1c48701cec</data>
+<data key="sourcecodelang">C</data>
+<data key="producer">GemCutter</data>
+<data key="specification">CHECK( init(main()), LTL(G ! data-race) )
+
+</data>
+<data key="creationtime">2026-03-30T10:53:30Z</data>
+<data key="witness-type">correctness_witness</data>
+<data key="architecture">32bit</data>
+<node id="N0">
+<data key="entry">true</data>
+</node>
+<node id="N1"/>
+<node id="N2"/>
+<node id="N3"/>
+<node id="N4"/>
+<node id="N5"/>
+<node id="N6"/>
+<node id="N7"/>
+<node id="N8"/>
+<node id="N9"/>
+<node id="N10"/>
+<node id="N11"/>
+<node id="N12"/>
+<node id="N13"/>
+<node id="N14"/>
+<node id="N15"/>
+<node id="N16"/>
+<node id="N17"/>
+<node id="N18"/>
+<node id="N19"/>
+<node id="N20"/>
+<node id="N21"/>
+<node id="N22"/>
+<node id="N23"/>
+<node id="N24"/>
+<node id="N25"/>
+<node id="N26"/>
+<node id="N27"/>
+<node id="N28"/>
+<node id="N29"/>
+<node id="N30"/>
+<node id="N31"/>
+<node id="N32"/>
+<node id="N33"/>
+<node id="N34"/>
+<node id="N35"/>
+<node id="N36"/>
+<node id="N37"/>
+<node id="N38"/>
+<node id="N39"/>
+<node id="N40"/>
+<node id="N41"/>
+<node id="N42"/>
+<node id="N43"/>
+<node id="N44"/>
+<node id="N45"/>
+<node id="N46"/>
+<node id="N47"/>
+<node id="N48"/>
+<node id="N49"/>
+<node id="N50"/>
+<node id="N51"/>
+<node id="N52"/>
+<node id="N53"/>
+<node id="N54"/>
+<node id="N55"/>
+<node id="N56"/>
+<node id="N57"/>
+<node id="N58"/>
+<node id="N59"/>
+<node id="N60"/>
+<node id="N61"/>
+<node id="N62"/>
+<node id="N63"/>
+<node id="N64"/>
+<node id="N65"/>
+<node id="N66"/>
+<node id="N67"/>
+<node id="N68"/>
+<node id="N69"/>
+<node id="N70"/>
+<node id="N71"/>
+<node id="N72"/>
+<node id="N73"/>
+<node id="N74"/>
+<node id="N75"/>
+<node id="N76"/>
+<node id="N77"/>
+<node id="N78"/>
+<node id="N79"/>
+<node id="N80"/>
+<node id="N81"/>
+<node id="N82"/>
+<edge id="E0" source="N0" target="N1">
+<data key="endline">30</data>
+<data key="startline">30</data>
+<data key="sourcecode">int *A;</data>
+</edge>
+<edge id="E1" source="N1" target="N2">
+<data key="endline">31</data>
+<data key="startline">31</data>
+<data key="sourcecode">int min, max, N;</data>
+</edge>
+<edge id="E2" source="N2" target="N3">
+<data key="endline">32</data>
+<data key="startline">32</data>
+<data key="sourcecode">_Bool v_assert;</data>
+</edge>
+<edge id="E3" source="N3" target="N4">
+<data key="endline">69</data>
+<data key="startline">69</data>
+<data key="sourcecode">pthread_t t1, t2, t3;</data>
+</edge>
+<edge id="E4" source="N4" target="N5">
+<data key="endline">70</data>
+<data key="startline">70</data>
+<data key="sourcecode">__VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E5" source="N5" target="N6">
+<data key="endline">70</data>
+<data key="startline">70</data>
+<data key="sourcecode">N = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E6" source="N6" target="N7">
+<data key="endline">70</data>
+<data key="startline">70</data>
+<data key="sourcecode">N = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E7" source="N6" target="N8">
+<data key="endline">70</data>
+<data key="startline">70</data>
+<data key="sourcecode">N = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E8" source="N8" target="N9">
+<data key="endline">70</data>
+<data key="startline">70</data>
+<data key="sourcecode">__VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E9" source="N9" target="N10">
+<data key="endline">70</data>
+<data key="startline">70</data>
+<data key="sourcecode">N = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E10" source="N10" target="N11">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">create_fresh_int_array(N)</data>
+</edge>
+<edge id="E11" source="N11" target="N12">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">create_fresh_int_array(N)</data>
+</edge>
+<edge id="E12" source="N11" target="N13">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">create_fresh_int_array(N)</data>
+</edge>
+<edge id="E13" source="N13" target="N14">
+<data key="endline">87</data>
+<data key="startline">87</data>
+<data key="sourcecode">assume_abort_if_not(size &gt;= 0)</data>
+</edge>
+<edge id="E14" source="N14" target="N15">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!cond]</data>
+</edge>
+<edge id="E15" source="N14" target="N16">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E16" source="N15" target="N16">
+<data key="endline">27</data>
+<data key="startline">27</data>
+<data key="sourcecode">abort()</data>
+</edge>
+<edge id="E17" source="N16" target="N17">
+<data key="endline">87</data>
+<data key="startline">87</data>
+<data key="sourcecode">assume_abort_if_not(size &gt;= 0)</data>
+</edge>
+<edge id="E18" source="N17" target="N18">
+<data key="endline">88</data>
+<data key="startline">88</data>
+<data key="sourcecode">assume_abort_if_not(size &lt;= (((size_t)4294967295) / sizeof(int)))</data>
+</edge>
+<edge id="E19" source="N18" target="N19">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!cond]</data>
+</edge>
+<edge id="E20" source="N18" target="N20">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E21" source="N19" target="N20">
+<data key="endline">27</data>
+<data key="startline">27</data>
+<data key="sourcecode">abort()</data>
+</edge>
+<edge id="E22" source="N20" target="N21">
+<data key="endline">88</data>
+<data key="startline">88</data>
+<data key="sourcecode">assume_abort_if_not(size &lt;= (((size_t)4294967295) / sizeof(int)))</data>
+</edge>
+<edge id="E23" source="N21" target="N22">
+<data key="endline">89</data>
+<data key="startline">89</data>
+<data key="sourcecode">malloc(sizeof(int) * (size_t)size)</data>
+</edge>
+<edge id="E24" source="N22" target="N23">
+<data key="endline">89</data>
+<data key="startline">89</data>
+<data key="sourcecode">int *arr = (int *)malloc(sizeof(int) * (size_t)size);</data>
+</edge>
+<edge id="E25" source="N23" target="N24">
+<data key="endline">89</data>
+<data key="startline">89</data>
+<data key="sourcecode">malloc(sizeof(int) * (size_t)size)</data>
+</edge>
+<edge id="E26" source="N24" target="N25">
+<data key="endline">90</data>
+<data key="startline">90</data>
+<data key="sourcecode">int i = 0;</data>
+</edge>
+<edge id="E27" source="N25" target="N26">
+<data key="endline">90</data>
+<data key="startline">90</data>
+<data key="sourcecode">[i &lt; size]</data>
+</edge>
+<edge id="E28" source="N25" target="N27">
+<data key="endline">90</data>
+<data key="startline">90</data>
+<data key="sourcecode">[!(i &lt; size)]</data>
+</edge>
+<edge id="E29" source="N26" target="N28">
+<data key="endline">92</data>
+<data key="startline">92</data>
+<data key="sourcecode">__VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E30" source="N27" target="N29">
+<data key="endline">94</data>
+<data key="startline">94</data>
+<data key="sourcecode">return arr;</data>
+</edge>
+<edge id="E31" source="N28" target="N30">
+<data key="endline">92</data>
+<data key="startline">92</data>
+<data key="sourcecode">arr[i] = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E32" source="N29" target="N31">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">create_fresh_int_array(N)</data>
+</edge>
+<edge id="E33" source="N30" target="N32">
+<data key="endline">92</data>
+<data key="startline">92</data>
+<data key="sourcecode">arr[i] = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E34" source="N30" target="N33">
+<data key="endline">92</data>
+<data key="startline">92</data>
+<data key="sourcecode">arr[i] = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E35" source="N31" target="N34">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">A = create_fresh_int_array(N)</data>
+</edge>
+<edge id="E36" source="N33" target="N35">
+<data key="endline">92</data>
+<data key="startline">92</data>
+<data key="sourcecode">__VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E37" source="N34" target="N36">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">A = create_fresh_int_array(N)</data>
+</edge>
+<edge id="E38" source="N34" target="N37">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">A = create_fresh_int_array(N)</data>
+</edge>
+<edge id="E39" source="N35" target="N38">
+<data key="endline">92</data>
+<data key="startline">92</data>
+<data key="sourcecode">arr[i] = __VERIFIER_nondet_int()</data>
+</edge>
+<edge id="E40" source="N37" target="N39">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">create_fresh_int_array(N)</data>
+</edge>
+<edge id="E41" source="N38" target="N25">
+<data key="endline">90</data>
+<data key="startline">90</data>
+<data key="sourcecode">i++</data>
+</edge>
+<edge id="E42" source="N39" target="N40">
+<data key="endline">71</data>
+<data key="startline">71</data>
+<data key="sourcecode">A = create_fresh_int_array(N)</data>
+</edge>
+<edge id="E43" source="N40" target="N41">
+<data key="endline">72</data>
+<data key="startline">72</data>
+<data key="sourcecode">N &gt; 0</data>
+</edge>
+<edge id="E44" source="N41" target="N42">
+<data key="endline">72</data>
+<data key="startline">72</data>
+<data key="sourcecode">N &gt; 0</data>
+</edge>
+<edge id="E45" source="N41" target="N43">
+<data key="endline">72</data>
+<data key="startline">72</data>
+<data key="sourcecode">N &gt; 0</data>
+</edge>
+<edge id="E46" source="N43" target="N44">
+<data key="endline">72</data>
+<data key="startline">72</data>
+<data key="sourcecode">assume_abort_if_not(N &gt; 0)</data>
+</edge>
+<edge id="E47" source="N44" target="N45">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!cond]</data>
+</edge>
+<edge id="E48" source="N44" target="N46">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E49" source="N45" target="N46">
+<data key="endline">27</data>
+<data key="startline">27</data>
+<data key="sourcecode">abort()</data>
+</edge>
+<edge id="E50" source="N46" target="N47">
+<data key="endline">72</data>
+<data key="startline">72</data>
+<data key="sourcecode">assume_abort_if_not(N &gt; 0)</data>
+</edge>
+<edge id="E51" source="N47" target="N48">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E52" source="N48" target="N49">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E53" source="N48" target="N50">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E54" source="N50" target="N51">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">min = A[0]</data>
+</edge>
+<edge id="E55" source="N51" target="N52">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">min = A[0]</data>
+</edge>
+<edge id="E56" source="N51" target="N53">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">min = A[0]</data>
+</edge>
+<edge id="E57" source="N53" target="N54">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">min = A[0]</data>
+</edge>
+<edge id="E58" source="N53" target="N55">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">min = A[0]</data>
+</edge>
+<edge id="E59" source="N55" target="N56">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E60" source="N56" target="N57">
+<data key="endline">73</data>
+<data key="startline">73</data>
+<data key="sourcecode">min = A[0]</data>
+</edge>
+<edge id="E61" source="N57" target="N58">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E62" source="N58" target="N59">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E63" source="N58" target="N60">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E64" source="N60" target="N61">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">max = A[0]</data>
+</edge>
+<edge id="E65" source="N61" target="N62">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">max = A[0]</data>
+</edge>
+<edge id="E66" source="N61" target="N63">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">max = A[0]</data>
+</edge>
+<edge id="E67" source="N63" target="N64">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">max = A[0]</data>
+</edge>
+<edge id="E68" source="N63" target="N65">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">max = A[0]</data>
+</edge>
+<edge id="E69" source="N65" target="N66">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">A[0]</data>
+</edge>
+<edge id="E70" source="N66" target="N67">
+<data key="endline">74</data>
+<data key="startline">74</data>
+<data key="sourcecode">max = A[0]</data>
+</edge>
+<edge id="E71" source="N67" target="N68">
+<data key="endline">75</data>
+<data key="startline">75</data>
+<data key="sourcecode">pthread_create(&amp;t1, 0, thread1, 0)</data>
+</edge>
+<edge id="E72" source="N68" target="N69">
+<data key="endline">76</data>
+<data key="startline">76</data>
+<data key="sourcecode">pthread_create(&amp;t2, 0, thread2, 0)</data>
+</edge>
+<edge id="E73" source="N69" target="N70">
+<data key="endline">77</data>
+<data key="startline">77</data>
+<data key="sourcecode">pthread_create(&amp;t3, 0, thread3, 0)</data>
+</edge>
+<edge id="E74" source="N70" target="N71">
+<data key="endline">81</data>
+<data key="startline">81</data>
+<data key="sourcecode">!v_assert</data>
+</edge>
+<edge id="E75" source="N71" target="N72">
+<data key="endline">81</data>
+<data key="startline">81</data>
+<data key="sourcecode">!v_assert</data>
+</edge>
+<edge id="E76" source="N71" target="N73">
+<data key="endline">81</data>
+<data key="startline">81</data>
+<data key="sourcecode">!v_assert</data>
+</edge>
+<edge id="E77" source="N73" target="N74">
+<data key="endline">81</data>
+<data key="startline">81</data>
+<data key="sourcecode">assume_abort_if_not(!v_assert)</data>
+</edge>
+<edge id="E78" source="N74" target="N75">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!cond]</data>
+</edge>
+<edge id="E79" source="N74" target="N76">
+<data key="endline">25</data>
+<data key="startline">25</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E80" source="N75" target="N76">
+<data key="endline">27</data>
+<data key="startline">27</data>
+<data key="sourcecode">abort()</data>
+</edge>
+<edge id="E81" source="N76" target="N77">
+<data key="endline">81</data>
+<data key="startline">81</data>
+<data key="sourcecode">assume_abort_if_not(!v_assert)</data>
+</edge>
+<edge id="E82" source="N77" target="N78">
+<data key="endline">82</data>
+<data key="startline">82</data>
+<data key="sourcecode">reach_error()</data>
+</edge>
+<edge id="E83" source="N78" target="N79">
+<data key="endline">11</data>
+<data key="startline">11</data>
+<data key="sourcecode">__assert_fail(&quot;0&quot;, &quot;popl20-more-min-le-max.wvr.c&quot;, 21, __extension__ __PRETTY_FUNCTION__)</data>
+</edge>
+<edge id="E84" source="N79" target="N80">
+<data key="endline">11</data>
+<data key="startline">11</data>
+<data key="sourcecode">\read(__PRETTY_FUNCTION__)</data>
+</edge>
+<edge id="E85" source="N80" target="N81">
+<data key="endline">82</data>
+<data key="startline">82</data>
+<data key="sourcecode">reach_error()</data>
+</edge>
+<edge id="E86" source="N81" target="N82">
+<data key="endline">83</data>
+<data key="startline">83</data>
+<data key="sourcecode">return 0;</data>
+</edge>
+</graph>
+</graphml>

@@ -1,0 +1,32 @@
+[L3]                0  pthread_mutex_t mutex1 = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [mutex1={1:0}]
+[L4]                0  pthread_mutex_t mutex2 = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [mutex1={1:0}, mutex2={2:0}]
+[L15]               0  pthread_t id;
+       VAL             [mutex1={1:0}, mutex2={2:0}]
+[L16]               0  int i;
+       VAL             [i={5:0}, mutex1={1:0}, mutex2={2:0}]
+[L17]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, (void *)&i)
+       VAL             [\at(arg, Pre)={5:0}, i={5:0}, id=-1, mutex1={1:0}, mutex2={2:0}]
+[L7]                1  int *p = (int *)arg;
+       VAL             [\at(arg, Pre)={5:0}, arg={5:0}, mutex1={1:0}, mutex2={2:0}, p={5:0}]
+[L9]   EXPR         1  \read(*p)
+       VAL             [\at(arg, Pre)={5:0}, arg={5:0}, mutex1={1:0}, mutex2={2:0}, p={5:0}]
+[L9]                1  (*p)++
+       VAL             [\at(arg, Pre)={5:0}, arg={5:0}, mutex1={1:0}, mutex2={2:0}, p={5:0}]
+[L19]  EXPR         0  \read(i)
+       VAL             [\at(arg, Pre)={5:0}, arg={5:0}, i={5:0}, id=-1, mutex1={1:0}, mutex2={2:0}, p={5:0}]
+[L19]               0  i++
+       VAL             [\at(arg, Pre)={5:0}, arg={5:0}, i={5:0}, id=-1, mutex1={1:0}, mutex2={2:0}, p={5:0}]
+[L9]                1  (*p)++
+       VAL             [\at(arg, Pre)={5:0}, arg={5:0}, mutex1={1:0}, mutex2={2:0}, p={5:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [(*p)++] [9]
+	* C: [(*p)++] [9]
+	* C: [(*p)++] [9]
+	* C: [i++] [19]
+	* C: [(*p)++] [9]
+and
+	C: [(*p)++] [9]
+

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+<key id="programfile" attr.name="programfile" for="graph"/>
+<key id="programhash" attr.name="programhash" for="graph"/>
+<key id="sourcecodelang" attr.name="sourcecodelang" for="graph"/>
+<key id="producer" attr.name="producer" for="graph"/>
+<key id="specification" attr.name="specification" for="graph"/>
+<key id="creationtime" attr.name="creationtime" for="graph"/>
+<key id="witness-type" attr.name="witness-type" for="graph"/>
+<key id="architecture" attr.name="architecture" for="graph"/>
+<key id="entry" attr.name="entry" for="node">
+<default>false</default>
+</key>
+<key id="nodetype" attr.name="nodetype" for="node">
+<default>path</default>
+</key>
+<key id="violation" attr.name="violation" for="node">
+<default>false</default>
+</key>
+<key id="cyclehead" attr.name="cyclehead" for="node">
+<default>false</default>
+</key>
+<key id="invariant" attr.name="invariant" for="node">
+<default>true</default>
+</key>
+<key id="threadId" attr.name="threadId" for="edge"/>
+<key id="endline" attr.name="endline" for="edge"/>
+<key id="enterLoopHead" attr.name="enterLoopHead" for="edge">
+<default>false</default>
+</key>
+<key id="createThread" attr.name="createThread" for="edge"/>
+<key id="enterFunction" attr.name="enterFunction" for="edge"/>
+<key id="startline" attr.name="startline" for="edge"/>
+<key id="returnFrom" attr.name="returnFrom" for="edge"/>
+<key id="assumption" attr.name="assumption" for="edge"/>
+<key id="tokens" attr.name="tokens" for="edge"/>
+<key id="control" attr.name="control" for="edge"/>
+<key id="originfile" attr.name="originfile" for="edge">
+<default>/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</default>
+</key>
+<key id="sourcecode" attr.name="sourcecode" for="edge"/>
+<graph edgedefault="directed">
+<data key="programfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="programhash">d382e4c573960dbf7f2a386b0ae194f9dd5ddac58a7b1d909da0278580e051a8</data>
+<data key="sourcecodelang">C</data>
+<data key="producer">GemCutter</data>
+<data key="specification">CHECK( init(main()), LTL(G ! data-race) )
+
+</data>
+<data key="creationtime">2026-03-30T10:34:34Z</data>
+<data key="witness-type">violation_witness</data>
+<data key="architecture">32bit</data>
+<node id="N0">
+<data key="entry">true</data>
+</node>
+<node id="N1"/>
+<node id="N2"/>
+<node id="N3"/>
+<node id="N4"/>
+<node id="N5"/>
+<node id="N6"/>
+<node id="N7"/>
+<node id="N8"/>
+<node id="N9"/>
+<node id="N10"/>
+<node id="N11"/>
+<node id="N12"/>
+<node id="N13"/>
+<node id="N14"/>
+<node id="N15"/>
+<node id="N16"/>
+<node id="N17"/>
+<node id="N18"/>
+<node id="N19"/>
+<node id="N20">
+<data key="violation">true</data>
+</node>
+<edge id="E0" source="N0" target="N1">
+<data key="threadId">0</data>
+<data key="endline">29</data>
+<data key="startline">29</data>
+<data key="assumption">SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">const int SIGMA = 16;</data>
+</edge>
+<edge id="E1" source="N1" target="N2">
+<data key="threadId">0</data>
+<data key="endline">30</data>
+<data key="startline">30</data>
+<data key="assumption">array_index == -1 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">int *array;</data>
+</edge>
+<edge id="E2" source="N2" target="N3">
+<data key="threadId">0</data>
+<data key="endline">31</data>
+<data key="startline">31</data>
+<data key="assumption">array_index == -1 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">int array_index = -1;</data>
+</edge>
+<edge id="E3" source="N3" target="N4">
+<data key="threadId">0</data>
+<data key="endline">39</data>
+<data key="startline">39</data>
+<data key="assumption">array_index == -1 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">int tid, sum;</data>
+</edge>
+<edge id="E4" source="N4" target="N5">
+<data key="threadId">0</data>
+<data key="endline">40</data>
+<data key="startline">40</data>
+<data key="assumption">array_index == -1 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">pthread_t *t;</data>
+</edge>
+<edge id="E5" source="N5" target="N6">
+<data key="threadId">0</data>
+<data key="endline">41</data>
+<data key="startline">41</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; array_index == -1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">t = (pthread_t *)malloc(sizeof(pthread_t) * SIGMA)</data>
+</edge>
+<edge id="E6" source="N6" target="N7">
+<data key="threadId">0</data>
+<data key="endline">42</data>
+<data key="startline">42</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">array = (int *)malloc(sizeof(int) * SIGMA)</data>
+</edge>
+<edge id="E7" source="N7" target="N8">
+<data key="threadId">0</data>
+<data key="endline">43</data>
+<data key="enterFunction">assume_abort_if_not</data>
+<data key="startline">43</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; cond == 1 &amp;&amp; array_index == -1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">assume_abort_if_not(t)</data>
+</edge>
+<edge id="E8" source="N8" target="N9">
+<data key="threadId">0</data>
+<data key="endline">4</data>
+<data key="startline">4</data>
+<data key="control">condition-false</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E9" source="N9" target="N10">
+<data key="threadId">0</data>
+<data key="endline">43</data>
+<data key="startline">43</data>
+<data key="returnFrom">assume_abort_if_not</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; array_index == -1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">assume_abort_if_not(t)</data>
+</edge>
+<edge id="E10" source="N10" target="N11">
+<data key="threadId">0</data>
+<data key="endline">44</data>
+<data key="enterFunction">assume_abort_if_not</data>
+<data key="startline">44</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; array_index == -1 &amp;&amp; cond == 8</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">assume_abort_if_not(array)</data>
+</edge>
+<edge id="E11" source="N11" target="N12">
+<data key="threadId">0</data>
+<data key="endline">4</data>
+<data key="startline">4</data>
+<data key="control">condition-false</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E12" source="N12" target="N13">
+<data key="threadId">0</data>
+<data key="endline">44</data>
+<data key="startline">44</data>
+<data key="returnFrom">assume_abort_if_not</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; tid == 0 &amp;&amp; array_index == -1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">assume_abort_if_not(array)</data>
+</edge>
+<edge id="E13" source="N13" target="N14">
+<data key="threadId">0</data>
+<data key="endline">45</data>
+<data key="startline">45</data>
+<data key="assumption">tid == 0 &amp;&amp; array_index == 0 &amp;&amp; SIGMA == 16</data>
+<data key="control">condition-true</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">[tid &lt; SIGMA]</data>
+</edge>
+<edge id="E14" source="N14" target="N15">
+<data key="threadId">0</data>
+<data key="endline">47</data>
+<data key="startline">47</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; array_index == 0 &amp;&amp; tid == 0</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">array_index++</data>
+</edge>
+<edge id="E15" source="N15" target="N16">
+<data key="threadId">0</data>
+<data key="endline">48</data>
+<data key="createThread">1</data>
+<data key="startline">48</data>
+<data key="assumption">SIGMA == 16 &amp;&amp; array_index == 0</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">pthread_create(&amp;t[tid], 0, thread, 0)</data>
+</edge>
+<edge id="E16" source="N16" target="N17">
+<data key="threadId">1</data>
+<data key="endline">34</data>
+<data key="startline">34</data>
+<data key="assumption">tid == 1 &amp;&amp; array_index == 0 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">array[array_index] = 1</data>
+</edge>
+<edge id="E17" source="N17" target="N18">
+<data key="threadId">0</data>
+<data key="endline">45</data>
+<data key="startline">45</data>
+<data key="assumption">array_index == 1 &amp;&amp; SIGMA == 16 &amp;&amp; tid == 1</data>
+<data key="control">condition-true</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">[tid &lt; SIGMA]</data>
+</edge>
+<edge id="E18" source="N18" target="N19">
+<data key="threadId">0</data>
+<data key="endline">47</data>
+<data key="startline">47</data>
+<data key="assumption">array_index == 1 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">array_index++</data>
+</edge>
+<edge id="E19" source="N19" target="N20">
+<data key="threadId">1</data>
+<data key="endline">34</data>
+<data key="startline">34</data>
+<data key="assumption">array_index == 1 &amp;&amp; SIGMA == 16</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread/sigma/code.c</data>
+<data key="sourcecode">array[array_index] = 1</data>
+</edge>
+</graph>
+</graphml>

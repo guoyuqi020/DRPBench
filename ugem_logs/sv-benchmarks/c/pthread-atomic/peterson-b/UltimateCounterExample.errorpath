@@ -1,0 +1,46 @@
+[L12]               0  int flag1 = 0, flag2 = 0;
+       VAL             [flag1=0, flag2=0]
+[L13]               0  int turn;
+       VAL             [flag1=0, flag2=0, turn=0]
+[L14]               0  int x;
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L41]               0  pthread_t t1, t2;
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L42]  FCALL, FORK  0  pthread_create(&t1, 0, thr1, 0)
+       VAL             [flag1=0, flag2=0, t1=-1, turn=0, x=0]
+[L17]               1  flag1 = 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L18]               1  turn = 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L19]  COND TRUE    1  flag2 == 1 && turn == 1
+[L19]  EXPR         1  flag2 == 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L19]               1  flag2 == 1 && turn == 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L19]  COND FALSE   1  !(flag2 == 1 && turn == 1)
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L22]               1  x = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L23]  EXPR         1  assert(x <= 0)
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L23]  COND FALSE   1  !(assert(x <= 0))
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L24]               1  flag1 = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=0, turn=1, x=0]
+[L43]  FCALL, FORK  0  pthread_create(&t2, 0, thr2, 0)
+       VAL             [flag1=0, flag2=0, t1=-1, t2=0, turn=1, x=0]
+[L29]               2  flag2 = 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=1, x=0]
+[L30]               2  turn = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=0, x=0]
+[L31]  COND TRUE    2  flag1 == 1 && turn == 0
+[L31]               2  flag1 == 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=0, x=0]
+[L24]               1  flag1 = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=0, x=0]
+
+Now there is a data race on ~flag1~0 between 
+	C: [flag1 == 1] [31]
+and
+	C: [flag1 = 0] [24]
+

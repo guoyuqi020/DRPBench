@@ -1,0 +1,56 @@
+[L4]                0  int *x;
+       VAL             [x={0:0}]
+[L5]                0  int *y;
+       VAL             [x={0:0}, y={0:0}]
+[L6]                0  pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [m={1:0}, x={0:0}, y={0:0}]
+[L17]               0  pthread_t id;
+       VAL             [m={1:0}, x={0:0}, y={0:0}]
+[L18]               0  int *z;
+       VAL             [m={1:0}, x={0:0}, y={0:0}]
+[L19]               0  x = malloc(sizeof(int))
+       VAL             [m={1:0}, x={-2:0}, y={0:0}]
+[L20]               0  y = malloc(sizeof(int))
+       VAL             [m={1:0}, x={-2:0}, y={-3:0}]
+[L21]               0  z = y
+       VAL             [m={1:0}, x={-2:0}, y={-3:0}, z={-3:0}]
+[L22]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, id=-1, m={1:0}, x={-2:0}, y={-3:0}, z={-3:0}]
+[L24]  EXPR         0  *x
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, id=-1, m={1:0}, x={-2:0}, y={-3:0}, z={-3:0}]
+[L24]  EXPR         0  \read(*x)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, id=-1, m={1:0}, x={-2:0}, y={-3:0}, z={-3:0}]
+[L24]               0  printf("%d\n", *x)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, id=-1, m={1:0}, x={-2:0}, y={-3:0}, z={-3:0}]
+[L10]  EXPR         1  *x
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, m={1:0}, x={-2:0}, y={-3:0}]
+[L10]               1  *x = 3
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, m={1:0}, x={-2:0}, y={-3:0}]
+[L11]  EXPR         1  *y
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, m={1:0}, x={-2:0}, y={-3:0}]
+[L11]               1  *y = 8
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, m={1:0}, x={-2:0}, y={-3:0}]
+[L26]               0  \read(*z)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, id=-1, m={1:0}, x={-2:0}, y={-3:0}, z={-3:0}]
+[L11]               1  *y = 8
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, m={1:0}, x={-2:0}, y={-3:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [printf("%d\n", *x)] [24]
+	* C: [printf("%d\n", *x)] [24]
+	* C: [*x = 3] [10]
+	* C: [printf("%d\n", *x)] [24]
+	* C: [*y] [11]
+	* C: [*x = 3] [10]
+	* C: [*x = 3] [10]
+	* C: [printf("%d\n", *x)] [24]
+	* C: [*x = 3] [10]
+	* C: [y = malloc(sizeof(int))] [20]
+	* C: [*x] [10]
+	* C: [z = y] [21]
+	* C: [printf("%d\n", *z)] [26]
+	* C: [*x] [24]
+	* C: [x = malloc(sizeof(int))] [19]
+and
+	C: [*y = 8] [11]
+

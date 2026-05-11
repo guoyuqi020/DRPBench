@@ -1,0 +1,64 @@
+[L2]                0  int data;
+       VAL             [data=0]
+[L3]                0  pthread_mutex_t m[10];
+       VAL             [data=0, m={1:0}]
+[L13]               0  int i = 0;
+       VAL             [data=0, i=0, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=1, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=2, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=3, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=4, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=5, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=6, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=7, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=8, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=9, m={1:0}]
+[L13]  COND TRUE    0  i < 10
+       VAL             [data=0, m={1:0}]
+[L13]               0  i++
+       VAL             [data=0, i=10, m={1:0}]
+[L13]  COND FALSE   0  !(i < 10)
+       VAL             [data=0, m={1:0}]
+[L15]               0  pthread_t id;
+       VAL             [data=0, m={1:0}]
+[L16]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, data=0, id=-1, m={1:0}]
+[L7]                1  data++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=1, m={1:0}]
+[L18]               0  data++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=1, id=-1, m={1:0}]
+[L7]                1  data++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=1, m={1:0}]
+
+Now there is a data race on ~data~0 between 
+	C: [data++] [18]
+and
+	C: [data++] [7]
+

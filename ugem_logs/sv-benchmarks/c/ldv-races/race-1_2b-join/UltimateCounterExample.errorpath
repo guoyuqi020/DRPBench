@@ -1,0 +1,33 @@
+[L23]               0  pthread_t t1;
+       VAL             [t1=0]
+[L24]               0  pthread_mutex_t mutex;
+       VAL             [mutex={1:0}, t1=0]
+[L25]               0  int pdev;
+       VAL             [mutex={1:0}, pdev=0, t1=0]
+[L60]  CALL         0  module_init()
+[L36]               0  pdev = 1
+       VAL             [mutex={1:0}, pdev=1, t1=0]
+[L37]  EXPR         0  pdev == 1
+       VAL             [mutex={1:0}, pdev=1, t1=0]
+[L37]  CALL         0  ldv_assert(pdev == 1)
+[L14]  COND FALSE   0  !(!expression)
+       VAL             [\at(expression, Pre)=1, expression=1, mutex={1:0}, pdev=1, t1=0]
+[L37]  RET          0  ldv_assert(pdev == 1)
+[L38]  COND TRUE    0  __VERIFIER_nondet_int()
+       VAL             [mutex={1:0}, pdev=1, t1=0]
+[L40]               0  pthread_create(&t1, NULL, thread1, NULL)
+       VAL             [mutex={1:0}, pdev=1, t1=-1]
+[L40]  FCALL, FORK  0  pthread_create(&t1, NULL, thread1, NULL)
+       VAL             [\at(arg, Pre)={0:0}, mutex={1:0}, pdev=1, t1=-1]
+[L29]               1  pdev = 6
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, mutex={1:0}, pdev=6, t1=-1]
+[L41]               0  pdev = 2
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, mutex={1:0}, pdev=2, t1=-1]
+[L29]               1  pdev = 6
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, mutex={1:0}, pdev=2, t1=-1]
+
+Now there is a data race on ~pdev~0 between 
+	C: [pdev = 2] [41]
+and
+	C: [pdev = 6] [29]
+

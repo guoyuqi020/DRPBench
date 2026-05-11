@@ -1,0 +1,38 @@
+[L20]               0  int threads_total = __VERIFIER_nondet_int();
+       VAL             [threads_total=1]
+[L21]  CALL         0  assume_abort_if_not(threads_total >= 0)
+[L6]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1]
+[L21]  RET          0  assume_abort_if_not(threads_total >= 0)
+[L22]               0  pthread_t *tids = malloc(threads_total * sizeof(pthread_t));
+       VAL             [threads_total=1, tids={-2:0}]
+[L23]  EXPR, FCALL  0  calloc(threads_total, sizeof(int))
+[L23]               0  int *is = calloc(threads_total, sizeof(int));
+       VAL             [is={-3:0}, threads_total=1, tids={-2:0}]
+[L24]               0  int i = 0;
+       VAL             [i=0, is={-3:0}, threads_total=1, tids={-2:0}]
+[L24]  COND TRUE    0  i < threads_total
+[L26]               0  pthread_create(&tids[i], NULL, &thread, &is[i])
+       VAL             [i=0, is={-3:0}, threads_total=1, tids={-2:0}]
+[L26]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, &is[i])
+       VAL             [\at(arg, Pre)={-3:0}, i=0, is={-3:0}, threads_total=1, tids={-2:0}]
+[L14]               1  int *p = arg;
+       VAL             [\at(arg, Pre)={-3:0}, arg={-3:0}, p={-3:0}]
+[L15]  EXPR         1  \read(*p)
+       VAL             [\at(arg, Pre)={-3:0}, arg={-3:0}, p={-3:0}]
+[L15]               1  int i = *p;
+       VAL             [\at(arg, Pre)={-3:0}, arg={-3:0}, p={-3:0}]
+[L27]               0  is[i] = i
+       VAL             [\at(arg, Pre)={-3:0}, arg={-3:0}, i=0, is={-3:0}, p={-3:0}, threads_total=1, tids={-2:0}]
+[L15]               1  int i = *p;
+       VAL             [\at(arg, Pre)={-3:0}, arg={-3:0}, p={-3:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [is[i] = i] [27]
+	* C: [pthread_create(&tids[i], NULL, &thread, &is[i])] [26]
+	* C: [pthread_create(&tids[i], NULL, &thread, &is[i])] [26]
+	* C: [pthread_create(&tids[i], NULL, &thread, &is[i])] [26]
+	* C: [pthread_create(&tids[i], NULL, &thread, &is[i])] [26]
+and
+	C: [int i = *p;] [15]
+

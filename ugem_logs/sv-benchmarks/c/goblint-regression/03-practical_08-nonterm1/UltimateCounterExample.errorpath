@@ -1,0 +1,31 @@
+[L4]                0  int myglobal;
+       VAL             [myglobal=0]
+[L5]                0  pthread_mutex_t mutex1 = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [mutex1={1:0}, myglobal=0]
+[L6]                0  pthread_mutex_t mutex2 = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [mutex1={1:0}, mutex2={2:0}, myglobal=0]
+[L26]               0  pthread_t id;
+       VAL             [mutex1={1:0}, mutex2={2:0}, myglobal=0]
+[L27]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [id=-1, mutex1={1:0}, mutex2={2:0}, myglobal=0]
+[L19]  EXPR         1  myglobal + 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, mutex1={1:0}, mutex2={2:0}, myglobal=0]
+[L19]               1  myglobal = myglobal + 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, mutex1={1:0}, mutex2={2:0}, myglobal=1]
+[L21]  CALL         1  fun()
+[L9]                1  int i = __VERIFIER_nondet_int();
+       VAL             [i=0, mutex1={1:0}, mutex2={2:0}, myglobal=1]
+[L11]  EXPR         1  myglobal + 1
+       VAL             [i=0, mutex1={1:0}, mutex2={2:0}, myglobal=1]
+[L11]               1  myglobal = myglobal + 1
+       VAL             [i=0, mutex1={1:0}, mutex2={2:0}, myglobal=2]
+[L29]               0  myglobal + 1
+       VAL             [id=-1, mutex1={1:0}, mutex2={2:0}, myglobal=2]
+[L11]               1  myglobal = myglobal + 1
+       VAL             [i=0, mutex1={1:0}, mutex2={2:0}, myglobal=2]
+
+Now there is a data race on ~myglobal~0 between 
+	C: [myglobal + 1] [29]
+and
+	C: [myglobal = myglobal + 1] [11]
+

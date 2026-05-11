@@ -1,0 +1,76 @@
+[L29]               0  const int SIGMA = 16;
+       VAL             [SIGMA=16]
+[L30]               0  int *array;
+       VAL             [SIGMA=16, array={0:0}]
+[L31]               0  int array_index = -1;
+       VAL             [SIGMA=16, array={0:0}, array_index=-1]
+[L39]               0  int tid, sum;
+       VAL             [SIGMA=16, array={0:0}, array_index=-1]
+[L40]               0  pthread_t *t;
+       VAL             [SIGMA=16, array={0:0}, array_index=-1]
+[L41]  EXPR         0  sizeof(pthread_t) * SIGMA
+       VAL             [SIGMA=16, array={0:0}, array_index=-1]
+[L41]               0  t = (pthread_t *)malloc(sizeof(pthread_t) * SIGMA)
+       VAL             [SIGMA=16, array={0:0}, array_index=-1, t={1:0}]
+[L42]  EXPR         0  sizeof(int) * SIGMA
+       VAL             [SIGMA=16, array={0:0}, array_index=-1, t={1:0}]
+[L42]               0  array = (int *)malloc(sizeof(int) * SIGMA)
+       VAL             [SIGMA=16, array={8:0}, array_index=-1, t={1:0}]
+[L43]  CALL         0  assume_abort_if_not(t)
+[L4]   COND FALSE   0  !(!cond)
+       VAL             [SIGMA=16, \at(cond, Pre)=1, array={8:0}, array_index=-1, cond=1]
+[L43]  RET          0  assume_abort_if_not(t)
+[L44]               0  assume_abort_if_not(array)
+       VAL             [SIGMA=16, array={8:0}, array_index=-1, t={1:0}]
+[L44]  CALL         0  assume_abort_if_not(array)
+[L4]   COND FALSE   0  !(!cond)
+       VAL             [SIGMA=16, \at(cond, Pre)=8, array={8:0}, array_index=-1, cond=8]
+[L44]  RET          0  assume_abort_if_not(array)
+[L45]               0  tid = 0
+       VAL             [SIGMA=16, array={8:0}, array_index=-1, t={1:0}, tid=0]
+[L45]  COND TRUE    0  tid < SIGMA
+[L45]               0  tid < SIGMA
+       VAL             [SIGMA=16, array={8:0}, array_index=-1, t={1:0}, tid=0]
+[L45]  COND TRUE    0  tid < SIGMA
+       VAL             [SIGMA=16, array={8:0}, array_index=-1, t={1:0}, tid=0]
+[L47]               0  array_index++
+       VAL             [SIGMA=16, array={8:0}, array_index=0, t={1:0}, tid=0]
+[L48]               0  pthread_create(&t[tid], 0, thread, 0)
+       VAL             [SIGMA=16, array={8:0}, array_index=0, t={1:0}, tid=0]
+[L48]  FCALL, FORK  0  pthread_create(&t[tid], 0, thread, 0)
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, array={8:0}, array_index=0, t={1:0}, tid=0]
+[L34]  EXPR         1  array[array_index]
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=0]
+[L34]  EXPR         1  array[array_index]
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=0]
+[L34]               1  array[array_index] = 1
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=0]
+[L45]               0  tid++
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=0, t={1:0}, tid=1]
+[L45]  COND TRUE    0  tid < SIGMA
+[L45]               0  tid < SIGMA
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=0, t={1:0}, tid=1]
+[L45]  COND TRUE    0  tid < SIGMA
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=0, t={1:0}, tid=1]
+[L47]               0  array_index++
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=1, t={1:0}, tid=1]
+[L34]               1  array[array_index] = 1
+       VAL             [SIGMA=16, \at(arg, Pre)={0:0}, arg={0:0}, array={8:0}, array_index=1]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [array_index++] [47]
+	* C: [pthread_create(&t[tid], 0, thread, 0)] [48]
+	* C: [pthread_create(&t[tid], 0, thread, 0)] [48]
+	* C: [sizeof(pthread_t) * SIGMA] [41]
+	* C: [sizeof(int) * SIGMA] [42]
+	* C: [array[array_index]] [34]
+	* C: [assume_abort_if_not(array)] [44]
+	* C: [pthread_create(&t[tid], 0, thread, 0)] [48]
+	* C: [array = (int *)malloc(sizeof(int) * SIGMA)] [42]
+	* C: [array_index++] [47]
+	* C: [tid < SIGMA] [45]
+	* C: [array[array_index]] [34]
+	* C: [pthread_create(&t[tid], 0, thread, 0)] [48]
+and
+	C: [array[array_index] = 1] [34]
+

@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: 78388237-125f-40d7-9ec7-290ecd2b50e8
+    creation_time: '2026-03-30T10:52:03Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/chl-name-comparator-symm.wvr/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/weaver/chl-name-comparator-symm.wvr/code.c: 1014d99c9190dc7bf029d9ae599d566497588b829fabb7354525a2e3d3aacdd3
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

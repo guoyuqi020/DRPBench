@@ -1,0 +1,50 @@
+[L12]               0  int x, y;
+       VAL             [x=0, y=0]
+[L13]               0  int b1, b2;
+       VAL             [b1=0, b2=0, x=0, y=0]
+[L14]               0  int X;
+       VAL             [X=0, b1=0, b2=0, x=0, y=0]
+[L91]               0  pthread_t t1, t2;
+       VAL             [X=0, b1=0, b2=0, x=0, y=0]
+[L92]  FCALL, FORK  0  pthread_create(&t1, 0, thr1, 0)
+       VAL             [X=0, b1=0, b2=0, t1=-1, x=0, y=0]
+[L17]  COND TRUE    1  1
+[L19]               1  b1 = 1
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=0, y=0]
+[L20]               1  x = 1
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=0]
+[L21]               1  y != 0
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=0]
+[L21]  COND FALSE   1  !(y != 0)
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=0]
+[L29]               1  y = 1
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=1]
+[L30]               1  x != 1
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=1]
+[L30]  COND FALSE   1  !(x != 1)
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=1]
+[L46]               1  X = 0
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=1]
+[L47]  EXPR         1  assert(X <= 0)
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=1]
+[L47]  COND FALSE   1  !(assert(X <= 0))
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=1]
+[L48]               1  y = 0
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=0, x=1, y=0]
+[L93]  FCALL, FORK  0  pthread_create(&t2, 0, thr2, 0)
+       VAL             [X=0, b1=1, b2=0, t1=-1, t2=0, x=1, y=0]
+[L54]  COND TRUE    2  1
+[L56]               2  b2 = 1
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=1, x=1, y=0]
+[L57]               2  x = 2
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=1, x=2, y=0]
+[L58]               2  y != 0
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=1, x=2, y=0]
+[L48]               1  y = 0
+       VAL             [X=0, \at(_, Pre)={0:0}, _={0:0}, b1=1, b2=1, x=2, y=0]
+
+Now there is a data race on ~y~0 between 
+	C: [y != 0] [58]
+and
+	C: [y = 0] [48]
+

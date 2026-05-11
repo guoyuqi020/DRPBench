@@ -1,0 +1,43 @@
+[L3]                0  int myglobal;
+       VAL             [myglobal=0]
+[L11]               0  pthread_t id[10];
+       VAL             [id={12:0}, myglobal=0]
+[L12]               0  int i;
+       VAL             [id={12:0}, myglobal=0]
+[L13]               0  i = 0
+       VAL             [i=0, id={12:0}, myglobal=0]
+[L13]  COND TRUE    0  i < 10
+       VAL             [myglobal=0]
+[L14]               0  pthread_create(&id[i], NULL, t_fun, NULL)
+       VAL             [i=0, id={12:0}, myglobal=0]
+[L14]  FCALL, FORK  0  pthread_create(&id[i], NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, i=0, id={12:0}, myglobal=0]
+[L6]                1  myglobal = 42
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, myglobal=42]
+[L13]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=1, id={12:0}, myglobal=42]
+[L13]  COND TRUE    0  i < 10
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, myglobal=42]
+[L14]               0  pthread_create(&id[i], NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=1, id={12:0}, myglobal=42]
+[L14]  FCALL, FORK  0  pthread_create(&id[i], NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=1, id={12:0}, myglobal=42]
+[L13]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=2, id={12:0}, myglobal=42]
+[L13]  COND TRUE    0  i < 10
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, myglobal=42]
+[L14]               0  pthread_create(&id[i], NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=2, id={12:0}, myglobal=42]
+[L14]  FCALL, FORK  0  pthread_create(&id[i], NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, i=2, id={12:0}, myglobal=42]
+[L6]                2  myglobal = 42
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, myglobal=42]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [pthread_create(&id[i], NULL, t_fun, NULL)] [14]
+	* C: [pthread_create(&id[i], NULL, t_fun, NULL)] [14]
+	* C: [pthread_create(&id[i], NULL, t_fun, NULL)] [14]
+	* C: [pthread_create(&id[i], NULL, t_fun, NULL)] [14]
+and
+	C: [myglobal = 42] [6]
+

@@ -1,0 +1,65 @@
+[L11]               0  int threads_alive = 0;
+       VAL             [threads_alive=0]
+[L12]               0  pthread_mutex_t threads_alive_mutex = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [threads_alive=0, threads_alive_mutex={1:0}]
+[L13]               0  pthread_cond_t threads_alive_cond = PTHREAD_COND_INITIALIZER;
+       VAL             [threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L14]               0  int data = 0;
+       VAL             [data=0, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L15]               0  pthread_mutex_t data_mutex = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L29]               0  int threads_total = __VERIFIER_nondet_int();
+       VAL             [data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L30]  CALL         0  assume_abort_if_not(threads_total >= 0)
+[L5]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L30]  RET          0  assume_abort_if_not(threads_total >= 0)
+[L31]               0  int i = 0;
+       VAL             [data=0, data_mutex={2:0}, i=0, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L31]  COND TRUE    0  i < threads_total
+       VAL             [data=0, data_mutex={2:0}, i=0, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L34]               0  threads_alive++
+       VAL             [data=0, data_mutex={2:0}, i=0, threads_alive=1, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L36]               0  pthread_t tid;
+       VAL             [data=0, data_mutex={2:0}, i=0, threads_alive=1, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L37]  FCALL, FORK  0  pthread_create(&tid, NULL, &thread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, data=0, data_mutex={2:0}, i=0, threads_alive=1, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2, tid=-1]
+[L31]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=1, threads_alive=1, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L31]  COND TRUE    0  i < threads_total
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=1, threads_alive=1, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L34]               0  threads_alive++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=1, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L36]               0  pthread_t tid;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=1, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L37]  FCALL, FORK  0  pthread_create(&tid, NULL, &thread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=1, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2, tid=0]
+[L31]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=2, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L31]  COND FALSE   0  !(i < threads_total)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, i=2, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L41]  COND TRUE    0  \read(threads_alive)
+[L41]  COND TRUE    0  \read(threads_alive)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L19]               2  data = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L19]               1  data = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L41]  COND TRUE    0  \read(threads_alive)
+[L41]  COND TRUE    0  \read(threads_alive)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=2, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L22]               2  threads_alive -= 2
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}]
+[L41]  COND TRUE    0  \read(threads_alive)
+[L41]  COND FALSE   0  !(\read(threads_alive))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L44]               0  return data;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}, threads_total=2]
+[L19]               1  data = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data=0, data_mutex={2:0}, threads_alive=0, threads_alive_cond=0, threads_alive_mutex={1:0}]
+
+Now there is a data race on ~data~0 between 
+	C: [return data;] [44]
+and
+	C: [data = __VERIFIER_nondet_int()] [19]
+

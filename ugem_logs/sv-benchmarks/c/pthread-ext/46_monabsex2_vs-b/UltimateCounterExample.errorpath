@@ -1,0 +1,40 @@
+[L19]               0  _Bool s = 0;
+       VAL             [s=0]
+[L20]               0  _Bool l = 0;
+       VAL             [l=0, s=0]
+[L30]               0  pthread_t t;
+       VAL             [l=0, s=0]
+[L31]  COND TRUE    0  1
+[L32]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [l=0, s=0, t=-3]
+[L31]  COND TRUE    0  1
+[L32]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [l=0, s=0, t=-2]
+[L31]  COND TRUE    0  1
+[L32]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [l=0, s=0, t=-1]
+[L23]  EXPR         3  assert(!l || s)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, s=0]
+[L23]  EXPR         3  assert(!l || s)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, s=0]
+[L23]  COND FALSE   3  !(assert(!l || s))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, s=0]
+[L24]  EXPR         3  s || 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, s=0]
+[L24]               3  s = s || 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=0, s=1]
+[L25]               3  l = 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=1, s=1]
+[L31]  COND TRUE    0  1
+[L32]  FCALL, FORK  0  pthread_create(&t, 0, thr1, 0)
+       VAL             [l=1, s=1, t=0]
+[L23]               1  assert(!l || s)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=1, s=1]
+[L25]               3  l = 1
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, l=1, s=1]
+
+Now there is a data race on ~l~0 between 
+	C: [assert(!l || s)] [23]
+and
+	C: [l = 1] [25]
+

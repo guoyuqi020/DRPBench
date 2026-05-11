@@ -1,0 +1,157 @@
+[L4-L8]               0  struct s
+{
+    int datum;
+    struct s *next;
+} *A;
+         VAL             [A={1:0}]
+[L19]                 0  pthread_mutex_t A_mutex = PTHREAD_MUTEX_INITIALIZER;
+         VAL             [A={1:0}, A_mutex={2:0}]
+[L20]                 0  pthread_mutex_t B_mutex = PTHREAD_MUTEX_INITIALIZER;
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}]
+[L35]                 0  pthread_t t1;
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}]
+[L36]                 0  struct s *p;
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}]
+[L37]                 0  A = malloc(sizeof(struct s))
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}]
+[L38]    EXPR         0  \read(*A)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}]
+[L38]                 0  init(A, 3)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}]
+[L38]    CALL         0  init(A, 3)
+[L11]                 0  p->datum = x
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(p, Pre)={10:0}, \at(x, Pre)=3, p={10:0}, x=3]
+[L12]                 0  p->next = NULL
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(p, Pre)={10:0}, \at(x, Pre)=3, p={10:0}, x=3]
+[L38]    RET          0  init(A, 3)
+[L39]    FCALL, FORK  0  pthread_create(&t1, NULL, t_fun, NULL)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, t1=-1]
+[L23]                 1  struct s *p = malloc(sizeof(struct s));
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-2:0}]
+[L24]    CALL         1  init(p, 7)
+[L11]                 1  p->datum = x
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(p, Pre)={-2:0}, \at(x, Pre)=7, p={-2:0}, x=7]
+[L12]                 1  p->next = NULL
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(p, Pre)={-2:0}, \at(x, Pre)=7, p={-2:0}, x=7]
+[L24]    RET          1  init(p, 7)
+[L26]    CALL         1  insert(p, &A)
+[L16]    EXPR         1  \read(**list)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(list, Pre)={1:0}, \at(p, Pre)={-2:0}, list={1:0}, p={-2:0}]
+[L16]                 1  p->next = *list
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(list, Pre)={1:0}, \at(p, Pre)={-2:0}, list={1:0}, p={-2:0}]
+[L17]                 1  *list = p
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(list, Pre)={1:0}, \at(p, Pre)={-2:0}, list={1:0}, p={-2:0}]
+[L26]    RET          1  insert(p, &A)
+[L29]    EXPR         1  p->datum
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-2:0}]
+[L29]                 1  p->datum++
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-2:0}]
+[L40]                 0  p = malloc(sizeof(struct s))
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L41]    CALL         0  init(p, 9)
+[L11]                 0  p->datum = x
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(p, Pre)={-3:0}, \at(x, Pre)=9, p={-3:0}, x=9]
+[L12]                 0  p->next = NULL
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(p, Pre)={-3:0}, \at(x, Pre)=9, p={-3:0}, x=9]
+[L41]    RET          0  init(p, 9)
+[L43]    CALL         0  insert(p, &A)
+[L16]    EXPR         0  \read(**list)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(list, Pre)={1:0}, \at(p, Pre)={-3:0}, list={1:0}, p={-3:0}]
+[L16]                 0  p->next = *list
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(list, Pre)={1:0}, \at(p, Pre)={-3:0}, list={1:0}, p={-3:0}]
+[L17]                 0  *list = p
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(list, Pre)={1:0}, \at(p, Pre)={-3:0}, list={1:0}, p={-3:0}]
+[L43]    RET          0  insert(p, &A)
+[L46]    EXPR         0  \read(*A)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L46]                 0  p = A
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L47]                 0  p->next
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L47]    COND TRUE    0  p->next
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L49]    EXPR         0  p->datum
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L49]                 0  printf("%d\n", p->datum)
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L50]    EXPR         0  p->next
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-3:0}, t1=-1]
+[L50]                 0  p = p->next
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-2:0}, t1=-1]
+[L47]                 0  p->next
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-2:0}, t1=-1]
+[L47]    COND TRUE    0  p->next
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-2:0}, t1=-1]
+[L49]                 0  p->datum
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, p={-2:0}, t1=-1]
+[L29]                 1  p->datum++
+         VAL             [A={1:0}, A_mutex={2:0}, B_mutex={3:0}, \at(arg, Pre)={0:0}, arg={0:0}, p={-2:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [printf("%d\n", p->datum)] [49]
+	* C: [p->next = *list] [16]
+	* C: [while (p->next)
+    {
+        printf("%d\n", p->datum);
+        p = p->next;
+    }] [47-51]
+	* C: [p->next = NULL] [12]
+	* C: [A = malloc(sizeof(struct s))] [37]
+	* C: [p->datum = x] [11]
+	* C: [A = malloc(sizeof(struct s))] [37]
+	* C: [*list = p] [17]
+	* C: [init(A, 3)] [38]
+	* C: [p = p->next] [50]
+	* C: [p = A] [46]
+	* C: [printf("%d\n", p->datum)] [49]
+	* C: [p->datum = x] [11]
+	* C: [p->datum = x] [11]
+	* C: [p = p->next] [50]
+	* C: [p->datum++] [29]
+	* C: [*list = p] [17]
+	* C: [p->next = *list] [16]
+	* C: [p->next = *list] [16]
+	* C: [p->next = *list] [16]
+	* C: [p->datum = x] [11]
+	* C: [p->datum++] [29]
+	* C: [A = malloc(sizeof(struct s))] [37]
+	* C: [p->next = *list] [16]
+	* C: [p->next = NULL] [12]
+	* C: [init(A, 3)] [38]
+	* C: [p->datum++] [29]
+	* C: [init(A, 3)] [38]
+	* C: [printf("%d\n", p->datum)] [49]
+	* C: [while (p->next)
+    {
+        printf("%d\n", p->datum);
+        p = p->next;
+    }] [47-51]
+	* C: [init(A, 3)] [38]
+	* C: [p = p->next] [50]
+	* C: [p = p->next] [50]
+	* C: [p->next = *list] [16]
+	* C: [while (p->next)
+    {
+        printf("%d\n", p->datum);
+        p = p->next;
+    }] [47-51]
+	* C: [p->next = NULL] [12]
+	* C: [p->next = NULL] [12]
+	* C: [p = A] [46]
+	* C: [p->datum++] [29]
+	* C: [printf("%d\n", p->datum)] [49]
+	* C: [p->next = *list] [16]
+	* C: [while (p->next)
+    {
+        printf("%d\n", p->datum);
+        p = p->next;
+    }] [47-51]
+	* C: [*list = p] [17]
+	* C: [p->next = *list] [16]
+	* C: [A = malloc(sizeof(struct s))] [37]
+	* C: [p = A] [46]
+	* C: [p = A] [46]
+	* C: [*list = p] [17]
+and
+	C: [p->datum++] [29]
+

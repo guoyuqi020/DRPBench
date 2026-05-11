@@ -1,0 +1,134 @@
+[L33]                0  volatile int lock1;
+        VAL             [lock1=0]
+[L34]                0  volatile int lock2;
+        VAL             [lock1=0, lock2=0]
+[L35]                0  volatile int counter;
+        VAL             [counter=0, lock1=0, lock2=0]
+[L108]               0  pthread_t t;
+        VAL             [counter=0, lock1=0, lock2=0]
+[L109]               0  counter = 0
+        VAL             [counter=0, lock1=0, lock2=0]
+[L110]               0  lock1 = 0
+        VAL             [counter=0, lock1=0, lock2=0]
+[L111]               0  lock2 = 0
+        VAL             [counter=0, lock1=0, lock2=0]
+[L112]               0  int i = 0;
+        VAL             [counter=0, i=0, lock1=0, lock2=0]
+[L113]  COND TRUE    0  1
+[L115]  COND TRUE    0  __VERIFIER_nondet_int()
+        VAL             [counter=0, i=0, lock1=0, lock2=0]
+[L117]  FCALL, FORK  0  pthread_create(&t, 0, producer, 0)
+        VAL             [counter=0, i=0, lock1=0, lock2=0, t=-2]
+[L113]  COND TRUE    0  1
+[L115]  COND FALSE   0  !(__VERIFIER_nondet_int())
+        VAL             [counter=0, i=0, lock1=0, lock2=0, t=-2]
+[L121]  FCALL, FORK  0  pthread_create(&t, 0, consumer, 0)
+        VAL             [counter=0, i=0, lock1=0, lock2=0, t=-1]
+[L92]   COND TRUE    2  1
+[L94]   CALL         2  acquire1()
+[L39]   EXPR         2  lock1 == 0
+[L39]   CALL         2  assume_abort_if_not(lock1 == 0)
+[L21]   COND FALSE   2  !(!cond)
+[L39]   RET          2  assume_abort_if_not(lock1 == 0)
+[L40]                2  lock1 = 1
+        VAL             [counter=0, lock1=1, lock2=0]
+[L94]   RET          2  acquire1()
+[L95]                2  counter > 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=0]
+[L95]   COND FALSE   2  !(counter > 0)
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=0]
+[L99]   CALL         2  release1()
+[L46]   EXPR         2  lock1 == 1
+[L46]   CALL         2  assume_abort_if_not(lock1 == 1)
+[L21]   COND FALSE   2  !(!cond)
+[L46]   RET          2  assume_abort_if_not(lock1 == 1)
+[L47]                2  lock1 = 0
+        VAL             [counter=0, lock1=0, lock2=0]
+[L99]   RET          2  release1()
+[L92]   COND TRUE    2  1
+[L94]   CALL         2  acquire1()
+[L113]  COND TRUE    0  1
+[L115]  COND TRUE    0  __VERIFIER_nondet_int()
+        VAL             [counter=0, i=0, lock1=0, lock2=0, t=-1]
+[L117]  FCALL, FORK  0  pthread_create(&t, 0, producer, 0)
+        VAL             [counter=0, i=0, lock1=0, lock2=0, t=0]
+[L66]                1  int batch = __VERIFIER_nondet_int();
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, batch=1, counter=0, lock1=0, lock2=0]
+[L67]   CALL         1  acquire2()
+[L53]   EXPR         1  lock2 == 0
+[L53]   CALL         1  assume_abort_if_not(lock2 == 0)
+[L21]   COND FALSE   1  !(!cond)
+[L53]   RET          1  assume_abort_if_not(lock2 == 0)
+[L54]                1  lock2 = 1
+        VAL             [counter=0, lock1=0, lock2=1]
+[L67]   RET          1  acquire2()
+[L68]   CALL         1  acquire1()
+[L39]   EXPR         1  lock1 == 0
+[L39]   CALL         1  assume_abort_if_not(lock1 == 0)
+[L21]   COND FALSE   1  !(!cond)
+[L39]   RET          1  assume_abort_if_not(lock1 == 0)
+[L40]                1  lock1 = 1
+        VAL             [counter=0, lock1=1, lock2=1]
+[L68]   RET          1  acquire1()
+[L69]                1  counter > 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, batch=1, counter=0, lock1=1, lock2=1]
+[L69]   COND FALSE   1  !(counter > 0)
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, batch=1, counter=0, lock1=1, lock2=1]
+[L78]   CALL         1  release1()
+[L46]   EXPR         1  lock1 == 1
+[L46]   CALL         1  assume_abort_if_not(lock1 == 1)
+[L21]   COND FALSE   1  !(!cond)
+[L46]   RET          1  assume_abort_if_not(lock1 == 1)
+[L47]                1  lock1 = 0
+        VAL             [counter=0, lock1=0, lock2=1]
+[L39]   EXPR         2  lock1 == 0
+[L39]   CALL         2  assume_abort_if_not(lock1 == 0)
+[L21]   COND FALSE   2  !(!cond)
+[L39]   RET          2  assume_abort_if_not(lock1 == 0)
+[L40]                2  lock1 = 1
+        VAL             [counter=0, lock1=1, lock2=1]
+[L94]   RET          2  acquire1()
+[L95]                2  counter > 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=1]
+[L78]   RET          1  release1()
+[L79]                1  counter = 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, batch=1, counter=0, lock1=1, lock2=1]
+[L95]   COND FALSE   2  !(counter > 0)
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=1]
+[L99]   CALL         2  release1()
+[L46]   EXPR         2  lock1 == 1
+[L46]   CALL         2  assume_abort_if_not(lock1 == 1)
+[L21]   COND FALSE   2  !(!cond)
+[L46]   RET          2  assume_abort_if_not(lock1 == 1)
+[L47]                2  lock1 = 0
+        VAL             [counter=0, lock1=0, lock2=1]
+[L99]   RET          2  release1()
+[L92]   COND TRUE    2  1
+[L94]   CALL         2  acquire1()
+[L39]   EXPR         2  lock1 == 0
+[L39]   CALL         2  assume_abort_if_not(lock1 == 0)
+[L21]   COND FALSE   2  !(!cond)
+[L39]   RET          2  assume_abort_if_not(lock1 == 0)
+[L40]                2  lock1 = 1
+        VAL             [counter=0, lock1=1, lock2=1]
+[L94]   RET          2  acquire1()
+[L95]                2  counter > 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=1]
+[L80]   COND TRUE    1  batch > 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, batch=1, counter=0, lock1=1, lock2=1]
+[L82]                1  counter++
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, batch=1, counter=1, lock1=1, lock2=1]
+[L95]   COND TRUE    2  counter > 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=1, lock1=1, lock2=1]
+[L101]               2  counter--
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=1]
+[L102]               2  counter >= 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=1]
+[L102]               2  counter >= 0
+        VAL             [\at(arg, Pre)={0:0}, arg={0:0}, counter=0, lock1=1, lock2=1]
+
+Now there is a data race on ~counter~0 between 
+	C: [counter++] [82]
+and
+	C: [counter >= 0] [102]
+

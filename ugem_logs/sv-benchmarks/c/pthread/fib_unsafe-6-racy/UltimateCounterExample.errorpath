@@ -1,0 +1,282 @@
+[L8]                0  int i, j;
+       VAL             [i=0, j=0]
+[L11]               0  int p, q;
+       VAL             [i=0, j=0, p=0, q=0]
+[L32]               0  int cur = 1, prev = 0, next = 0;
+       VAL             [cur=1, i=0, j=0, next=0, p=0, prev=0, q=0]
+[L33]               0  int x;
+       VAL             [cur=1, i=0, j=0, next=0, p=0, prev=0, q=0, x=0]
+[L46]               0  pthread_t id1, id2;
+       VAL             [\at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, cur=1, i=0, j=0, next=0, p=0, prev=0, q=0, x=0]
+[L48]               0  i = 1
+       VAL             [\at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, cur=1, i=1, j=0, next=0, p=0, prev=0, q=0, x=0]
+[L51]               0  j = 1
+       VAL             [\at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, cur=1, i=1, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L53]  FCALL, FORK  0  pthread_create(&id1, ((void *)0), t1, ((void *)0))
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, cur=1, i=1, id1=-1, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L54]  FCALL, FORK  0  pthread_create(&id2, ((void *)0), t2, ((void *)0))
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, cur=1, i=1, id1=-1, id2=0, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L55]  CALL, EXPR   0  fib()
+[L36]               0  x = 0
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=0, p=0, prev=0, q=0, x=0]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=0, q=0, x=0]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=1, q=0, x=0]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=1, q=0, x=0]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=1, q=0, x=1]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=1, q=0, x=1]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=1, q=0, x=1]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=1, p=0, prev=1, q=0, x=1]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=2, p=0, prev=1, q=0, x=1]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=1, i=1, j=1, next=2, p=0, prev=1, q=0, x=1]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=2, p=0, prev=1, q=0, x=1]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=2, p=0, prev=1, q=0, x=2]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=2, p=0, prev=1, q=0, x=2]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=2, p=0, prev=1, q=0, x=2]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=2, p=0, prev=1, q=0, x=2]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=3, p=0, prev=1, q=0, x=2]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=2, i=1, j=1, next=3, p=0, prev=2, q=0, x=2]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=3, p=0, prev=2, q=0, x=2]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=3, p=0, prev=2, q=0, x=3]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=3, p=0, prev=2, q=0, x=3]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=3, p=0, prev=2, q=0, x=3]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=3, p=0, prev=2, q=0, x=3]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=5, p=0, prev=2, q=0, x=3]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=3, i=1, j=1, next=5, p=0, prev=3, q=0, x=3]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=5, p=0, prev=3, q=0, x=3]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=5, p=0, prev=3, q=0, x=4]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=5, p=0, prev=3, q=0, x=4]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=5, p=0, prev=3, q=0, x=4]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=5, p=0, prev=3, q=0, x=4]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=8, p=0, prev=3, q=0, x=4]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=5, i=1, j=1, next=8, p=0, prev=5, q=0, x=4]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=8, p=0, prev=5, q=0, x=4]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=8, p=0, prev=5, q=0, x=5]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=8, p=0, prev=5, q=0, x=5]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=8, p=0, prev=5, q=0, x=5]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=8, p=0, prev=5, q=0, x=5]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=13, p=0, prev=5, q=0, x=5]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=8, i=1, j=1, next=13, p=0, prev=8, q=0, x=5]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=13, p=0, prev=8, q=0, x=5]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=13, p=0, prev=8, q=0, x=6]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=13, p=0, prev=8, q=0, x=6]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=13, p=0, prev=8, q=0, x=6]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=13, p=0, prev=8, q=0, x=6]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=21, p=0, prev=8, q=0, x=6]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=13, i=1, j=1, next=21, p=0, prev=13, q=0, x=6]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=21, p=0, prev=13, q=0, x=6]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=21, p=0, prev=13, q=0, x=7]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=21, p=0, prev=13, q=0, x=7]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=21, p=0, prev=13, q=0, x=7]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=21, p=0, prev=13, q=0, x=7]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=34, p=0, prev=13, q=0, x=7]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=21, i=1, j=1, next=34, p=0, prev=21, q=0, x=7]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=34, p=0, prev=21, q=0, x=7]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=34, p=0, prev=21, q=0, x=8]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=34, p=0, prev=21, q=0, x=8]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=34, p=0, prev=21, q=0, x=8]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=34, p=0, prev=21, q=0, x=8]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=55, p=0, prev=21, q=0, x=8]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=34, i=1, j=1, next=55, p=0, prev=34, q=0, x=8]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=55, p=0, prev=34, q=0, x=8]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=55, p=0, prev=34, q=0, x=9]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=55, p=0, prev=34, q=0, x=9]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=55, p=0, prev=34, q=0, x=9]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=55, p=0, prev=34, q=0, x=9]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=89, p=0, prev=34, q=0, x=9]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=55, i=1, j=1, next=89, p=0, prev=55, q=0, x=9]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=89, p=0, prev=55, q=0, x=9]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=89, p=0, prev=55, q=0, x=10]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=89, p=0, prev=55, q=0, x=10]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=89, p=0, prev=55, q=0, x=10]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=89, p=0, prev=55, q=0, x=10]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=144, p=0, prev=55, q=0, x=10]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=89, i=1, j=1, next=144, p=0, prev=89, q=0, x=10]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=144, p=0, prev=89, q=0, x=10]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=144, p=0, prev=89, q=0, x=11]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=144, p=0, prev=89, q=0, x=11]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=144, p=0, prev=89, q=0, x=11]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=144, p=0, prev=89, q=0, x=11]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=233, p=0, prev=89, q=0, x=11]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=144, i=1, j=1, next=233, p=0, prev=144, q=0, x=11]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=233, p=0, prev=144, q=0, x=11]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=233, p=0, prev=144, q=0, x=12]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=233, p=0, prev=144, q=0, x=12]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=233, p=0, prev=144, q=0, x=12]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=233, p=0, prev=144, q=0, x=12]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=377, p=0, prev=144, q=0, x=12]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=233, i=1, j=1, next=377, p=0, prev=233, q=0, x=12]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=377, p=0, prev=233, q=0, x=12]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=377, p=0, prev=233, q=0, x=13]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=377, p=0, prev=233, q=0, x=13]
+[L36]  COND TRUE    0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=377, p=0, prev=233, q=0, x=13]
+[L38]  EXPR         0  prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=377, p=0, prev=233, q=0, x=13]
+[L38]               0  next = prev + cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=610, p=0, prev=233, q=0, x=13]
+[L39]               0  prev = cur
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=377, i=1, j=1, next=610, p=0, prev=377, q=0, x=13]
+[L40]               0  cur = next
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=13]
+[L36]               0  x++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L36]  COND TRUE    0  x < 14
+[L36]               0  x < 14
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L36]  COND FALSE   0  !(x < 14)
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L42]               0  return prev;
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \result=377, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L55]  RET, EXPR    0  fib()
+[L55]               0  int correct = fib();
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, correct=377, cur=610, i=1, id1=-1, id2=0, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L56]  EXPR         0  i < correct
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, correct=377, cur=610, i=1, id1=-1, id2=0, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L56]               0  i < correct && j < correct
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, correct=377, cur=610, i=1, id1=-1, id2=0, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L56]               0  j < correct
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, argc=661, correct=377, cur=610, i=1, id1=-1, id2=0, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L14]               1  p = 0
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L14]  COND TRUE    1  p < 6
+[L14]               1  p < 6
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L14]  COND TRUE    1  p < 6
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=1, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L17]  EXPR         1  i + j
+[L17]               1  i = i + j
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=0, prev=377, q=0, x=14]
+[L14]               1  p++
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=1, prev=377, q=0, x=14]
+[L14]  COND TRUE    1  p < 6
+[L14]               1  p < 6
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=1, prev=377, q=0, x=14]
+[L14]  COND TRUE    1  p < 6
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=1, prev=377, q=0, x=14]
+[L24]               2  q = 0
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=1, prev=377, q=0, x=14]
+[L24]  COND TRUE    2  q < 6
+[L24]               2  q < 6
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=1, prev=377, q=0, x=14]
+[L24]  COND TRUE    2  q < 6
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, arg={0:0}, cur=610, i=2, j=1, next=610, p=1, prev=377, q=0, x=14]
+[L27]  EXPR         2  j + i
+[L27]               2  j = j + i
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, arg={0:0}, arg={0:0}, cur=610, i=2, j=3, next=610, p=1, prev=377, q=0, x=14]
+[L56]               0  j < correct
+       VAL             [\at(arg, Pre)={0:0}, \at(arg, Pre)={0:0}, \at(argc, Pre)=661, \at(argv, Pre)={649:618}, arg={0:0}, arg={0:0}, argc=661, correct=377, cur=610, i=2, id1=-1, id2=0, j=3, next=610, p=1, prev=377, q=0, x=14]
+
+Now there is a data race on ~j~0 between 
+	C: [j = j + i] [27]
+and
+	C: [j < correct] [56]
+

@@ -1,0 +1,94 @@
+[L13]               0  int threads_mask = -1;
+       VAL             [threads_mask=-1]
+[L14]               0  pthread_mutex_t threads_mask_mutex = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [threads_mask=-1, threads_mask_mutex={1:0}]
+[L15]               0  int *datas;
+       VAL             [datas={0:0}, threads_mask=-1, threads_mask_mutex={1:0}]
+[L27]               0  int threads_total = __VERIFIER_nondet_int();
+       VAL             [datas={0:0}, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5]
+[L28]  CALL         0  assume_abort_if_not(threads_total >= 0)
+[L7]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, datas={0:0}, threads_mask=-1, threads_mask_mutex={1:0}]
+[L28]  RET          0  assume_abort_if_not(threads_total >= 0)
+[L29]  CALL         0  assume_abort_if_not(threads_total < 32)
+[L7]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, datas={0:0}, threads_mask=-1, threads_mask_mutex={1:0}]
+[L29]  RET          0  assume_abort_if_not(threads_total < 32)
+[L30]               0  pthread_t *tids = malloc(threads_total * sizeof(pthread_t));
+       VAL             [datas={0:0}, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L31]               0  datas = malloc(threads_total * sizeof(int))
+       VAL             [datas={33554432:0}, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L32]               0  int i = 0;
+       VAL             [datas={33554432:0}, i=0, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L32]  COND TRUE    0  i < threads_total
+       VAL             [datas={33554432:0}, threads_mask=-1, threads_mask_mutex={1:0}]
+[L35]  EXPR         0  ffs(threads_mask)
+       VAL             [datas={33554432:0}, i=0, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L35]               0  int j = ffs(threads_mask) - 1;
+       VAL             [datas={33554432:0}, i=0, j=0, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L36]               0  threads_mask &= ~(1 << j)
+       VAL             [datas={33554432:0}, i=0, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L38]               0  pthread_create(&tids[i], NULL, &thread, (void *)j)
+       VAL             [datas={33554432:0}, i=0, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L38]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, (void *)j)
+       VAL             [\at(arg, Pre)={0:0}, datas={33554432:0}, i=0, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L18]               1  int j = (int)arg;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-2, threads_mask_mutex={1:0}]
+[L20]               1  threads_mask |= 1 << j
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-1, threads_mask_mutex={1:0}]
+[L22]  EXPR         1  datas[j]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-1, threads_mask_mutex={1:0}]
+[L22]               1  datas[j] = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-1, threads_mask_mutex={1:0}]
+[L32]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=1, j=0, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L32]  COND TRUE    0  i < threads_total
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-1, threads_mask_mutex={1:0}]
+[L35]  EXPR         0  ffs(threads_mask)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=1, j=0, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L35]               0  int j = ffs(threads_mask) - 1;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=1, j=0, j=0, threads_mask=-1, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L36]               0  threads_mask &= ~(1 << j)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=1, j=0, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L38]               0  pthread_create(&tids[i], NULL, &thread, (void *)j)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=1, j=0, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L38]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, (void *)j)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=1, j=0, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L32]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=2, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L32]  COND TRUE    0  i < threads_total
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-2, threads_mask_mutex={1:0}]
+[L35]  EXPR         0  ffs(threads_mask)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=2, j=0, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L35]               0  int j = ffs(threads_mask) - 1;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=2, j=0, j=1, threads_mask=-2, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L36]               0  threads_mask &= ~(1 << j)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=2, j=0, j=1, threads_mask=-4, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L38]               0  pthread_create(&tids[i], NULL, &thread, (void *)j)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=2, j=0, j=1, threads_mask=-4, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L38]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, (void *)j)
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, i=2, j=0, j=1, threads_mask=-4, threads_mask_mutex={1:0}, threads_total=5, tids={256:0}]
+[L18]               2  int j = (int)arg;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-4, threads_mask_mutex={1:0}]
+[L20]               2  threads_mask |= 1 << j
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-3, threads_mask_mutex={1:0}]
+[L22]  EXPR         2  datas[j]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-3, threads_mask_mutex={1:0}]
+[L22]               2  datas[j] = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={33554432:0}, j=0, threads_mask=-3, threads_mask_mutex={1:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)j)] [38]
+	* C: [threads_mask &= ~(1 << j)] [36]
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)j)] [38]
+	* C: [threads_mask &= ~(1 << j)] [36]
+	* C: [datas[j]] [22]
+	* C: [datas = malloc(threads_total * sizeof(int))] [31]
+	* C: [threads_mask |= 1 << j] [20]
+	* C: [threads_mask |= 1 << j] [20]
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)j)] [38]
+	* C: [ffs(threads_mask)] [35]
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)j)] [38]
+and
+	C: [datas[j] = __VERIFIER_nondet_int()] [22]
+

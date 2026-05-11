@@ -1,0 +1,26 @@
+[L2]                0  int data[10];
+       VAL             [data={1:0}]
+[L10]               0  pthread_t id;
+       VAL             [data={1:0}]
+[L11]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, data={1:0}, id=-1]
+[L5]   EXPR         1  data[4]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L5]                1  data[4]++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L12]  EXPR         0  data[4]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, id=-1]
+[L12]               0  data[4]++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, id=-1]
+[L5]                1  data[4]++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [data[4]++] [5]
+	* C: [data[4]++] [5]
+	* C: [data[4]++] [5]
+	* C: [data[4]++] [5]
+	* C: [data[4]++] [12]
+and
+	C: [data[4]++] [5]
+

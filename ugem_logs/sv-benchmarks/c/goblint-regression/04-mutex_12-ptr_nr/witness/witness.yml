@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: 0abcd61a-59da-4c88-a7fd-0ea301b4d5b9
+    creation_time: '2026-03-30T10:49:49Z'
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/04-mutex_12-ptr_nr/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/04-mutex_12-ptr_nr/code.c: 3fe4e9c33849d61c0d993807149c2c903cf906686d92d76c0006ff0b54640fc7
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

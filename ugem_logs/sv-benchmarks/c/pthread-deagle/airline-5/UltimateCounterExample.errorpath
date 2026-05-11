@@ -1,0 +1,62 @@
+[L9]                0  int numberOfSeatsSold;
+       VAL             [numberOfSeatsSold=0]
+[L10]               0  int stopSales;
+       VAL             [numberOfSeatsSold=0, stopSales=0]
+[L11]               0  int numOfTickets;
+       VAL             [numOfTickets=0, numberOfSeatsSold=0, stopSales=0]
+[L34]               0  pthread_t salethreads[N];
+       VAL             [\at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, numOfTickets=0, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L36]               0  numOfTickets = N
+       VAL             [\at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L39]               0  numberOfSeatsSold = 0
+       VAL             [\at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L42]               0  stopSales = 0
+       VAL             [\at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L44]               0  int i = 0;
+       VAL             [\at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, i=0, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L44]  COND TRUE    0  i < N
+       VAL             [numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L46]               0  pthread_create(&salethreads[i], 0, salethread, NULL)
+       VAL             [\at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, i=0, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L46]  FCALL, FORK  0  pthread_create(&salethreads[i], 0, salethread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, argc=23, i=0, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L14]               1  !stopSales
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L14]  COND TRUE    1  !stopSales
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L16]               1  int _numberOfSeatsSold = numberOfSeatsSold;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L44]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, arg={0:0}, argc=23, i=1, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L44]  COND TRUE    0  i < N
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L46]               0  pthread_create(&salethreads[i], 0, salethread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, arg={0:0}, argc=23, i=1, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L46]  FCALL, FORK  0  pthread_create(&salethreads[i], 0, salethread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, arg={0:0}, argc=23, i=1, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L44]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, arg={0:0}, argc=23, i=2, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L44]  COND TRUE    0  i < N
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L46]               0  pthread_create(&salethreads[i], 0, salethread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, arg={0:0}, argc=23, i=2, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L46]  FCALL, FORK  0  pthread_create(&salethreads[i], 0, salethread, NULL)
+       VAL             [\at(arg, Pre)={0:0}, \at(argc, Pre)=23, \at(argv, Pre)={27:22}, arg={0:0}, argc=23, i=2, numOfTickets=5, numberOfSeatsSold=0, salethreads={12:0}, stopSales=0]
+[L14]               2  !stopSales
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L14]  COND TRUE    2  !stopSales
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L16]               2  int _numberOfSeatsSold = numberOfSeatsSold;
+       VAL             [\at(arg, Pre)={0:0}, _numberOfSeatsSold=0, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L17]  COND FALSE   2  !(_numberOfSeatsSold >= MaximumCapacity)
+       VAL             [\at(arg, Pre)={0:0}, _numberOfSeatsSold=0, arg={0:0}, numOfTickets=5, numberOfSeatsSold=0, stopSales=0]
+[L26]               2  numberOfSeatsSold = _numberOfSeatsSold + 1
+       VAL             [\at(arg, Pre)={0:0}, _numberOfSeatsSold=0, arg={0:0}, numOfTickets=5, numberOfSeatsSold=1, stopSales=0]
+[L16]               1  int _numberOfSeatsSold = numberOfSeatsSold;
+       VAL             [\at(arg, Pre)={0:0}, _numberOfSeatsSold=0, arg={0:0}, numOfTickets=5, numberOfSeatsSold=1, stopSales=0]
+
+Now there is a data race on ~numberOfSeatsSold~0 between 
+	C: [numberOfSeatsSold = _numberOfSeatsSold + 1] [26]
+and
+	C: [int _numberOfSeatsSold = numberOfSeatsSold;] [16]
+

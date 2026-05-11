@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+<key id="programfile" attr.name="programfile" for="graph"/>
+<key id="programhash" attr.name="programhash" for="graph"/>
+<key id="sourcecodelang" attr.name="sourcecodelang" for="graph"/>
+<key id="producer" attr.name="producer" for="graph"/>
+<key id="specification" attr.name="specification" for="graph"/>
+<key id="creationtime" attr.name="creationtime" for="graph"/>
+<key id="witness-type" attr.name="witness-type" for="graph"/>
+<key id="architecture" attr.name="architecture" for="graph"/>
+<key id="entry" attr.name="entry" for="node">
+<default>false</default>
+</key>
+<key id="nodetype" attr.name="nodetype" for="node">
+<default>path</default>
+</key>
+<key id="violation" attr.name="violation" for="node">
+<default>false</default>
+</key>
+<key id="cyclehead" attr.name="cyclehead" for="node">
+<default>false</default>
+</key>
+<key id="invariant" attr.name="invariant" for="node">
+<default>true</default>
+</key>
+<key id="threadId" attr.name="threadId" for="edge"/>
+<key id="endline" attr.name="endline" for="edge"/>
+<key id="enterLoopHead" attr.name="enterLoopHead" for="edge">
+<default>false</default>
+</key>
+<key id="createThread" attr.name="createThread" for="edge"/>
+<key id="enterFunction" attr.name="enterFunction" for="edge"/>
+<key id="startline" attr.name="startline" for="edge"/>
+<key id="returnFrom" attr.name="returnFrom" for="edge"/>
+<key id="assumption" attr.name="assumption" for="edge"/>
+<key id="tokens" attr.name="tokens" for="edge"/>
+<key id="control" attr.name="control" for="edge"/>
+<key id="originfile" attr.name="originfile" for="edge">
+<default>/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</default>
+</key>
+<key id="sourcecode" attr.name="sourcecode" for="edge"/>
+<graph edgedefault="directed">
+<data key="programfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="programhash">48818f65d21d1774c93980e65f9912258577cb1e16d0c80ec791290138b3329e</data>
+<data key="sourcecodelang">C</data>
+<data key="producer">GemCutter</data>
+<data key="specification">CHECK( init(main()), LTL(G ! data-race) )
+
+</data>
+<data key="creationtime">2026-03-30T10:33:50Z</data>
+<data key="witness-type">violation_witness</data>
+<data key="architecture">32bit</data>
+<node id="N0">
+<data key="entry">true</data>
+</node>
+<node id="N1"/>
+<node id="N2"/>
+<node id="N3"/>
+<node id="N4"/>
+<node id="N5"/>
+<node id="N6"/>
+<node id="N7"/>
+<node id="N8"/>
+<node id="N9"/>
+<node id="N10">
+<data key="violation">true</data>
+</node>
+<edge id="E0" source="N0" target="N1">
+<data key="threadId">0</data>
+<data key="endline">11</data>
+<data key="startline">11</data>
+<data key="assumption">i == 4</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">int data[10];</data>
+</edge>
+<edge id="E1" source="N1" target="N2">
+<data key="threadId">0</data>
+<data key="endline">19</data>
+<data key="startline">19</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">int i = __VERIFIER_nondet_int();</data>
+</edge>
+<edge id="E2" source="N2" target="N3">
+<data key="threadId">0</data>
+<data key="endline">20</data>
+<data key="enterFunction">assume_abort_if_not</data>
+<data key="startline">20</data>
+<data key="assumption">cond == 1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">assume_abort_if_not(0 &lt;= i &amp;&amp; i &lt; 10)</data>
+</edge>
+<edge id="E3" source="N3" target="N4">
+<data key="threadId">0</data>
+<data key="endline">5</data>
+<data key="startline">5</data>
+<data key="control">condition-false</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">[!(!cond)]</data>
+</edge>
+<edge id="E4" source="N4" target="N5">
+<data key="threadId">0</data>
+<data key="endline">20</data>
+<data key="startline">20</data>
+<data key="returnFrom">assume_abort_if_not</data>
+<data key="assumption">i == 4</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">assume_abort_if_not(0 &lt;= i &amp;&amp; i &lt; 10)</data>
+</edge>
+<edge id="E5" source="N5" target="N6">
+<data key="threadId">0</data>
+<data key="endline">21</data>
+<data key="startline">21</data>
+<data key="assumption">i == 4 &amp;&amp; id == -1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">pthread_t id;</data>
+</edge>
+<edge id="E6" source="N6" target="N7">
+<data key="threadId">0</data>
+<data key="endline">22</data>
+<data key="createThread">1</data>
+<data key="startline">22</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">pthread_create(&amp;id, NULL, t_fun, NULL)</data>
+</edge>
+<edge id="E7" source="N7" target="N8">
+<data key="threadId">1</data>
+<data key="endline">14</data>
+<data key="startline">14</data>
+<data key="assumption">i == 4 &amp;&amp; id == -1</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">data[4]++</data>
+</edge>
+<edge id="E8" source="N8" target="N9">
+<data key="threadId">0</data>
+<data key="endline">23</data>
+<data key="startline">23</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">data[i]++</data>
+</edge>
+<edge id="E9" source="N9" target="N10">
+<data key="threadId">1</data>
+<data key="endline">14</data>
+<data key="startline">14</data>
+<data key="originfile">/Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/goblint-regression/05-lval_ls_14-idxunknown_access/code.c</data>
+<data key="sourcecode">data[4]++</data>
+</edge>
+</graph>
+</graphml>

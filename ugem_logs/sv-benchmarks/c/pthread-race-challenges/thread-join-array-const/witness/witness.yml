@@ -1,0 +1,20 @@
+- entry_type: invariant_set
+  metadata:
+    format_version: '2.0'
+    uuid: bf35c24e-db75-408d-9b9b-d216be04ea5e
+    creation_time: 2026-03-30T10:54Z
+    producer:
+      name: GemCutter
+      version: 0.3.1-dev-35a8436538
+    task:
+      input_files:
+      - /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread-race-challenges/thread-join-array-const/code.c
+      input_file_hashes:
+        /Data1/SVRaceBench/ugem_logs/sv-benchmarks/c/pthread-race-challenges/thread-join-array-const/code.c: e74fb9a671ff3fef33b4671c3ba87abae69903a81182aca1d9716753d0c68ebb
+      specification: |+
+        CHECK( init(main()), LTL(G ! data-race) )
+
+      data_model: ILP32
+      language: C
+  content: [
+    ]

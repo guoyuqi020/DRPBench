@@ -1,0 +1,24 @@
+[L4]                0  int glob;
+       VAL             [glob=0]
+[L5]                0  pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [glob=0, mutex={1:0}]
+[L6]                0  pthread_mutex_t bad = PTHREAD_MUTEX_INITIALIZER;
+       VAL             [bad={2:0}, glob=0, mutex={1:0}]
+[L23]               0  pthread_t id;
+       VAL             [bad={2:0}, glob=0, mutex={1:0}]
+[L24]  FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+       VAL             [\at(arg, Pre)={0:0}, bad={2:0}, glob=0, id=-1, mutex={1:0}]
+[L17]               1  glob++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, bad={2:0}, glob=1, mutex={1:0}]
+[L25]  COND TRUE    0  1
+[L27]  CALL         0  f(&bad)
+[L10]               0  glob++
+       VAL             [\at(arg, Pre)={0:0}, \at(m, Pre)={2:0}, arg={0:0}, bad={2:0}, glob=1, m={2:0}, mutex={1:0}]
+[L17]               1  glob++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, bad={2:0}, glob=1, mutex={1:0}]
+
+Now there is a data race on ~glob~0 between 
+	C: [glob++] [10]
+and
+	C: [glob++] [17]
+

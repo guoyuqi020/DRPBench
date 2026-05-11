@@ -1,0 +1,59 @@
+[L12]               0  int *datas;
+       VAL             [datas={0:0}]
+[L21]               0  int threads_total = __VERIFIER_nondet_int();
+       VAL             [datas={0:0}, threads_total=3]
+[L22]  CALL         0  assume_abort_if_not(threads_total >= 0)
+[L6]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, datas={0:0}]
+[L22]  RET          0  assume_abort_if_not(threads_total >= 0)
+[L23]               0  pthread_t *tids = malloc(threads_total * sizeof(pthread_t));
+       VAL             [datas={0:0}, threads_total=3, tids={-3:0}]
+[L24]               0  datas = malloc(threads_total * sizeof(int))
+       VAL             [datas={-4:0}, threads_total=3, tids={-3:0}]
+[L25]               0  int i = 0;
+       VAL             [datas={-4:0}, i=0, threads_total=3, tids={-3:0}]
+[L25]  COND TRUE    0  i < threads_total
+       VAL             [datas={-4:0}]
+[L27]               0  pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))
+       VAL             [datas={-4:0}, i=0, threads_total=3, tids={-3:0}]
+[L27]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))
+       VAL             [\at(arg, Pre)={0:0}, datas={-4:0}, i=0, threads_total=3, tids={-3:0}]
+[L15]               1  int i = (int)arg;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L16]  EXPR         1  datas[i]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L16]               1  datas[i] = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L25]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0, i=1, threads_total=3, tids={-3:0}]
+[L25]  COND TRUE    0  i < threads_total
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L27]               0  pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0, i=1, threads_total=3, tids={-3:0}]
+[L27]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0, i=1, threads_total=3, tids={-3:0}]
+[L25]               0  i++
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0, i=2, threads_total=3, tids={-3:0}]
+[L25]  COND TRUE    0  i < threads_total
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L27]               0  pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0, i=2, threads_total=3, tids={-3:0}]
+[L27]  FCALL, FORK  0  pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0, i=2, threads_total=3, tids={-3:0}]
+[L15]               2  int i = (int)arg;
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L16]  EXPR         2  datas[i]
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+[L16]               2  datas[i] = __VERIFIER_nondet_int()
+       VAL             [\at(arg, Pre)={0:0}, arg={0:0}, datas={-4:0}, i=0]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))] [27]
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))] [27]
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))] [27]
+	* C: [datas = malloc(threads_total * sizeof(int))] [24]
+	* C: [datas[i]] [16]
+	* C: [pthread_create(&tids[i], NULL, &thread, (void *)(i / 2))] [27]
+and
+	C: [datas[i] = __VERIFIER_nondet_int()] [16]
+

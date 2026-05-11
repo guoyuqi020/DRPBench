@@ -1,0 +1,36 @@
+[L2-L6]                0  struct
+{
+    int x;
+    int y;
+} data;
+          VAL             [data={1:0}]
+[L7-L11]               0  struct
+{
+    pthread_mutex_t x;
+    pthread_mutex_t y;
+} m;
+          VAL             [data={1:0}, m={2:0}]
+[L23]                  0  pthread_t id;
+          VAL             [data={1:0}, m={2:0}]
+[L24]     FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+          VAL             [\at(arg, Pre)={0:0}, data={1:0}, id=-1, m={2:0}]
+[L15]     EXPR         1  data.x
+          VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, m={2:0}]
+[L15]                  1  data.x++
+          VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, m={2:0}]
+[L26]     EXPR         0  data.x
+          VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, id=-1, m={2:0}]
+[L26]                  0  data.x++
+          VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, id=-1, m={2:0}]
+[L15]                  1  data.x++
+          VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, m={2:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [data.x++] [15]
+	* C: [data.x++] [26]
+	* C: [data.x++] [15]
+	* C: [data.x++] [15]
+	* C: [data.x++] [15]
+and
+	C: [data.x++] [15]
+

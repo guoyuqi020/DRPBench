@@ -1,0 +1,38 @@
+[L4-L8]               0  struct
+{
+    int x;
+    int y;
+} data;
+         VAL             [data={1:0}]
+[L16]                 0  int *i, j = __VERIFIER_nondet_int();
+         VAL             [data={1:0}]
+[L16]                 0  int *i, j = __VERIFIER_nondet_int();
+         VAL             [data={1:0}, j=1]
+[L17]                 0  pthread_t id;
+         VAL             [data={1:0}, j=1]
+[L18]    COND TRUE    0  \read(j)
+         VAL             [data={1:0}, j=1]
+[L19]                 0  i = &data.x
+         VAL             [data={1:0}, i={1:0}, j=1]
+[L22]    FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+         VAL             [\at(arg, Pre)={0:0}, data={1:0}, i={1:0}, id=-1, j=1]
+[L11]    EXPR         1  data.x
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L11]                 1  data.x++
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L23]    EXPR         0  \read(*i)
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, i={1:0}, id=-1, j=1]
+[L23]                 0  (*i)++
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, i={1:0}, id=-1, j=1]
+[L11]                 1  data.x++
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [(*i)++] [23]
+	* C: [data.x++] [11]
+	* C: [data.x++] [11]
+	* C: [data.x++] [11]
+	* C: [data.x++] [11]
+and
+	C: [data.x++] [11]
+

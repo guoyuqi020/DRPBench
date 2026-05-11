@@ -1,0 +1,54 @@
+[L20]               0  int flag1 = 0, flag2 = 0;
+       VAL             [flag1=0, flag2=0]
+[L21]               0  int turn;
+       VAL             [flag1=0, flag2=0, turn=0]
+[L22]               0  int x;
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L65]               0  pthread_t t1, t2;
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L66]  EXPR         0  0 <= turn
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L66]  EXPR         0  0 <= turn && turn <= 1
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L66]  EXPR         0  turn <= 1
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L66]  EXPR         0  0 <= turn && turn <= 1
+       VAL             [flag1=0, flag2=0, turn=0, x=0]
+[L66]  CALL         0  assume_abort_if_not(0 <= turn && turn <= 1)
+[L4]   COND FALSE   0  !(!cond)
+       VAL             [\at(cond, Pre)=1, cond=1, flag1=0, flag2=0, turn=0, x=0]
+[L66]  RET          0  assume_abort_if_not(0 <= turn && turn <= 1)
+[L67]  FCALL, FORK  0  pthread_create(&t1, 0, thr1, 0)
+       VAL             [flag1=0, flag2=0, t1=-1, turn=0, x=0]
+[L25]               1  flag1 = 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L26]  COND TRUE    1  flag2 >= 1
+[L26]               1  flag2 >= 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L26]  COND FALSE   1  !(flag2 >= 1)
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L37]               1  x = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L38]  EXPR         1  assert(x <= 0)
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L38]  COND FALSE   1  !(assert(x <= 0))
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=0, x=0]
+[L39]               1  turn = 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=1, flag2=0, turn=1, x=0]
+[L40]               1  flag1 = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=0, turn=1, x=0]
+[L68]  FCALL, FORK  0  pthread_create(&t2, 0, thr2, 0)
+       VAL             [flag1=0, flag2=0, t1=-1, t2=0, turn=1, x=0]
+[L45]               2  flag2 = 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=1, x=0]
+[L46]  COND TRUE    2  flag1 >= 1
+[L46]               2  flag1 >= 1
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=1, x=0]
+[L40]               1  flag1 = 0
+       VAL             [\at(_, Pre)={0:0}, _={0:0}, flag1=0, flag2=1, turn=1, x=0]
+
+Now there is a data race on ~flag1~0 between 
+	C: [flag1 >= 1] [46]
+and
+	C: [flag1 = 0] [40]
+

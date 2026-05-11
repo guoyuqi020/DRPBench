@@ -1,0 +1,43 @@
+[L2-L6]               0  struct
+{
+    int x;
+    int y;
+} data;
+         VAL             [data={1:0}]
+[L14]                 0  pthread_t id, id2;
+         VAL             [data={1:0}]
+[L15]    FCALL, FORK  0  pthread_create(&id, NULL, t_fun, NULL)
+         VAL             [\at(arg, Pre)={0:0}, data={1:0}, id=-1]
+[L16]    FCALL, FORK  0  pthread_create(&id2, NULL, t_fun, NULL)
+         VAL             [\at(arg, Pre)={0:0}, data={1:0}, id2=0, id=-1]
+[L9]     EXPR         2  data.x
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L9]                  2  data.x++
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L17]    EXPR         0  data.y
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, id2=0, id=-1]
+[L17]                 0  data.y++
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}, id2=0, id=-1]
+[L18]                 0  return 0;
+         VAL             [\at(arg, Pre)={0:0}, \result=0, arg={0:0}, data={1:0}, id2=0, id=-1]
+[L9]     EXPR         1  data.x
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+[L9]                  1  data.x++
+         VAL             [\at(arg, Pre)={0:0}, arg={0:0}, data={1:0}]
+
+Now there is a data race, but we were unable to determine exactly which statements and variables are involved. There could be a race between one of the statements
+	* C: [data.x++] [9]
+	* C: [data.y++] [17]
+	* C: [data.y++] [17]
+	* C: [data.x++] [9]
+	* C: [data.y++] [17]
+	* C: [data.y++] [17]
+	* C: [data.y++] [17]
+	* C: [data.y++] [17]
+	* C: [data.y++] [17]
+	* C: [data.x++] [9]
+	* C: [data.y++] [17]
+	* C: [data.x++] [9]
+and
+	C: [data.x++] [9]
+
