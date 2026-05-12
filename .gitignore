@@ -1,6 +1,7 @@
 deagle
 deagle_exe
-deagle_logs
+deagle_logs/sv-benchmarks/c/*/*/deagle_tmp_output
+deagle_logs/sv-benchmarks/c/*/*/deagle_tmp_unwind_suggest
 baseline*
 shared_locations*
 dataracebench
@@ -40,6 +41,8 @@ run_lora.sh
 !eval-racing.py
 !eval-racefree.py
 !run_openhands.py
+!run_deagle.py
+!run_ugem.py
 deepseek_v3_tokenizer/
 failure/*.pkl
 ICML_rebuttal
