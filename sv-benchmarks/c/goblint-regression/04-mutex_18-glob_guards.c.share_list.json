@@ -1,0 +1,33 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "myglobal",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:18", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:30", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:14",
+      "use": [
+      ]
+    },
+    {
+      "key": "mutex2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_18-glob_guards.c:15",
+      "use": [
+      ]
+    }
+  ]
+}

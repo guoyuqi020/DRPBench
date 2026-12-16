@@ -1,0 +1,36 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "myglobal",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:21", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:30", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:22", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_47-fun_write.c:31", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
