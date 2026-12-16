@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:24", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:33", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:42", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:36", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:39", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "rwlock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1-pthread.c:45", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

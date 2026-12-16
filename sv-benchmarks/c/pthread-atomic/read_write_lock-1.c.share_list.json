@@ -1,0 +1,50 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "r",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:36", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "w",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:43", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:41", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:61", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/read_write_lock-1.c:58", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

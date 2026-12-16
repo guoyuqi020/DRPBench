@@ -1,0 +1,66 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "block",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:35", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:36", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:44", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:45", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "busy",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:31", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:53", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "inode",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:29", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:33", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:53", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m_inode",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:37", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:54", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:60", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m_busy",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:25",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:25",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:55", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/time_var_mutex.c:61", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
