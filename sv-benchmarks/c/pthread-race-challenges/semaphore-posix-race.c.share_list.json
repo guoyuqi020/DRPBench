@@ -1,0 +1,27 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:24", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data_sem",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/semaphore-posix-race.c:42", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "t.data",
+      "type": ["escape_local", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:25", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "t",
+      "type": ["escape_local", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:25", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:38", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct-tid.c:39", "op": ["R", "A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "ready",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:24", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:44", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/value-barrier-race.c:41", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
