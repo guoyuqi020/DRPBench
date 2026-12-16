@@ -1,0 +1,18 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "v",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/singleton.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/singleton.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton.c:25", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton.c:40", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton.c:70", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

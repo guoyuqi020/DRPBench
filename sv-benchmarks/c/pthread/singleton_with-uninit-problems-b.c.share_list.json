@@ -1,0 +1,18 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "v",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/singleton_with-uninit-problems-b.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/singleton_with-uninit-problems-b.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton_with-uninit-problems-b.c:23", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton_with-uninit-problems-b.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton_with-uninit-problems-b.c:35", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/singleton_with-uninit-problems-b.c:64", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
