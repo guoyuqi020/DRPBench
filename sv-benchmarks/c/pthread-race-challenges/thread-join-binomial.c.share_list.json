@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "threads_total",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:32",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:32",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:60", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:67", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:35",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:41", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:76", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:36",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:36",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:40", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-binomial.c:42", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
