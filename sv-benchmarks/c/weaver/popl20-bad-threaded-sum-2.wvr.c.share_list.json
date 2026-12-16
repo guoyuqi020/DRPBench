@@ -1,0 +1,68 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "S",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:83", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:94", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "T",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:84", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:94", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:94", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "s",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:65", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:81", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:83", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:86", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "t",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:68", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:71", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:82", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:84", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-threaded-sum-2.wvr.c:86", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
