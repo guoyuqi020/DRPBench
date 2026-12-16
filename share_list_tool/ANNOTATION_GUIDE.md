@@ -38,7 +38,7 @@
 
 **不计入**：
 
-- `pthread_t` 线程句柄及其数组（`pthread_t tid;`、`pthread_t t[N];`）；
+- `pthread_t` 线程句柄，包括数组（`pthread_t t[N];`）、指向它们的指针（`pthread_t *t;`）和结构体里的句柄字段；
 - `__thread` / `thread_local` 变量（除非它的地址被其他线程取得）；
 - 函数、函数参数、类型、宏、枚举常量；
 - 只在本线程内使用的局部变量和局部指针别名。
@@ -57,6 +57,31 @@ int main() {
   printf("%d\n", *y);        // y: R，direct
 }
 ```
+
+### 经结构体里的指针字段到达的堆块
+
+链表、队列这类结构里，堆节点没有自己的变量名，而是通过某个指针字段到达。这时把**指针字段**当作资源的根：
+
+```c
+struct node { int *read; struct node *next; };   // 第 1 行
+struct fifo { struct node *head; };               // 第 2 行
+struct fifo q;                                    // 第 3 行
+void init(struct fifo *self) { self->head = new_node(); }   // 第 4 行
+void pop(struct fifo *self) { self->head->next = 0; }       // 第 5 行
+```
+
+| key | type | 含义 |
+|---|---|---|
+| `q` | `["escape_local"]` | 队列本身 |
+| `q.head` | `["escape_local", "heap"]` | `head` 指向的堆节点（指针字段本身就是资源的根） |
+| `q.head.next` | `["escape_local", "heap"]` | 该节点里的 `next` 字段，它指向的也是堆节点 |
+| `q.head.read` | `["escape_local", "heap"]` | 该节点里的 `read` 字段 |
+
+第 4 行是 `q`、`q.head` 的写；第 5 行是 `q`、`q.head`、`q.head.next` 的写。节点的字段资源同样要展开：
+`q.head.next` 存在时，`q` 和 `q.head` 也必须存在。
+
+**指针数组**同理，数组本身就是根：`struct s *slot[10]; slot[k] = new(1); slot[j]->next` 记为
+`slot`（`["global", "heap"]`）和 `slot.next` 的访问，节点里的其他字段记为 `slot.next.datum` 这样的路径。
 
 ## 3. 结构体字段展开
 
@@ -99,6 +124,19 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
 | `R` + `W` | 同步对象被同步 API 使用 | `pthread_mutex_lock(&m)`、`pthread_cond_wait(&c, &m)`、`sem_post(&s)` |
 | `W` | 经指针写入内存的库函数 | `strcpy(v, ..)`、`memcpy(d, ..)`、`memset(d, 0, n)` 对 `v` / `d` 是 `W` |
 
+**几条容易拿不准的规则**：
+
+- 取成员的地址时，整体和字段都记 `A`：`f(&a.b)` 是 `a` 的 `A`，也是 `a.b` 的 `A`。
+- 把指针按值交给 `pthread_create` 作为线程参数（`pthread_create(.., thread, p)`）：这是 `p` 所指堆块的地址
+  交给新线程的时刻，对 `p` 记 `R` 和 `A`。
+- 同步对象也包括内核风格的接口：`mutex_lock(&m)`、`spin_lock(&s)`、`atomic_inc(&a)`、`wait_for_completion(&c)`
+  等对同步对象记 `R` + `W`。
+- 只沿真实存在的调用链归属。从未被调用的函数里，经形参的访问不归属到任何资源。
+- 宏的调用参数根本不会被求值时（例如 `#define fprintf(...) do { } while (0)`、驱动代码里的 `dev_dbg(..)`），
+  调用行上不记 use。
+- 只做指针运算、没有解引用的代码不算访问（例如 `container_of` 根据 `dev` 算出 `&data`）；
+  之后通过得到的指针解引用时才记。
+
 **不算 use**：
 
 - 声明和声明里的初始化式（`int x = 0;` 属于 `decl` / `impl`）；
@@ -111,6 +149,8 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
 - `direct`：这一行源码里写出了该资源的名字。按 key 的路径判断：`a`、`a.b`、`a->b`、`a[i].b` 都算写出了 `a.b`。
 - `indirect`：这一行没有写出资源的名字，访问经由别名、指针参数或宏展开完成。
 - 同一行两种都有时记 `direct`。
+- 别的函数里有同名局部变量时，那一行写出的名字指的是那个局部变量，不是资源，所以是 `indirect`。
+  例如线程函数里的 `struct thread *t = arg; t->data = 1;`，而资源是 main 里的另一个 `t`。
 
 **level**：等于 key 的层数，`a` 是 1，`a.b` 是 2，`a.b.c` 是 3。
 
@@ -137,8 +177,10 @@ int main(void) {
 racing 程序的分析包给出了每条 race 的变量名和访问行（已换算成原始行号）。
 每条 race 的 `A`、`B` 两侧各是一个**候选行列表**，其中任何一行存在对应 use 即算覆盖。
 这些变量一定是共享资源，不能删除。标注里的名字与代码对不上时，按该行实际访问到的资源归属，并在 notes 里说明。
+常见的两种情况：标注写的是节点的字段名（`write`、`next`），对应的资源是 `q.head.write` 这样的路径；
+标注的变量名在源码里不存在（`ts->data`，实际是 `t->data`），按该行实际访问的资源记录。
 
-## 7. 工作步骤
+## 7. 工作步骤（人工或分析 agent）
 
 1. 通读源码，对照分析包里的草稿、变量清单、宏提示、symtool 结果和 flags。
 2. 逐项核对并修正草稿。分析器覆盖不到、需要人工判断的部分：

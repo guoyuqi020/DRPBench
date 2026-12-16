@@ -248,3 +248,45 @@ def test_server_highlights_each_line_separately():
     server = importlib.import_module("server")
     lines = server.highlight('int v; /* c\n still comment */ v = 1; "s"\n')
     assert len(lines) == 3 and "<span" in lines[0] and lines[1].endswith("</span>") and lines[2] == ""
+
+
+NODES = r"""
+#include <stdlib.h>
+#include <pthread.h>
+struct node { int *read; struct node *next; };
+struct box { struct node *head; };
+struct box q;
+struct node *slots[4];
+void init(void) {
+  q.head = malloc(sizeof(struct node));
+  slots[0] = malloc(sizeof(struct node));
+}
+void *worker(void *arg) {
+  q.head->next = 0;
+  slots[0]->next = q.head;
+  return NULL;
+}
+int main(void) {
+  pthread_t tid;
+  init();
+  pthread_create(&tid, NULL, worker, NULL);
+  pthread_join(tid, NULL);
+  return 0;
+}
+"""
+
+
+def test_analyzer_follows_pointers_kept_in_fields_and_pointer_arrays(tmp_path):
+    res = _analyse(tmp_path, NODES)
+    lines = NODES.split("\n")
+    init = next(i + 1 for i, l in enumerate(lines) if "q.head = malloc" in l)
+    work = init + 4  # `q.head->next = 0;` reads the pointer field and writes the node it points to
+    assert res["q.head"]["type"] == ["global", "heap"]
+    assert res["q.head.next"]["type"] == ["global", "heap"]
+    assert res["slots"]["type"] == ["global", "heap"]
+    assert res["slots.next"]["type"] == ["global", "heap"]
+    assert _uses(res["q.head"]) == {init: ("W", "direct"), work: ("RW", "direct"), work + 1: ("R", "direct")}
+    assert _uses(res["q.head.next"]) == {work: ("W", "direct")}
+    assert _uses(res["slots"]) == {init + 1: ("W", "direct"), work + 1: ("RW", "direct")}
+    assert _uses(res["slots.next"]) == {work + 1: ("W", "direct")}
+    assert res["q.head"]["decl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct box {" in l)

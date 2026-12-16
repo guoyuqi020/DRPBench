@@ -55,6 +55,7 @@ class App:
         self._source_cache: dict[str, tuple[float, dict]] = {}
         self._lock = threading.Lock()
         self._warn_cache: dict[str, tuple[float, int]] = {}
+        self._summary_cache: dict[str, tuple[tuple, dict]] = {}
         self._warn_thread: threading.Thread | None = None
         self._warn_stop = threading.Event()
 
@@ -118,7 +119,28 @@ class App:
             self._warn_stop.wait(5.0)
 
     def unit_summary(self, unit: dict) -> dict:
+        """List-row data of a unit, cached until its JSON or notes files change."""
         json_abs = os.path.join(units.REPO_ROOT, unit["json"])
+        try:
+            stamp = (os.path.getmtime(json_abs),)
+        except OSError:
+            stamp = (None,)
+        stamp += tuple(self._mtime(os.path.join(WORK, "notes", m + ".json")) for m in unit["members"])
+        hit = self._summary_cache.get(unit["json"])
+        if hit and hit[0] == stamp:
+            return {**hit[1], "warnings": self.warnings_count(unit)}
+        summary = self._unit_summary(unit, json_abs)
+        self._summary_cache[unit["json"]] = (stamp, summary)
+        return {**summary, "warnings": self.warnings_count(unit)}
+
+    @staticmethod
+    def _mtime(path: str):
+        try:
+            return os.path.getmtime(path)
+        except OSError:
+            return None
+
+    def _unit_summary(self, unit: dict, json_abs: str) -> dict:
         data = _read_json(json_abs)
         races = self.races_for(unit["members"])
         covered = 0
@@ -143,7 +165,6 @@ class App:
             "races_covered": covered,
             "a_uses": sum(1 for r in (data or {}).get("share_list", []) for u in r.get("use", []) if "A" in u.get("op", [])),
             "uncertain": len(self.notes_for(unit["members"])),
-            "warnings": self.warnings_count(unit),
             "lines": sum(units.nlines(m) for m in unit["members"]),
         }
 
@@ -282,6 +303,7 @@ class Handler(BaseHTTPRequestHandler):
         payload = {
             "ok": True, "unit": json_rel, "members": members, "member": member, "dir_unit": units.is_dir_unit(json_rel),
             "exists": exists, "data": _read_json(json_abs) if exists else schema.new_data(units.is_dir_unit(json_rel)),
+            "nlines": {m: units.nlines(m) for m in members},
             "races": self.app.races_for(members), "hints": self.app.hints_for(members),
             "notes": self.app.notes_for(members), "errors": errors, "warnings": warnings,
             "a_uses": info.get("a_uses", 0),

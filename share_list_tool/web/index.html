@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共享资源标注</title>
+<link rel="stylesheet" href="style.css">
+<!--
+  共享资源标注界面（原生 HTML/CSS/JS，无构建步骤）。实现依据：DESIGN.md、API.md。
+  调试用 URL hash（可组合，用 & 连接）：
+    #path=<单元的源文件或 JSON 路径>   启动时直接打开该单元
+    #demo=popup&line=N               启动后在第 N 行打开提示弹层（需要 #path）
+    #demo=json                       启动后切换到 JSON 模式
+    #tab=resources|race|todo         启动时选中的右栏标签页
+    #focus=<key>                     启动时选中该资源（强调显示）
+    #theme=light|dark|system         覆盖主题
+  #path / #focus / #theme 是正式功能；#demo=popup / #demo=json 只用于无头浏览器截图。
+-->
+</head>
+<body>
+
+<!-- ===== 图标雪碧图（§3.6） ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor" stroke="none"/><path d="M5 8.2l2 2 4-4.5" stroke="#fff"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/></symbol>
+  <symbol id="i-half" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 000 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 2.5v11.5M4 3h7.5L10 5.5l1.5 2.5H4"/></symbol>
+  <symbol id="i-flagf" viewBox="0 0 16 16"><path d="M4 2.5v11.5"/><path d="M4 3h7.5L10 5.5l1.5 2.5H4z" fill="currentColor"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.5L14.5 13.5H1.5z"/><path d="M8 6.5v3.5M8 12.2v.1"/></symbol>
+  <symbol id="i-error" viewBox="0 0 16 16"><path d="M8 1.5l6.5 6.5L8 14.5 1.5 8z"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M5 6l3 3 3-3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M3 7h7a3.5 3.5 0 010 7H7M6 4L3 7l3 3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 16 16"><path d="M13 7H6a3.5 3.5 0 000 7h3M10 4l3 3-3 3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></symbol>
+  <symbol id="i-braces" viewBox="0 0 16 16"><path d="M6 2.5c-1.5 0-1.5 1.5-1.5 3S4 8 3 8c1 0 1.5 1 1.5 2.5s0 3 1.5 3M10 2.5c1.5 0 1.5 1.5 1.5 3S12 8 13 8c-1 0-1.5 1-1.5 2.5s0 3-1.5 3"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="1.5"/><circle cx="4" cy="12.5" r="1.5"/><circle cx="12" cy="4.5" r="1.5"/><path d="M4 5v6M12 6v1c0 2.5-3 3-6 3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 16 16"><path d="M3 13l.8-3 7.5-7.5 2.2 2.2L6 12.2z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M3.5 12.5l1.4-1.4M11.1 4.9l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13 9.5A5.5 5.5 0 016.5 3a5.5 5.5 0 106.5 6.5z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8.5" rx="1"/><path d="M6 13.5h4M8 11.5v2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8l.8 1.8 1.9-.5 1.1 1.1-.5 1.9 1.8.8v1.6l-1.8.8.5 1.9-1.1 1.1-1.9-.5-.8 1.8h-1.6l-.8-1.8-1.9.5-1.1-1.1.5-1.9-1.8-.8V7l1.8-.8-.5-1.9 1.1-1.1 1.9.5.8-1.8z"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5v.1"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <!-- ===== 顶栏（§4.1） ===== -->
+  <header class="topbar">
+    <div class="brand">共享资源标注 <span class="branch" id="branchChip"></span></div>
+    <div class="progress">
+      <span class="label num" id="progressLabel"></span>
+      <div class="bar" id="progressBar"><i></i></div>
+    </div>
+    <div class="suites" id="suites" title="套件进度：悬停查看，点击在列表中定位"></div>
+    <div class="tb-group">
+      <button class="btn" id="btnUndo" title="撤销 (Ctrl+Z)"></button>
+      <button class="btn" id="btnRedo" title="重做 (Ctrl+Shift+Z / Ctrl+Y)"></button>
+    </div>
+    <div class="tb-group">
+      <button class="btn icon" id="btnPrev" title="上一个文件 ( [ )"></button>
+      <button class="btn icon" id="btnNext" title="下一个文件 ( ] )"></button>
+    </div>
+    <div class="seg-ctl" id="modeCtl">
+      <button data-mode="code" class="on" title="代码视图">代码</button><button data-mode="json" title="JSON 编辑器 (Alt+J)">JSON</button>
+    </div>
+    <button class="btn icon" id="btnTheme" title="主题：浅 / 深 / 跟随系统"></button>
+    <div class="menu-anchor">
+      <button class="btn icon" id="btnSettings" title="设置"></button>
+      <div class="menu" id="settingsMenu" hidden></div>
+    </div>
+    <div class="pills" id="pills"></div>
+    <button class="btn primary" id="btnSave" title="保存并提交 (Ctrl+S)">保存并提交</button>
+    <div class="menu-anchor">
+      <button class="btn ok" id="btnMark" title="标记已审阅并保存 (Ctrl+M)"></button>
+      <div class="menu" id="markMenu" hidden></div>
+    </div>
+  </header>
+  <div class="topbanner" id="topBanner" hidden></div>
+
+  <!-- ===== 左栏：文件列表（§4.2） ===== -->
+  <aside class="filelist">
+    <div class="fl-top">
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">全部</button><button data-f="unreviewed">未审阅</button><button data-f="reviewed">已审阅</button><button data-f="warnings">有警告</button><button data-f="races">含 race</button>
+      </div>
+      <label class="search"><svg class="ic sm"><use href="#i-search"/></svg><input id="q" placeholder="搜索文件名或路径（/）" spellcheck="false"><kbd>/</kbd></label>
+      <button class="next-unreviewed" id="btnNextUnreviewed"><svg class="ic sm"><use href="#i-down"/></svg>下一个未审阅 <span class="mono cnt"></span><kbd>N</kbd></button>
+    </div>
+    <div class="fl-scroll" id="flist"></div>
+  </aside>
+  <div class="split split-l" id="splitL" title="拖动调整宽度"></div>
+
+  <!-- ===== 中间：代码区（§4.3、§4.4） ===== -->
+  <main class="code-pane">
+    <div class="code-head">
+      <span class="crumbs" id="crumbs"></span>
+      <div class="members" id="members" hidden></div>
+      <div class="levels" id="levels" title="层级：只显示 level 不大于 N 的资源（字段资源）">
+        <button data-lv="0" class="on">全部</button><button data-lv="1">1 层</button><button data-lv="2">≤2 层</button><button data-lv="3">≤3 层</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <label class="jump" title="跳转到行 (Ctrl+G)"><input id="jump" placeholder="跳转行" inputmode="numeric"></label>
+      <span class="bigfile" id="bigFileNote" hidden></span>
+    </div>
+    <div class="banners" id="banners"></div>
+    <div class="code-scroll" id="codeScroll" tabindex="0" aria-label="代码区">
+      <div class="code-body" id="codeBody"></div>
+    </div>
+    <div class="json-pane" id="jsonPane" hidden>
+      <div class="json-note">reviewed / reviewed_at / reviewed_members 由服务端维护，这里的修改会被忽略。</div>
+      <textarea id="jsonText" spellcheck="false" wrap="off" aria-label="JSON 编辑器"></textarea>
+      <div class="json-status" id="jsonStatus"></div>
+      <div class="json-bar">
+        <button class="btn sm primary" id="jsonApply">应用 (Ctrl+Enter)</button>
+        <button class="btn sm" id="jsonDiscard">放弃修改</button>
+        <span class="json-diff" id="jsonDiff"></span>
+      </div>
+    </div>
+    <!-- 行级提示弹层（§4.6） -->
+    <div class="popup" id="popup" hidden></div>
+  </main>
+  <div class="split split-r" id="splitR" title="拖动调整宽度"></div>
+
+  <!-- ===== 右栏（§2.3） ===== -->
+  <aside class="right">
+    <div class="tabs" id="tabs">
+      <button data-t="resources" class="on">资源 <span class="cnt" id="cntRes"></span></button>
+      <button data-t="race">race GT <span class="cnt" id="cntRace"></span></button>
+      <button data-t="todo">待确认 <span class="cnt" id="cntTodo"></span></button>
+    </div>
+    <div class="panel" id="p-resources">
+      <div class="rp-head"><span class="t" id="resHead"></span><span class="lv mono" id="levelEcho" title="level 等于 key 的层数（a=1，a.b=2），由 key 自动决定"></span></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="panel" id="p-race" hidden></div>
+    <div class="panel" id="p-todo" hidden></div>
+  </aside>
+
+  <!-- ===== 状态栏 ===== -->
+  <footer class="statusbar">
+    <span class="mono num" id="sbPos"></span>
+    <span class="num" id="sbStats"></span>
+    <span id="sbJob"></span>
+    <span class="grow"></span>
+    <span class="keys"><kbd>Ctrl+S</kbd> 保存并提交</span><span class="keys"><kbd>Ctrl+M</kbd> 标记已审阅</span><span class="keys"><kbd>N</kbd> 下一个未审阅</span><span class="keys"><kbd>[</kbd> <kbd>]</kbd> 切换文件</span><span class="keys"><kbd>Enter</kbd> 当前行打开提示</span>
+  </footer>
+</div>
+
+<div class="modal-mask" id="modal" hidden><div class="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts"></div>
+<datalist id="keys"></datalist>
+
+<script src="app.js"></script>
+</body>
+</html>

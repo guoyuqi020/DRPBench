@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import itertools
 import os
+import re
 import subprocess
 import threading
 import time
@@ -112,7 +113,8 @@ class Publisher:
             self._set(job, "skipped" if nothing else "failed",
                       "no changes to commit" if nothing else f"git commit failed: {commit.stderr.strip()}")
             return
-        sha = commit.stdout.split()[0] if commit.stdout.split() else "?"
+        m = re.search(r"\[\S+ ([0-9a-f]{7,40})\]", commit.stdout)
+        sha = m.group(1) if m else "?"
         self._push(job, sha)
 
     def _push(self, job: dict, what: str) -> None:

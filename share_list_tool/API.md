@@ -61,6 +61,7 @@
   "dir_unit": false,
   "exists": true,
   "data": {"reviewed": false, "reviewed_at": null, "share_list": []},
+  "nlines": {"sv-benchmarks/c/pthread/bigshot_p.c": 47},
   "races": [
     {"file": "sv-benchmarks/c/pthread/bigshot_p.c", "shared_variable": "v", "key": "v",
      "A": [23], "B": [29], "fmt": {"A": [24], "B": [29]}}
@@ -74,6 +75,7 @@
 ```
 
 - `data`：当前 share_list.json 的内容；文件尚不存在时给出空的结构。
+- `nlines`：每个成员文件的行数，用于在界面上校验行号范围。
 - `races`：race 标注，行号已换算成原始行号。`A`、`B` 各是候选行列表，任一行有 use 即算覆盖。
 - `hints`：行级提示需要的预分析数据，按成员文件给出：
   - `names`：`{变量名: [{kind, line, function, type, ptr, array, sync}]}`，kind 为 `global` / `static` / `local` / `param`；

@@ -62,11 +62,18 @@ def local_includes(abs_file: str) -> list[str]:
     """Files in the same directory that the program includes with quotes."""
     out = []
     base = os.path.dirname(abs_file)
+    # files under the LDV directory also include "model/..." relative to that directory's root
+    roots = [base]
+    ldv_root = os.path.join(units.REPO_ROOT, units.LDV_DIR)
+    if abs_file.startswith(ldv_root + os.sep) and base != ldv_root:
+        roots.append(ldv_root)
     with open(abs_file, encoding="utf-8", errors="replace") as f:
         for m in re.finditer(r'^\s*#\s*include\s*"([^"]+)"', f.read(), re.M):
-            p = os.path.normpath(os.path.join(base, m.group(1)))
-            if os.path.exists(p) and p != abs_file and p not in out:
-                out.append(p)
+            for root in roots:
+                p = os.path.normpath(os.path.join(root, m.group(1)))
+                if os.path.exists(p) and p != abs_file and p not in out:
+                    out.append(p)
+                    break
     return out
 
 
@@ -261,7 +268,11 @@ def write_json(path: str, obj) -> None:
 
 
 def analyse_program(main_abs: str, member_abs: list[str]) -> analyze.Analysis:
-    a = analyze.Analysis(main_abs, member_abs, include_dirs_for(rel_of(main_abs)))
+    dirs = include_dirs_for(rel_of(main_abs))
+    ldv_root = os.path.join(units.REPO_ROOT, units.LDV_DIR)
+    if main_abs.startswith(ldv_root + os.sep):
+        dirs.append(ldv_root)
+    a = analyze.Analysis(main_abs, member_abs, dirs)
     a.run()
     return a
 
@@ -421,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--symtool-workers", type=int, default=6)
     ap.add_argument("--merge-ldv", action="store_true", help="only merge the LDV fragments into the unit file")
     ap.add_argument("--skip-ldv", action="store_true", help="do not re-analyse the LDV directory unit (slow)")
+    ap.add_argument("--exclude-from", help="JSON list of source paths to leave untouched (already corrected by hand or by agents)")
     args = ap.parse_args(argv)
     os.makedirs(WORK, exist_ok=True)
     if args.merge_ldv:
@@ -436,6 +448,10 @@ def main(argv: list[str] | None = None) -> int:
     for s in args.suite:
         files += [m for m in units.all_c_files() if os.path.relpath(m, units.SRC_ROOT).split(os.sep)[0] == s
                   and not m.startswith(units.LDV_DIR + os.sep)]
+    if args.exclude_from:
+        with open(args.exclude_from, encoding="utf-8") as f:
+            skip = {os.path.normpath(x) for x in json.load(f)}
+        files = [x for x in files if x not in skip]
     files = sorted({os.path.normpath(f) for f in files})
     if not symtool_available():
         print("note: symtool not found (set SYMTOOL_BIN); proceeding without it", file=sys.stderr)

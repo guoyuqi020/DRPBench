@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -59,6 +60,12 @@ def check_file(json_path: str, gt: RaceGT | None = None) -> tuple[list[str], lis
     for res in data.get("share_list", []):
         if isinstance(res, dict) and isinstance(res.get("key"), str):
             index.setdefault(res["key"], []).append(res)
+    local_names: set[str] = set()  # locals and parameters declared anywhere in the unit (name collisions)
+    for m in members:
+        packet = os.path.join(WORK, "packets", m + ".json")
+        if os.path.exists(packet):
+            inv = _load_inventory(packet)
+            local_names |= {v["name"] for v in inv if v.get("kind") in ("local", "param")}
     for res in data.get("share_list", []):
         if not isinstance(res, dict) or not isinstance(res.get("key"), str):
             continue
@@ -74,19 +81,16 @@ def check_file(json_path: str, gt: RaceGT | None = None) -> tuple[list[str], lis
             if u.get("type") == "direct" and pat is not None and not pat.search(text):
                 warnings.append(f"{res['key']}: line {os.path.basename(path)}:{line} is marked direct but does not spell the key")
             elif u.get("type") == "indirect" and pat is not None and pat.search(text):
-                warnings.append(f"{res['key']}: line {os.path.basename(path)}:{line} is marked indirect but spells the key")
+                if res["key"].split(".")[0] not in local_names:
+                    warnings.append(f"{res['key']}: line {os.path.basename(path)}:{line} is marked indirect but spells the key")
     # inventory from the pre-analysis packet: every global/static must be present
     for m in members:
         packet = os.path.join(WORK, "packets", m + ".json")
         if not os.path.exists(packet):
             continue
-        try:
-            with open(packet, encoding="utf-8") as f:
-                inv = json.load(f).get("inventory", [])
-        except (OSError, ValueError):
-            continue
+        inv = _load_inventory(packet)
         for v in inv:
-            if v.get("kind") not in ("global", "static") or v.get("is_tls"):
+            if v.get("kind") not in ("global", "static") or v.get("is_tls") or _is_handle(v.get("type")):
                 continue
             name = v["name"]
             if not any(r.get("key") == name and _decl_line(r.get("decl")) == v.get("line") for r in index.get(name, [])):
@@ -119,6 +123,15 @@ def check_fragment(path: str) -> tuple[list[str], list[str], dict]:
     return schema.validate(data, {m: units.nlines(m) for m in members}), [], {}
 
 
+def _load_inventory(packet: str) -> list:
+    try:
+        with open(packet, encoding="utf-8") as f:
+            inv = json.load(f).get("inventory", [])
+    except (OSError, ValueError):
+        return []
+    return inv if isinstance(inv, list) else []
+
+
 def _valid_loc(value) -> bool:
     try:
         schema.parse_loc(value)
@@ -131,16 +144,37 @@ def _decl_line(value) -> int | None:
     return schema.parse_loc(value)[1] if _valid_loc(value) else None
 
 
-def _candidate_keys(key: str) -> list[str]:
-    """A label ``data.shared.a`` is covered by that resource or by a prefix of it."""
-    parts = key.split(".")
-    return [key] + [".".join(parts[:i]) for i in range(len(parts) - 1, 0, -1)] if len(parts) > 1 else [key]
+_HANDLE_TYPE_RE = re.compile(r"^\s*(?:const\s+)?pthread_t\s*(?:\*\s*)*(?:\[[^\]]*\]\s*)*$")
+
+
+def _is_handle(type_spelling) -> bool:
+    """pthread_t, pthread_t * and arrays of them hold thread handles, not shared data."""
+    return isinstance(type_spelling, str) and bool(_HANDLE_TYPE_RE.match(type_spelling))
+
+
+def _label_matches(resource_key: str, label_key: str, roots: set) -> bool:
+    """Does ``resource_key`` denote the object a race label names?
+
+    The label may be a field path of the resource (``data.shared.a`` for ``data``) or the resource
+    a field path of the label. Race labels also use names that need interpreting: a field name of
+    a heap node (``next`` for ``q.head.next``) or a variable that does not exist in the source
+    (``ts->data`` for ``t->data``). Those are matched by the field part of the path, but only when
+    the label's own root is not a resource of this unit.
+    """
+    if resource_key == label_key or label_key.startswith(resource_key + ".") or resource_key.startswith(label_key + "."):
+        return True
+    parts = label_key.split(".")
+    if resource_key.split(".")[-len(parts):] == parts:
+        return True
+    return parts[0] not in roots and resource_key.split(".")[1:] == parts[1:]
 
 
 def _has_use(index: dict, key: str, member: str, line: int) -> bool:
+    roots = {k.split(".")[0] for k in index if isinstance(k, str)}
     return any(
         isinstance(u, dict) and _valid_loc(u.get("line")) and _line_numbers(u) == (member, line)
-        for k in _candidate_keys(key) for res in index.get(k, []) for u in res.get("use", [])
+        for k, resources in index.items() if isinstance(k, str) and _label_matches(k, key, roots)
+        for res in resources for u in res.get("use", [])
     )
 
 
