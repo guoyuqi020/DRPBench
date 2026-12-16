@@ -1,0 +1,17 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_16-traces-unprot2_true.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_16-traces-unprot2_true.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_16-traces-unprot2_true.c:31", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_16-traces-unprot2_true.c:33", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_16-traces-unprot2_true.c:34", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

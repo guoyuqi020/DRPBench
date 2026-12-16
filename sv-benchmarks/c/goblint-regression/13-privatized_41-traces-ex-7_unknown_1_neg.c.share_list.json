@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:22", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:35", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:21", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:33", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "D",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:24", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_41-traces-ex-7_unknown_1_neg.c:34", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
