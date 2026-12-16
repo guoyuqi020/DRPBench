@@ -1,0 +1,17 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/floating_read-25.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/floating_read-25.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/floating_read-25.c:20", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/floating_read-25.c:29", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/floating_read-25.c:34", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
