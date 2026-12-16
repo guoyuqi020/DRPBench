@@ -18,10 +18,10 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:14",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:14",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:26", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:27", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:28", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:29", "op": ["A"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:26", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:28", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:29", "op": ["R"], "type": "direct", "level": 1}
       ]
     },
     {
