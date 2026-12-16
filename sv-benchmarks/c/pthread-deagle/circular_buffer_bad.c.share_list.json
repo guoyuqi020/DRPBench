@@ -1,0 +1,92 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "buffer",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:39", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:51", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "first",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:31", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:36", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:38", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:39", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "next",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:31", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:36", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:49", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:52", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:53", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "buffer_size",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:30", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:36", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:49", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:53", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "receive",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:74", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:87", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:90", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:105", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "send",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:70", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:73", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:91", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:104", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:26",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:69", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:76", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:86", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:93", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_bad.c:101", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
