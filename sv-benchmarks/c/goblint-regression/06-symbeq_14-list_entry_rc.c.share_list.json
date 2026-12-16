@@ -8,9 +8,9 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:15",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:15",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:42", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:43", "op": ["A"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:25", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:42", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_14-list_entry_rc.c:43", "op": ["W"], "type": "direct", "level": 1}
       ]
     },
     {
