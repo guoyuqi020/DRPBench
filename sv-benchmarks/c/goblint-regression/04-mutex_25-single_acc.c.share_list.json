@@ -1,0 +1,15 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_25-single_acc.c:10",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_25-single_acc.c:10",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_25-single_acc.c:13", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

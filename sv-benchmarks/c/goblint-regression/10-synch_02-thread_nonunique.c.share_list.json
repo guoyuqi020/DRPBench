@@ -1,0 +1,15 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "myglobal",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_02-thread_nonunique.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_02-thread_nonunique.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_02-thread_nonunique.c:14", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

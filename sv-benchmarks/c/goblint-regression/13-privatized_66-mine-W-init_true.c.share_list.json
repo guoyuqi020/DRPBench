@@ -1,0 +1,16 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_66-mine-W-init_true.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_66-mine-W-init_true.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_66-mine-W-init_true.c:24", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_66-mine-W-init_true.c:25", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

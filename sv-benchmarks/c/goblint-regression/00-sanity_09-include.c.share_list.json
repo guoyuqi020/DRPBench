@@ -1,0 +1,26 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "glob",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:16", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:24", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:15", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/00-sanity_09-include.c:17", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

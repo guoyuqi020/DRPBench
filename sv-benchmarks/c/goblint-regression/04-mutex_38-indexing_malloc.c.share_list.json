@@ -1,0 +1,25 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "s",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:15", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:21", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:23", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_38-indexing_malloc.c:12",
+      "use": [
+      ]
+    }
+  ]
+}
