@@ -1,0 +1,247 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "client",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:76", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:120", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:143", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:173", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "manager",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:69", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:98", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:113", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:138", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:173", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "node",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:91", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:148", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:173", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "client_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:75", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:76", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:77", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:119", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:141", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "client_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:119", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:120", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:121", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:140", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:141", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "client_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:75", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:119", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:142", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:143", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "client_state",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:110", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:115", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:117", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:122", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:98", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:99", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:112", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:113", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:114", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:137", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:56", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:69", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:70", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:136", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:137", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:112", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:135", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:138", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_state",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:57", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:64", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:71", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:78", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:63", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:90", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:146", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:90", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:91", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:92", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:145", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:146", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:90", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:147", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:148", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node_state",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:88", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:93", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:95", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:100", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "ok",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:45",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:45",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:69", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:76", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:98", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:120", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:150", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "update",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:45",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:45",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:91", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:113", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:151", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "safe",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:46",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:46",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:69", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:91", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:120", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:133", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-commit-1.wvr-bad.c:161", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
