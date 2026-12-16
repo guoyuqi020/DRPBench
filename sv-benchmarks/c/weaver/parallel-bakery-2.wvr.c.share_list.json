@@ -1,0 +1,101 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "e1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:43", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:52", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:90", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:113", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:122", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "e2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:77", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:86", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:114", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:122", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:66", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:100", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:117", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:122", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:129", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:63", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:118", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:97", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:100", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:119", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "n1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:46", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:49", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:69", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:80", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:93", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:115", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:122", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "n2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:80", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:83", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:93", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:103", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:116", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bakery-2.wvr.c:122", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
