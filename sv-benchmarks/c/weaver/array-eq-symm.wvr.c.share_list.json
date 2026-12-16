@@ -1,0 +1,76 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "A",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:40",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:40",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:47", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:75", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:40",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:40",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:47", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:76", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "An",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:73", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:75", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "Bn",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:74", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:76", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i_AB",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:47", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:84", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i_BA",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:60", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/array-eq-symm.wvr.c:84", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
