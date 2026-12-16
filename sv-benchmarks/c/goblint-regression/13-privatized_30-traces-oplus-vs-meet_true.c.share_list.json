@@ -1,0 +1,44 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:30", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:33", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:41", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:46", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:35", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:47", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:34", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_30-traces-oplus-vs-meet_true.c:48", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:24", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:40", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:45", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:37", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:48", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:38", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_17-traces-rpb-litmus_unknown_1_pos.c:47", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
