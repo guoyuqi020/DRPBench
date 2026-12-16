@@ -68,7 +68,7 @@ def check_file(json_path: str, gt: RaceGT | None = None) -> tuple[list[str], lis
                 continue
             path, line = schema.parse_loc(u["line"])
             text = sources.get(path, [""])
-            text = text[line - 1] if line - 1 < len(text) else ""
+            text = schema.code_only(text[line - 1]) if line - 1 < len(text) else ""
             if "A" in u.get("op", []):
                 info["a_uses"] += 1
             if u.get("type") == "direct" and pat is not None and not pat.search(text):

@@ -54,6 +54,9 @@ class App:
         self.gt = RaceGT(os.path.join(WORK, "race_gt.json"))
         self._source_cache: dict[str, tuple[float, dict]] = {}
         self._lock = threading.Lock()
+        self._warn_cache: dict[str, tuple[float, int]] = {}
+        self._warn_thread: threading.Thread | None = None
+        self._warn_stop = threading.Event()
 
     # ------------------------------------------------------------- data
 
@@ -76,6 +79,43 @@ class App:
 
     def hints_for(self, members: list[str]) -> dict:
         return {m: _read_json(os.path.join(WORK, "hints", m + ".json")) for m in members}
+
+    def warnings_count(self, unit: dict) -> int | None:
+        """Number of validation warnings of a unit, or None while it is still being computed."""
+        json_abs = os.path.join(units.REPO_ROOT, unit["json"])
+        try:
+            mtime = os.path.getmtime(json_abs)
+        except OSError:
+            return 0
+        hit = self._warn_cache.get(unit["json"])
+        if hit and hit[0] == mtime:
+            return hit[1]
+        self._start_warn_thread()
+        return None
+
+    def _start_warn_thread(self) -> None:
+        """One background thread keeps the warning counts of all units up to date."""
+        with self._lock:
+            if self._warn_thread is not None and self._warn_thread.is_alive():
+                return
+            self._warn_thread = threading.Thread(target=self._warn_loop, name="warnings", daemon=True)
+            self._warn_thread.start()
+
+    def _warn_loop(self) -> None:
+        while not self._warn_stop.is_set():
+            for unit in units.all_units():
+                json_abs = os.path.join(units.REPO_ROOT, unit["json"])
+                try:
+                    mtime = os.path.getmtime(json_abs)
+                except OSError:
+                    continue
+                if self._warn_stop.is_set():
+                    return
+                if unit["json"] in self._warn_cache and self._warn_cache[unit["json"]][0] == mtime:
+                    continue
+                _, warnings, _ = validate.check_file(json_abs, self.gt)
+                self._warn_cache[unit["json"]] = (mtime, len(warnings))
+            self._warn_stop.wait(5.0)
 
     def unit_summary(self, unit: dict) -> dict:
         json_abs = os.path.join(units.REPO_ROOT, unit["json"])
@@ -103,6 +143,7 @@ class App:
             "races_covered": covered,
             "a_uses": sum(1 for r in (data or {}).get("share_list", []) for u in r.get("use", []) if "A" in u.get("op", [])),
             "uncertain": len(self.notes_for(unit["members"])),
+            "warnings": self.warnings_count(unit),
             "lines": sum(units.nlines(m) for m in unit["members"]),
         }
 
@@ -136,6 +177,8 @@ class App:
         data = body.get("data")
         if not isinstance(data, dict):
             return 400, {"ok": False, "error": "missing data"}
+        data.setdefault("reviewed", False)
+        data.setdefault("reviewed_at", None)
         errors = schema.validate(data, {m: units.nlines(m) for m in members})
         if errors:
             return 400, {"ok": False, "error": "validation failed", "errors": errors}
@@ -260,6 +303,20 @@ class Handler(BaseHTTPRequestHandler):
             ctype += "; charset=utf-8"
         with open(full, "rb") as f:
             return self._send(200, f.read(), ctype)
+
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/retry-push":
+            return self._send(404, {"ok": False, "error": "not found"})
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+            job_id = int(body.get("job"))
+        except (ValueError, UnicodeDecodeError, TypeError):
+            return self._send(400, {"ok": False, "error": "body must be {\"job\": <id>}"})
+        job = next((j for j in self.app.publisher.status() if j["id"] == job_id), None)
+        if job is None:
+            return self._send(404, {"ok": False, "error": f"no job {job_id}"})
+        return self._send(200, {"ok": True, "job": self.app.publisher.enqueue(job["json"], "retry push", push_only=True)})
 
     # ---------------------------------------------------------------- PUT
 

@@ -34,9 +34,10 @@ class Publisher:
                            capture_output=True, text=True)
         return r.stdout.strip()
 
-    def enqueue(self, json_rel: str, label: str = "") -> dict:
+    def enqueue(self, json_rel: str, label: str = "", push_only: bool = False) -> dict:
+        """Queue a commit + push of one unit file, or (``push_only``) just a push of the branch."""
         job = {"id": next(self._ids), "json": json_rel, "label": label, "state": "queued",
-               "message": "", "time": time.time()}
+               "message": "", "time": time.time(), "push_only": push_only}
         with self._cv:
             self.jobs.append(job)
             del self.jobs[:-100]
@@ -96,6 +97,8 @@ class Publisher:
         if branch != self.branch:
             self._set(job, "failed", f"current branch is {branch!r}, expected {self.branch!r}; nothing was committed")
             return
+        if job.get("push_only"):
+            return self._push(job, "branch")
         staged = self._git("add", "--", rel)
         if staged.returncode != 0:
             self._set(job, "failed", f"git add failed: {staged.stderr.strip()}")
@@ -110,12 +113,17 @@ class Publisher:
                       "no changes to commit" if nothing else f"git commit failed: {commit.stderr.strip()}")
             return
         sha = commit.stdout.split()[0] if commit.stdout.split() else "?"
+        self._push(job, sha)
+
+    def _push(self, job: dict, what: str) -> None:
+        """Push the branch; once, integrate remote commits and retry."""
         push = self._git("push", self.remote, self.branch)
         if push.returncode != 0:
-            # someone pushed in the meantime: integrate their work and retry once
             self._git("pull", "--rebase", "--autostash", self.remote, self.branch)
             push = self._git("push", self.remote, self.branch)
             if push.returncode != 0:
-                self._set(job, "failed", f"committed {sha} but push failed: {push.stderr.strip()}")
+                what = "committed " + what if what not in ("branch", "?") else what
+                self._set(job, "failed", f"{what} but push failed: {push.stderr.strip()}")
                 return
-        self._set(job, "done", f"committed {sha} and pushed {self.branch}")
+        done = "pushed" if job.get("push_only") else "committed"
+        self._set(job, "done", f"{done} {what} and pushed {self.branch}" if not job.get("push_only") else f"pushed {self.branch}")

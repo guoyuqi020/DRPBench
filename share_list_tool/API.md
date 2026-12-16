@@ -32,6 +32,7 @@
       "races_covered": 2,
       "a_uses": 0,
       "uncertain": 0,
+      "warnings": 0,
       "lines": 47
     }
   ]
@@ -43,6 +44,8 @@
 - `races` / `races_covered`：race 标注条数及已被 share_list 覆盖的条数。
 - `a_uses`：`op` 含 `A` 的使用点数量（待确认清单的一部分）。
 - `uncertain`：分析 agent 标记为没把握的条目数量。
+- `warnings`：校验警告的数量（直接/间接标记与源码不符、缺少应有的资源、race 未覆盖等）。
+  服务端在后台计算，算出来之前是 `null`，界面应稍后重新请求。
 - `lines`：源文件总行数。
 
 ## GET /api/unit?path=…
@@ -120,4 +123,10 @@
 ## GET /api/jobs
 
 提交队列的状态，最近的 100 个任务。`state` 为 `queued` / `running` / `done` / `skipped` / `failed`；
-`message` 说明结果，失败时给出原因，界面应显示并提供重试（重新保存即可重新入队）。
+`message` 说明结果，失败时给出原因，界面应显示并提供重试。
+
+## POST /api/retry-push
+
+请求体 `{"job": <任务 id>}`。提交成功但推送失败时（`failed`，且 message 以 `committed` 开头），
+重新保存会因为没有改动而被跳过，这时用它来重新推送分支。响应 `{"ok": true, "job": {...}}`，
+`job` 是一个新的只推送、不提交的任务。

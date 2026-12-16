@@ -247,6 +247,11 @@ def hints_of(analysis: analyze.Analysis, rel: str, flags: list[dict]) -> dict:
     }
 
 
+def _load(path: str):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def write_json(path: str, obj) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
@@ -276,6 +281,11 @@ def process_single(rel: str, gt: RaceGT, use_symtool: bool, force: bool) -> dict
     if use_symtool and symtool_available():
         race_names = sorted({r["key"].split(".")[0] for r in races})
         sym = run_symtool(abs_file, race_names)
+    else:
+        # keep the symtool evidence of an earlier run
+        prev = os.path.join(WORK, "packets", rel + ".json")
+        if os.path.exists(prev):
+            sym = _load(prev).get("symtool", {})
     packet = {
         "file": rel, "nlines": len(text.split("\n")), "parse_errors": a.errors[:20],
         "inventory": [v.info() for v in inventory_of(a)],
@@ -410,6 +420,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-symtool", action="store_true")
     ap.add_argument("--symtool-workers", type=int, default=6)
     ap.add_argument("--merge-ldv", action="store_true", help="only merge the LDV fragments into the unit file")
+    ap.add_argument("--skip-ldv", action="store_true", help="do not re-analyse the LDV directory unit (slow)")
     args = ap.parse_args(argv)
     os.makedirs(WORK, exist_ok=True)
     if args.merge_ldv:
@@ -435,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
             if len(results) % 50 == 0:
                 print(f"  ... {len(results)}/{len(files)}", file=sys.stderr)
     touched = sorted({os.path.relpath(f, units.SRC_ROOT).split(os.sep)[0] for f in files})
-    if args.all or "ldv-linux-3.14-races" in args.suite:
+    if (args.all or "ldv-linux-3.14-races" in args.suite) and not args.skip_ldv:
         results += process_ldv(gt, args.force)
     n_err = sum(1 for r in results if r.get("parse_errors"))
     print(f"prepass: {len(results)} files, {n_err} with parse errors, drafts written for "

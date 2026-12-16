@@ -393,8 +393,8 @@ class Analysis:
             req = {"node": acc.node, "objs": acc.objs, "fields": [], "pos": pos, "op": op, "text": self._text(h)}
             self.pending.append(req)
             return Acc("pending", req=req)
-        if acc.kind == "var":  # a pointer kept in a struct field, e.g. a.p->x
-            self._emit(("v", acc.var.id), acc.fields, pos, "R")
+        if acc.kind == "var":  # a pointer kept in a struct field or array element, e.g. a.p->x
+            self._emit(("v", acc.var.id), acc.fields, pos, "R", direct=True)
             self._flag(pos, "deref_through_field", self._text(h))
             return None
         if acc.kind == "pending":  # **pp
@@ -675,7 +675,10 @@ class Analysis:
                 # a member access needs a record; skips type-incompatible alias targets
                 if req["fields"] and k == "v" and not self.vars[vid].is_record:
                     continue
-                self._emit((k, vid), list(path) + req["fields"], req["pos"], req["op"])
+                # dereferencing the resource's own pointer (p->f, p[i]) spells the resource's name,
+                # so it is a direct access; dereferencing an alias or a parameter is not
+                own = req["node"] is not None and self._node_var(req["node"]).id == vid
+                self._emit((k, vid), list(path) + req["fields"], req["pos"], req["op"], direct=own)
         for acc, pos, op in self.effect_reqs:
             if acc.kind != "val":
                 continue
@@ -789,29 +792,23 @@ class Analysis:
             for entry in res["use"]:
                 f, line = entry["pos"]
                 text = self.lines.get(f, [])
-                if not (line - 1 < len(text) and pat.search(text[line - 1])):
+                if not (line - 1 < len(text) and pat.search(_code_only(text[line - 1]))):
                     entry["direct"] = False
             res["use"].sort(key=lambda e: e["pos"])
         return sorted(out.values(), key=lambda r: (r["decl"] or ("", 0), r["key"]))
 
 
-def _direct_regex(key: str) -> str:
-    parts = key.split(".")
-    pat = r"(?<![\w.])" + re.escape(parts[0]) + r"\b"
-    for part in parts[1:]:
-        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(part) + r"\b"
-    return pat
+_STRING_RE = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'')
+
+
+def _code_only(line: str) -> str:
+    return _STRING_RE.sub('""', line)
 
 
 def _direct_regex(key: str) -> str:
+    """Regex for a source line that spells the key path (``a``, ``a.b``, ``a->b``, ``a[i].b``)."""
     parts = key.split(".")
-    pat = r"(?<![\w.])" + re.escape(parts[0]) + r"\b"
+    pat = r"(?<![\w.$])" + re.escape(parts[0]) + r"(?![\w$])"
     for part in parts[1:]:
-        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(part) + r"\b"
+        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(part) + r"(?![\w$])"
     return pat
-
-
-def _loc(repo_rel: dict[str, str], pos) -> str | None:
-    if pos is None or pos[1] is None:
-        return None
-    return f"DRPBench/{repo_rel[pos[0]]}:{pos[1]}"

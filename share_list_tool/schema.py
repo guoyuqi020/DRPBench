@@ -22,7 +22,8 @@ RESOURCE_KEYS = ("key", "type", "decl", "impl", "use")
 USE_KEYS = ("line", "op", "type", "level")
 TOP_KEYS = ("reviewed", "reviewed_at", "share_list", "reviewed_members")
 _LOC_RE = re.compile(r"^DRPBench/(.+):(\d+)$")
-_KEY_RE = re.compile(r"^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$")
+# C identifiers as GCC accepts them ($ is allowed), joined with '.' for expanded struct fields
+_KEY_RE = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*$")
 _TIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}")
 
 
@@ -71,6 +72,14 @@ def canonical_key(expr: str) -> str:
     return s.strip()
 
 
+_STRING_RE = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'')
+
+
+def code_only(line: str) -> str:
+    """The line without string and character literals (``"%d"`` must not count as the name ``d``)."""
+    return _STRING_RE.sub('""', line)
+
+
 def direct_pattern(key: str) -> re.Pattern | None:
     """Regex matching a source line that spells the key path itself.
 
@@ -79,9 +88,9 @@ def direct_pattern(key: str) -> re.Pattern | None:
     parts = split_key(key)
     if not parts:
         return None
-    pat = r"(?<![\w.])" + re.escape(parts[0]) + r"\b"
+    pat = r"(?<![\w.$])" + re.escape(parts[0]) + r"(?![\w$])"
     for f in parts[1:]:
-        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(f) + r"\b"
+        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(f) + r"(?![\w$])"
     return re.compile(pat)
 
 
