@@ -1,0 +1,123 @@
+# 标注界面 API
+
+服务端：`python3 share_list_tool/server.py`（默认 `http://localhost:8765`）。所有接口返回 JSON；
+失败时 `{"ok": false, "error": "..."}`，HTTP 状态码为 400 / 404 / 500。
+
+**单元（unit）**是拥有一个 share_list.json 的对象：普通程序的单元就是它的 `.c` 文件；
+`sv-benchmarks/c/ldv-linux-3.14-races/` 是目录单元，13 个 `.c` 文件共用
+`sv-benchmarks/c/ldv-linux-3.14-races.share_list.json`。接口里的 `path` 参数既可以传源文件路径，
+也可以传单元的 JSON 路径，服务端都会解析到同一个单元。
+
+所有路径都是仓库内相对路径（如 `sv-benchmarks/c/pthread/bigshot_p.c`）。
+
+## GET /api/units
+
+全部单元的列表，用于左侧文件树和进度统计。
+
+```json
+{
+  "ok": true,
+  "branch": "share-list-gt",
+  "units": [
+    {
+      "json": "sv-benchmarks/c/pthread/bigshot_p.c.share_list.json",
+      "members": ["sv-benchmarks/c/pthread/bigshot_p.c"],
+      "suite": "pthread",
+      "dir_unit": false,
+      "exists": true,
+      "reviewed": false,
+      "reviewed_at": null,
+      "reviewed_members": [],
+      "races": 2,
+      "races_covered": 2,
+      "a_uses": 0,
+      "uncertain": 0,
+      "lines": 47
+    }
+  ]
+}
+```
+
+- `reviewed` / `reviewed_at`：整体审阅状态。目录单元在 `reviewed_members` 列出已审阅的成员，
+  全部成员审阅完后 `reviewed` 才为 `true`。
+- `races` / `races_covered`：race 标注条数及已被 share_list 覆盖的条数。
+- `a_uses`：`op` 含 `A` 的使用点数量（待确认清单的一部分）。
+- `uncertain`：分析 agent 标记为没把握的条目数量。
+- `lines`：源文件总行数。
+
+## GET /api/unit?path=…
+
+一个单元的完整数据。
+
+```json
+{
+  "ok": true,
+  "unit": "sv-benchmarks/c/pthread/bigshot_p.c.share_list.json",
+  "members": ["sv-benchmarks/c/pthread/bigshot_p.c"],
+  "member": "sv-benchmarks/c/pthread/bigshot_p.c",
+  "dir_unit": false,
+  "exists": true,
+  "data": {"reviewed": false, "reviewed_at": null, "share_list": []},
+  "races": [
+    {"file": "sv-benchmarks/c/pthread/bigshot_p.c", "shared_variable": "v", "key": "v",
+     "A": [23], "B": [29], "fmt": {"A": [24], "B": [29]}}
+  ],
+  "hints": {"sv-benchmarks/c/pthread/bigshot_p.c": {"names": {}, "access": {}, "flags": []}},
+  "notes": [{"file": "sv-benchmarks/c/pthread/bigshot_p.c", "key": "v", "line": 29, "issue": "..."}],
+  "errors": [],
+  "warnings": [],
+  "a_uses": 0
+}
+```
+
+- `data`：当前 share_list.json 的内容；文件尚不存在时给出空的结构。
+- `races`：race 标注，行号已换算成原始行号。`A`、`B` 各是候选行列表，任一行有 use 即算覆盖。
+- `hints`：行级提示需要的预分析数据，按成员文件给出：
+  - `names`：`{变量名: [{kind, line, function, type, ptr, array, sync}]}`，kind 为 `global` / `static` / `local` / `param`；
+  - `access`：`{"<行号>": {"<key>": {"op": ["R", "W"], "direct": true}}}`，静态分析在该行识别到的访问；
+  - `flags`：`[{line, kind, detail}]`，静态分析没能确定的位置。
+  预分析数据不存在时为 `null`，界面退化为按行文本判断。
+- `notes`：分析 agent 标记的待确认条目。
+- `errors` / `warnings`：当前文件的校验结果（`errors` 非空时无法保存）。
+
+## GET /api/source?path=…
+
+源码，已做语法高亮。
+
+```json
+{"path": "sv-benchmarks/c/pthread/bigshot_p.c", "nlines": 47, "lines": ["<span ..>extern</span> ...", "..."]}
+```
+
+`lines[i]` 是第 `i + 1` 行的 HTML 片段（不含换行），可以直接放进 `<code>` 里。
+
+## PUT /api/unit
+
+保存一个单元。请求体：
+
+```json
+{
+  "unit": "sv-benchmarks/c/pthread/bigshot_p.c.share_list.json",
+  "data": {"reviewed": false, "reviewed_at": null, "share_list": []},
+  "mark_reviewed": ["sv-benchmarks/c/pthread/bigshot_p.c"],
+  "unmark_reviewed": []
+}
+```
+
+- `data`：新的 share_list 内容。服务端校验通过后原子写入文件。
+- `reviewed`、`reviewed_at`、`reviewed_members` 由服务端维护，`data` 里的值会被忽略。要改变审阅状态，
+  用 `mark_reviewed` / `unmark_reviewed`（成员路径列表；普通单元传它的源文件路径）。
+- 目录单元在任一成员文件里保存，写入的都是同一个 JSON。
+
+响应：
+
+```json
+{"ok": true, "unit": "...", "data": {...}, "job": {"id": 3, "json": "...", "state": "queued", "message": ""}}
+```
+
+保存后服务端把这个文件排队提交并推送：一个文件一次提交，提交信息为
+`share_list: <JSON 路径>`，标记审阅时追加 `(reviewed)`。
+
+## GET /api/jobs
+
+提交队列的状态，最近的 100 个任务。`state` 为 `queued` / `running` / `done` / `skipped` / `failed`；
+`message` 说明结果，失败时给出原因，界面应显示并提供重试（重新保存即可重新入队）。

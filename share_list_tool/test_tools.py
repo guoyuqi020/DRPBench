@@ -1,0 +1,250 @@
+"""Tests for the share_list tooling.  Run with:  python3 -m pytest share_list_tool"""
+
+from __future__ import annotations
+
+import importlib
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import analyze
+import prepass
+import racemap
+import schema
+import units
+
+MEMBER = "sv-benchmarks/c/pthread/bigshot_p.c"
+
+
+def _loc(line):
+    return f"DRPBench/{MEMBER}:{line}"
+
+
+def _members():
+    return {MEMBER: 47}
+
+
+# ------------------------------------------------------------------ schema
+
+def test_canonical_text_roundtrip():
+    data = schema.new_data()
+    res = schema.new_resource("v", ["heap", "global"], _loc(19), _loc(19))
+    schema.add_use(res, _loc(29), ["W", "R"], "indirect")
+    schema.add_use(res, _loc(29), ["R"], "direct")
+    schema.add_use(res, _loc(23), ["W"], "direct")
+    data["share_list"].append(res)
+    schema.sort_data(data)
+    text = schema.canonical_text(data)
+    assert schema.parse_text(text)["share_list"][0]["use"] == [
+        {"line": _loc(23), "op": ["W"], "type": "direct", "level": 1},
+        {"line": _loc(29), "op": ["R", "W"], "type": "direct", "level": 1},
+    ]
+    assert "\n\n" not in text  # every use stays on one line, no stray blank lines
+
+
+def test_validate_rejects_inconsistent_entries():
+    data = schema.new_data()
+    res = schema.new_resource("a", ["global"], _loc(10), _loc(10))
+    schema.add_use(res, _loc(11), ["W"], "direct")
+    field = schema.new_resource("a.b", ["global"], _loc(5), _loc(10))
+    schema.add_use(field, _loc(11), ["W"], "direct")
+    data["share_list"] += [res, field]
+    assert schema.validate(data, _members()) == []
+    field["use"][0]["level"] = 1
+    assert any("level must be 2" in e for e in schema.validate(data, _members()))
+    field["use"][0]["level"] = 2
+    data["share_list"].remove(res)
+    assert any("needs its parent resource" in e for e in schema.validate(data, _members()))
+    data["share_list"].append(res)
+    res["type"] = ["global", "static"]
+    assert any("exactly one of" in e for e in schema.validate(data, _members()))
+    res["type"] = ["heap"]
+    assert any("exactly one of" in e for e in schema.validate(data, _members()))
+    res["type"] = ["global"]
+    res["use"][0]["op"] = ["W", "R"]
+    assert any("op must be unique and ordered" in e for e in schema.validate(data, _members()))
+    res["use"][0]["op"] = ["W"]
+    field["decl"] = None  # a field whose type lives in a system header
+    assert schema.validate(data, _members()) == []
+    field["decl"] = "DRPBench/sv-benchmarks/c/nope.h:3"
+    assert any("does not exist" in e for e in schema.validate(data, _members()))
+
+
+def test_direct_pattern_matches_arrow_and_index_spellings():
+    pat = schema.direct_pattern("a.b.c")
+    assert pat.search("a->b.c = 1;") and pat.search("a [ i ] . b -> c ;") and pat.search("(*a).b.c")
+    assert not pat.search("x->b.c") and not pat.search("ab.c") and not pat.search("a.bc")
+    assert schema.canonical_key("data->shared.a") == "data.shared.a"
+    assert schema.canonical_key("pc[port].x") == "pc.x"
+    assert [schema.key_level(k) for k in ("a", "a.b", "a.b.c")] == [1, 2, 3]
+
+
+# ------------------------------------------------------------------- units
+
+def test_units_cover_every_source_file():
+    us = units.all_units()
+    assert len(us) == 1038
+    assert sum(len(u["members"]) for u in us) == 1050
+    dirs = [u for u in us if units.is_dir_unit(u["json"])]
+    assert len(dirs) == 1 and len(dirs[0]["members"]) == 13
+    assert units.unit_of(dirs[0]["members"][3]) == (units.LDV_JSON, dirs[0]["members"])
+    assert units.unit_of(MEMBER) == (MEMBER + ".share_list.json", [MEMBER])
+
+
+# ----------------------------------------------------------------- racemap
+
+def test_line_map_handles_reordered_includes_and_split_statements():
+    orig = '#include <stdlib.h>\n#include <pthread.h>\nint v;\nvoid f(void) { if (v) v = 1; }\n// comment\n'
+    fmt = '#include <pthread.h>\n#include <stdlib.h>\nint v;\nvoid f(void)\n{\n    if (v)\n        v = 1;\n}\n'
+    m = racemap.line_map(orig, fmt)
+    assert m[3] == 3 and m[5] == 4 and m[6] == 4
+
+
+def test_race_gt_is_mapped_to_original_lines():
+    gt = racemap.RaceGT()
+    if not gt.items:
+        pytest.skip("dataset_cache.pkl not available")
+    races = gt.mapped(MEMBER)
+    assert [(r["A"], r["B"]) for r in races] == [([23], [29]), ([23], [29])]
+    assert races[0]["fmt"] == {"A": [24], "B": [29]}
+    assert gt.is_racing(MEMBER) and not gt.is_racing("sv-benchmarks/c/pthread/bigshot_s.c")
+
+
+# ----------------------------------------------------------------- analyze
+
+PROGRAM = r"""
+#include <stdlib.h>
+#include <pthread.h>
+struct point { int x; int y; };
+struct box { struct point p; int *data; pthread_mutex_t lock; };
+struct box g;
+int counter;
+int *heap;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+void bump(int *v) { *v = *v + 1; }
+void *worker(void *arg) {
+  struct box *b = arg;
+  b->p.x = 3;
+  pthread_mutex_lock(&b->lock);
+  return NULL;
+}
+int main(void) {
+  pthread_t tid;
+  struct box local;
+  int shared;
+  heap = malloc(4 * sizeof(int));
+  *heap = 7;
+  bump(&counter);
+  g.p.y = counter;
+  pthread_create(&tid, NULL, worker, &local);
+  pthread_create(&tid, NULL, worker, &shared);
+  pthread_mutex_lock(&m);
+  return 0;
+}
+"""
+
+
+def _analyse(tmp_path, text=PROGRAM):
+    path = tmp_path / "t.c"
+    path.write_text(text)
+    a = analyze.Analysis(str(path), [str(path)])
+    a.run()
+    return {r["key"]: r for r in a.share_list()}
+
+
+def _uses(res):
+    level = schema.key_level(res["key"])
+    return {u["pos"][1]: ("".join(sorted(u["op"])), "direct" if u["direct"] else "indirect")
+            for u in res["use"] if u["level"] == level}
+
+
+def test_analyzer_expands_struct_fields(tmp_path):
+    res = _analyse(tmp_path)
+    lines = PROGRAM.split("\n")
+    g_py = next(i + 1 for i, l in enumerate(lines) if "g.p.y = counter;" in l)
+    assert set(res) >= {"g", "g.p", "g.p.y", "counter", "heap", "m", "local", "local.p", "local.p.x", "local.lock"}
+    assert "g.lock" not in res  # a field nobody accesses gets no resource
+    assert _uses(res["g"]) == {g_py: ("W", "direct")}
+    assert _uses(res["g.p"]) == {g_py: ("W", "direct")}
+    assert _uses(res["g.p.y"]) == {g_py: ("W", "direct")}
+    bump_body = next(i + 1 for i, l in enumerate(lines) if "void bump" in l)
+    assert _uses(res["counter"]) == {g_py: ("R", "direct"), g_py - 1: ("A", "direct"), bump_body: ("RW", "indirect")}
+    assert res["g.p.y"]["decl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct point {" in l)
+    assert res["g.p.y"]["impl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct box {" in l)
+    assert res["g.p"]["decl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct box {" in l)
+    assert res["g.p"]["impl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct box g;" in l)
+
+
+def test_analyzer_heap_pointer_and_library_effects(tmp_path):
+    res = _analyse(tmp_path)
+    lines = PROGRAM.split("\n")
+    malloc_line = next(i + 1 for i, l in enumerate(lines) if "heap = malloc" in l)
+    assert res["heap"]["type"] == ["global", "heap"]
+    assert _uses(res["heap"]) == {malloc_line: ("W", "direct"), malloc_line + 1: ("RW", "direct")}
+
+
+def test_analyzer_escaped_locals_and_thread_aliases(tmp_path):
+    res = _analyse(tmp_path)
+    lines = PROGRAM.split("\n")
+    create_local = next(i + 1 for i, l in enumerate(lines) if "worker, &local" in l)
+    create_shared = create_local + 1
+    write = next(i + 1 for i, l in enumerate(lines) if "b->p.x = 3;" in l)
+    lock = write + 1
+    assert res["local"]["type"] == ["escape_local"]
+    assert _uses(res["local"]) == {create_local: ("A", "direct"), write: ("W", "indirect"), lock: ("RW", "indirect")}
+    assert _uses(res["local.p.x"]) == {write: ("W", "indirect")}
+    assert _uses(res["local.lock"]) == {lock: ("RW", "indirect")}
+    assert res["shared"]["type"] == ["escape_local"]
+    assert _uses(res["shared"]) == {create_shared: ("A", "direct")}
+    assert "tid" not in res  # thread handles are not resources
+
+
+# ----------------------------------------------------------------- prepass
+
+def test_race_seeding_only_fills_uncovered_sides():
+    data = schema.new_data()
+    res = schema.new_resource("v", ["global"], _loc(19), _loc(19))
+    schema.add_use(res, _loc(29), ["W"], "direct")
+    data["share_list"].append(res)
+    races = [{"shared_variable": "v", "key": "v", "A": [29, 23], "B": [29, 30]}]
+    assert prepass.seed_race_gt(data, races, MEMBER) == []  # both sides have a covered alternative
+    races = [{"shared_variable": "v", "key": "v", "A": [23], "B": [43]}]
+    added = prepass.seed_race_gt(data, races, MEMBER)
+    assert [a["line"] for a in added] == [23, 43] and all(a["status"] == "use_added" for a in added)
+    races = [{"shared_variable": "nope", "key": "nope", "A": [23], "B": [43]}]
+    assert prepass.seed_race_gt(data, races, MEMBER)[0]["status"] == "resource_missing"
+
+
+# ------------------------------------------------------------------ server
+
+def test_server_save_owns_review_state_and_validates(monkeypatch):
+    server = importlib.import_module("server")
+    app = server.App(dry_run=True)
+    written = {}
+    monkeypatch.setattr(server.schema, "write_json", lambda path, data: written.update({path: data}))
+    unit = MEMBER + ".share_list.json"
+    target = os.path.join(units.REPO_ROOT, unit)
+    data = schema.new_data()
+    data["reviewed"] = True  # the client cannot set this by itself
+    body = {"unit": unit, "data": data}
+    status, payload = app.save_unit(body)
+    assert status == 200 and written[target]["reviewed"] is False and payload["job"]["state"] in ("queued", "done")
+    status, payload = app.save_unit({**body, "mark_reviewed": [MEMBER]})
+    assert status == 200 and written[target]["reviewed"] is True and written[target]["reviewed_at"]
+    status, payload = app.save_unit({**body, "unmark_reviewed": [MEMBER]})
+    assert status == 200 and written[target]["reviewed"] is False and written[target]["reviewed_at"] is None
+    bad = schema.new_data()
+    bad["share_list"].append({"key": "v", "type": ["global"], "decl": _loc(19), "impl": _loc(19),
+                              "use": [{"line": _loc(9999), "op": ["W"], "type": "direct", "level": 1}]})
+    status, payload = app.save_unit({"unit": unit, "data": bad})
+    assert status == 400 and any("out of range" in e for e in payload["errors"])
+    assert app.save_unit({"unit": "sv-benchmarks/c/nope.c", "data": data})[0] == 404
+
+
+def test_server_highlights_each_line_separately():
+    server = importlib.import_module("server")
+    lines = server.highlight('int v; /* c\n still comment */ v = 1; "s"\n')
+    assert len(lines) == 3 and "<span" in lines[0] and lines[1].endswith("</span>") and lines[2] == ""

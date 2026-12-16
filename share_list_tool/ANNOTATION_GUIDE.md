@@ -1,0 +1,159 @@
+# share_list 标注指南
+
+每个程序对应一个 `<文件>.c.share_list.json`，记录程序里的**全部共享资源**以及**每一处访问**。
+行号一律是原始 `.c` 文件的行号（从 1 开始）。
+
+## 1. 文件格式
+
+```json
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "v",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/bigshot_p.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/bigshot_p.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_p.c:23", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_p.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_p.c:43", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
+```
+
+位置写成 `DRPBench/<仓库内相对路径>:<行号>`。`reviewed`、`reviewed_at` 由标注界面维护，不要改动。
+
+## 2. 哪些东西算资源
+
+| 资源 | `type` | 说明 |
+|---|---|---|
+| 文件级变量（非 `static`） | `["global"]` | 全部列入，包括从未被访问的、只读的、同步对象（`pthread_mutex_t` 等） |
+| `static` 变量（文件级或函数内） | `["static"]` | 全部列入 |
+| 逃逸的局部变量 | `["escape_local"]` | 非 static 局部变量，其自身地址或它指向的堆块会被其他线程访问 |
+| 指向堆块的指针变量 | 在上面基础上追加 `"heap"` | 如 `["global", "heap"]`、`["escape_local", "heap"]` |
+
+**不计入**：
+
+- `pthread_t` 线程句柄及其数组（`pthread_t tid;`、`pthread_t t[N];`）；
+- `__thread` / `thread_local` 变量（除非它的地址被其他线程取得）；
+- 函数、函数参数、类型、宏、枚举常量；
+- 只在本线程内使用的局部变量和局部指针别名。
+
+**`heap` 的判定**：指针变量被赋予 `malloc` / `calloc` / `realloc`（或包装它们的分配函数）的结果，
+并且程序通过它（或它的别名）访问所指向的堆块，就追加 `"heap"`。
+指向其他变量的指针（`p = &x`）不加 `heap`。
+
+```c
+int *y;                      // 资源 y，type 在看到第 4 行后定为 ["global", "heap"]
+void *t(void *arg) {
+  *y = 8;                    // y: W（写堆块）+ R（读指针）→ ["R", "W"]，direct
+}
+int main() {
+  y = malloc(sizeof(int));   // y: W（对指针本身赋值），direct
+  printf("%d\n", *y);        // y: R，direct
+}
+```
+
+## 3. 结构体字段展开
+
+访问结构体成员时，整体和字段各记一条：
+
+```c
+struct inner { int c; };                      // 第 1 行
+typedef struct { int b; struct inner in; } T; // 第 2 行
+T a;                                          // 第 3 行
+void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
+```
+
+| key | level | decl | impl |
+|---|---|---|---|
+| `a` | 1 | 第 3 行 | 第 3 行 |
+| `a.b` | 2 | 第 2 行（声明字段 `b` 的 struct 类型） | 第 3 行（声明实例 `a`） |
+| `a.in` | 2 | 第 2 行 | 第 3 行 |
+| `a.in.c` | 3 | 第 1 行（声明字段 `c` 的 struct 类型） | 第 2 行（外层 struct 中声明字段 `in` 的位置） |
+
+- `a.b = 1` 记三条中的两条：`a` 的 `W`（level 1）和 `a.b` 的 `W`（level 2）。
+- `a.in.c = 2` 记三条：`a`、`a.in`、`a.in.c` 各一条 `W`。
+- 每个字段资源都依赖它的前缀资源：有 `a.b.c` 就必须有 `a.b` 和 `a`。
+- 字段资源的 `type` 与根变量相同（根变量有 `heap` 则字段也有）。
+- 字段类型的声明不在仓库里（系统头文件）时，`decl` 写 `null`。
+- **数组不展开**：`arr[i]` 属于 `arr`；`arr[i].b` 记为 `arr` 和 `arr.b`。
+- 键名用 `.` 连接，`p->b` 写作 `p.b`，去掉空格和下标。
+
+## 4. use 的写法
+
+每个资源的每一行访问合并成一条 use。
+
+**op**（该行上所有访问的并集，顺序固定为 `R`、`W`、`A`）：
+
+| op | 含义 | 例子 |
+|---|---|---|
+| `R` | 读取 | `if (x)`、`y = x + 1`、按值传参 `f(x)`、读指针 `p->b` 中的 `p` |
+| `W` | 写入 | 赋值左值 `x = 1`；`x.b = 1` 对 `x` 和 `x.b` 都是 `W`；`p = malloc(..)` 对 `p` 是 `W` |
+| `R` + `W` | 读后写 | `x++`、`x--`、`x += 1`；`*p = *p + 1`（对 `p` 指向的对象是 `R`+`W`，对 `p` 自己是 `R`） |
+| `A` | 取地址，地址交给了别处 | `pthread_create(.., &s)`；`f(&x)`；`p = &x`；`arr[0] = &x` |
+| `R` + `W` | 同步对象被同步 API 使用 | `pthread_mutex_lock(&m)`、`pthread_cond_wait(&c, &m)`、`sem_post(&s)` |
+| `W` | 经指针写入内存的库函数 | `strcpy(v, ..)`、`memcpy(d, ..)`、`memset(d, 0, n)` 对 `v` / `d` 是 `W` |
+
+**不算 use**：
+
+- 声明和声明里的初始化式（`int x = 0;` 属于 `decl` / `impl`）；
+- `sizeof(x)`、`_Alignof` 里的出现；
+- 注释、字符串字面量里的出现；
+- 同名但不是这个变量的标识符（例如别的函数里的同名局部变量、宏定义行里的文本）。
+
+**type**：
+
+- `direct`：这一行源码里写出了该资源的名字。按 key 的路径判断：`a`、`a.b`、`a->b`、`a[i].b` 都算写出了 `a.b`。
+- `indirect`：这一行没有写出资源的名字，访问经由别名、指针参数或宏展开完成。
+- 同一行两种都有时记 `direct`。
+
+**level**：等于 key 的层数，`a` 是 1，`a.b` 是 2，`a.b.c` 是 3。
+
+## 5. 经指针和别名的访问
+
+访问归属于**拥有这块存储的变量**，而不是指向它的指针或参数。
+
+```c
+int myglobal1;                              // 资源
+void munge(pthread_mutex_t *m, int *v) {
+  *v = *v + 1;                              // 第 3 行：myglobal1 的 indirect use，op ["R", "W"]
+}
+int main(void) {
+  munge(&mutex1, &myglobal1);               // 第 6 行：myglobal1 的 direct use，op ["A"]
+}
+```
+
+- 线程入口函数的参数同理：`pthread_create(.., thread, &data)` 之后，`thread` 里经 `arg` 对 `data` 的访问都记到 `data` 上，类型是 `indirect`。
+- 局部指针别名一样：`z = d; z->y` 属于 `d`，`indirect`。
+- 宏展开出来的访问记在**宏调用所在的行**，类型是 `indirect`；宏定义行本身不算 use。
+
+## 6. race 标注（分析包里的 `race_gt`）
+
+racing 程序的分析包给出了每条 race 的变量名和访问行（已换算成原始行号）。
+每条 race 的 `A`、`B` 两侧各是一个**候选行列表**，其中任何一行存在对应 use 即算覆盖。
+这些变量一定是共享资源，不能删除。标注里的名字与代码对不上时，按该行实际访问到的资源归属，并在 notes 里说明。
+
+## 7. 工作步骤
+
+1. 通读源码，对照分析包里的草稿、变量清单、宏提示、symtool 结果和 flags。
+2. 逐项核对并修正草稿。分析器覆盖不到、需要人工判断的部分：
+   - 宏展开后的访问；
+   - 经函数返回值或结构体字段取得的指针；
+   - 多级指针、嵌套的结构体；
+   - 逃逸的局部变量和 `heap` 标记；
+   - `direct` / `indirect` 的划分。
+3. 用 `python3 share_list_tool/validate.py --unit <源文件路径>` 校验，直到没有 ERROR。
+4. 在 `share_list_tool/work/notes/<源文件路径>.json` 记录没把握的条目：
+
+```json
+{"file": "sv-benchmarks/c/pthread/bigshot_p.c",
+ "uncertain": [{"key": "v", "line": 29, "issue": "strcpy 是否应同时记为堆块的 W"}],
+ "notes": ["人工核对过的要点"]}
+```
+
+不要修改源文件，不要执行 git 命令。

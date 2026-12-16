@@ -1,0 +1,817 @@
+"""libclang pre-analysis of one program.
+
+For every variable declared in the program's member files, collect the lines on
+which its storage is read (R), written (W) or has its address handed out (A).
+Accesses through pointer parameters and simple pointer aliases are attributed to
+the variable that owns the storage, and struct field accesses are expanded:
+``a.b = 1`` is a write of ``a`` (level 1) and of ``a.b`` (level 2).
+
+The result is a *draft*: pointers loaded from struct fields, double indirection
+and heap objects without an owning variable are not resolved and are reported
+in ``flags`` for manual review.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+from collections import defaultdict
+
+import clang.cindex as ci
+
+from units import REPO_ROOT
+
+CK = ci.CursorKind
+TK = ci.TypeKind
+
+ARRAY_KINDS = (TK.CONSTANTARRAY, TK.INCOMPLETEARRAY, TK.VARIABLEARRAY)
+WRAP_KINDS = (CK.UNEXPOSED_EXPR, CK.CSTYLE_CAST_EXPR, CK.PAREN_EXPR)
+CHAIN_KINDS = WRAP_KINDS + (CK.DECL_REF_EXPR, CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR, CK.UNARY_OPERATOR)
+COMPOUND_OPS = {"+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
+ALLOC_NAMES = {"malloc", "calloc", "realloc", "aligned_alloc", "strdup"}
+# what well-known library functions do to the storage their pointer arguments point to
+LIBC_EFFECTS = {
+    "strcpy": {0: "W", 1: "R"}, "strncpy": {0: "W", 1: "R"}, "strcat": {0: "W", 1: "R"},
+    "strncat": {0: "W", 1: "R"}, "memcpy": {0: "W", 1: "R"}, "memmove": {0: "W", 1: "R"},
+    "mempcpy": {0: "W", 1: "R"}, "memccpy": {0: "W", 1: "R"}, "memset": {0: "W"},
+    "memcmp": {0: "R", 1: "R"}, "sprintf": {0: "W"}, "snprintf": {0: "W"},
+    "vsprintf": {0: "W"}, "vsnprintf": {0: "W"}, "sscanf": {0: "R"}, "gets": {0: "W"},
+    "fgets": {0: "W"}, "strerror_r": {1: "W"},
+}
+UNEVAL_OPS = {"sizeof", "_Alignof", "__alignof__", "alignof", "__builtin_offsetof", "typeof", "__typeof__"}
+UNARY_OPS = {"&", "*", "+", "-", "~", "!", "++", "--"}
+SYNC_CALL_RE = re.compile(
+    r"^(pthread_(?:mutex_(?:lock|unlock|trylock|timedlock|init|destroy)|cond_(?:wait|timedwait|signal|"
+    r"broadcast|init|destroy)|barrier_(?:wait|init|destroy)|rwlock_(?:rdlock|wrlock|unlock|tryrdlock|"
+    r"trywrlock|init|destroy)|spin_(?:lock|unlock|trylock|init|destroy))|sem_(?:wait|post|init|destroy|"
+    r"trywait|timedwait))$"
+)
+SYNC_TYPE_RE = re.compile(r"\b(pthread_(?:mutex|cond|barrier|rwlock|spinlock|once)_t|sem_t)\b")
+HANDLE_RE = re.compile(r"^\s*pthread_t\s*(\[[^\]]*\]\s*)*$")
+TLS_RE = re.compile(r"\b(__thread|_Thread_local|thread_local)\b")
+
+
+def gcc_include_dirs() -> list[str]:
+    try:
+        out = subprocess.run(
+            ["gcc", "-E", "-Wp,-v", "-x", "c", "-"], input="", capture_output=True, text=True, timeout=30
+        ).stderr
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return [ln.strip() for ln in out.splitlines() if ln.startswith(" ") and ln.strip()]
+
+
+class Var:
+    __slots__ = (
+        "id", "name", "kind", "scope", "file", "line", "impl_line", "type", "is_ptr", "is_array",
+        "is_tls", "is_const", "is_handle", "is_sync", "is_record",
+    )
+
+    def info(self) -> dict:
+        d = {k: getattr(self, k) for k in self.__slots__ if k not in ("id", "scope")}
+        d["function"] = None if self.scope == "file" else self.scope
+        return d
+
+
+class Acc:
+    """A storage location chain produced while walking an expression.
+
+    kind 'var'     : a variable plus a field path (``a``, ``a.b``)
+    kind 'val'     : a pointer value (a pointer variable, or ``&chain``)
+    kind 'pending' : a dereference whose targets are resolved after the alias fixpoint
+    """
+
+    __slots__ = ("kind", "var", "fields", "node", "objs", "req")
+
+    def __init__(self, kind, var=None, node=None, objs=(), req=None):
+        self.kind = kind
+        self.var = var
+        self.fields: list = []
+        self.node = node
+        self.objs = tuple(objs)
+        self.req = req
+
+    def add_field(self, name: str, fd_hash) -> "Acc":
+        item = (name, fd_hash)
+        if self.kind in ("var", "val"):
+            self.fields.append(item)
+        elif self.kind == "pending":
+            self.req["fields"].append(item)
+        return self
+
+
+class Analysis:
+    def __init__(self, main_file: str, member_files, include_dirs: list[str] | None = None):
+        self.main_file = main_file
+        self.members = set(member_files)
+        self.include_dirs = include_dirs if include_dirs is not None else gcc_include_dirs()
+        self.parent: dict[int, object] = {}
+        self.cursors: dict[int, object] = {}
+        self.kids: dict[int, list[int]] = {}
+        self.uop: dict[int, str] = {}
+        self.bop: dict[int, str] = {}
+        self.vars: dict[str, Var] = {}
+        self.by_cursor: dict[int, Var] = {}
+        self.functions: dict[int, str] = {}
+        self.pts: dict[tuple, set] = defaultdict(set)
+        self.edges: list[tuple] = []
+        self.directs: list[tuple] = []
+        self.pending: list[dict] = []
+        self.effect_reqs: list[tuple] = []
+        self.raw: dict[tuple, set] = {}
+        self.raw_direct: set = set()
+        self.flags: list[dict] = []
+        self.heap_lines: dict[str, set] = defaultdict(set)
+        self.addr_local_lines: dict[str, set] = defaultdict(set)
+        self.external_addr: dict[str, set] = defaultdict(set)
+        self.sync_locals: dict[str, set] = defaultdict(set)
+        self.thread_params: list[tuple] = []
+        self.thread_value_ptrs: list[tuple] = []
+        self.lines: dict[str, list[str]] = {}
+        self.errors: list[str] = []
+        self.escaped: dict[str, str] = {}
+        for m in self.members:
+            with open(m, encoding="utf-8", errors="replace") as fh:
+                self.lines[m] = fh.read().split("\n")
+
+    # ------------------------------------------------------------ parsing
+
+    def parse(self) -> None:
+        args = ["-I" + d for d in self.include_dirs]
+        for m in sorted(self.members):
+            d = m.rsplit("/", 1)[0]
+            if "-I" + d not in args:
+                args.append("-I" + d)
+        index = ci.Index.create()
+        tu = index.parse(self.main_file, args=args, options=ci.TranslationUnit.PARSE_DETAILED_PROCESSING_RECORD)
+        self.errors = [d.spelling for d in tu.diagnostics if d.severity >= ci.Diagnostic.Error]
+        stack = list(tu.cursor.get_children())
+        while stack:
+            c = stack.pop()
+            loc = c.location
+            f = loc.file.name if loc.file is not None else None
+            if f not in self.members:
+                continue
+            h = c.hash
+            self.cursors[h] = c
+            children = list(c.get_children())
+            self.kids[h] = [k.hash for k in children]
+            if c.kind in (CK.UNEXPOSED_EXPR, CK.CXX_UNARY_EXPR):
+                try:
+                    first = next(c.get_tokens()).spelling
+                except StopIteration:
+                    first = ""
+                if first in UNEVAL_OPS:
+                    continue  # unevaluated operand: nothing inside is an access
+            for k in children:
+                self.parent[k.hash] = c
+                stack.append(k)
+            self._declare(c, f, loc.line)
+
+    def _declare(self, c, f: str, line: int) -> None:
+        k = c.kind
+        if k == CK.FUNCTION_DECL:
+            self.functions[c.hash] = c.spelling
+            return
+        if k not in (CK.VAR_DECL, CK.PARM_DECL):
+            return
+        typ = c.type
+        elem = typ
+        while elem.kind in ARRAY_KINDS:
+            try:
+                elem = elem.array_element_type
+            except Exception:
+                break
+        try:
+            is_record = elem.get_canonical().kind == TK.RECORD
+        except Exception:
+            is_record = False
+        sc = c.storage_class
+        owner = c.semantic_parent
+        in_func = owner is not None and owner.kind in (CK.FUNCTION_DECL, CK.CXX_METHOD)
+        if k == CK.PARM_DECL:
+            kind = "param"
+        elif sc == ci.StorageClass.STATIC:
+            kind = "static"
+        else:
+            kind = "local" if in_func else "global"
+        scope = owner.spelling if in_func else "file"
+        text = self.lines[f][line - 1] if line - 1 < len(self.lines.get(f, [])) else ""
+        if kind == "param":
+            vid = f"{f}:{scope}:{line}:{c.extent.start.column}:{c.spelling}"
+        elif in_func:
+            vid = f"{f}:{scope}:{line}:{c.extent.start.column}:{c.spelling}"
+        else:
+            vid = f"{f}::{c.get_usr()}"
+        v = self.vars.get(vid)
+        # a file-scope declaration is a definition unless it is a bare `extern` declaration
+        is_def = in_func or k == CK.PARM_DECL or sc != ci.StorageClass.EXTERN
+        if v is None:
+            v = Var()
+            v.id, v.name, v.kind, v.scope, v.file = vid, c.spelling, kind, scope, f
+            v.line, v.impl_line = line, (line if is_def else None)
+            v.type, v.is_ptr, v.is_array = typ.spelling, typ.kind == TK.POINTER, typ.kind in ARRAY_KINDS
+            v.is_tls, v.is_const, v.is_handle = bool(TLS_RE.search(text)), bool(typ.is_const_qualified()), bool(HANDLE_RE.match(typ.spelling))
+            v.is_sync, v.is_record = bool(SYNC_TYPE_RE.search(elem.spelling)), is_record
+            self.vars[vid] = v
+        else:
+            v.line = min(v.line, line)
+            if is_def and v.impl_line is None:
+                v.impl_line = line
+        self.by_cursor[c.hash] = v
+
+    # ----------------------------------------------------------- utilities
+
+    def _file_of(self, h: int):
+        c = self.cursors.get(h)
+        if c is None:
+            return None
+        loc = c.location
+        return (loc.file.name, loc.line) if loc.file is not None else None
+
+    def _text(self, h: int) -> str:
+        try:
+            return " ".join(t.spelling for t in self.cursors[h].get_tokens())
+        except Exception:
+            return ""
+
+    def _var_of(self, h: int) -> Var | None:
+        c = self.cursors.get(h)
+        if c is None or c.kind != CK.DECL_REF_EXPR:
+            return None
+        try:
+            ref = c.referenced
+        except Exception:
+            return None
+        return self.by_cursor.get(ref.hash) if ref is not None else None
+
+    def _node_var(self, node: tuple) -> Var | None:
+        return self.vars.get(node[1])
+
+    def _unwrap(self, h: int) -> int:
+        """Strip parentheses, casts and implicit-conversion wrappers.
+
+        The operand is the only child, except that a C-style cast also carries a
+        TYPE_REF child in front of it.
+        """
+        while True:
+            c = self.cursors.get(h)
+            kids = self.kids.get(h, [])
+            if c is None or c.kind not in WRAP_KINDS or not kids or (c.kind != CK.CSTYLE_CAST_EXPR and len(kids) != 1):
+                return h
+            h = kids[-1]
+
+    def _is_first(self, cur: int, par: int) -> bool:
+        ch = self.kids.get(par, [])
+        return bool(ch) and ch[0] == cur
+
+    def _unary_op(self, h: int) -> str:
+        if h not in self.uop:
+            c = self.cursors[h]
+            toks = [t.spelling for t in c.get_tokens()] if c.kind == CK.UNARY_OPERATOR else []
+            self.uop[h] = toks[0] if toks and toks[0] in UNARY_OPS else (toks[-1] if toks and toks[-1] in UNARY_OPS else "")
+        return self.uop[h]
+
+    def _binary_op(self, h: int) -> str:
+        if h not in self.bop:
+            c = self.cursors[h]
+            op = ""
+            if c.kind == CK.COMPOUND_ASSIGNMENT_OPERATOR:
+                op = next((t.spelling for t in c.get_tokens() if t.spelling in COMPOUND_OPS), "+=")
+            elif c.kind == CK.BINARY_OPERATOR and len(self.kids.get(h, [])) > 1:
+                rhs = self.cursors[self.kids[h][1]].location
+                for t in c.get_tokens():
+                    tl = t.location
+                    if (tl.line, tl.column) >= (rhs.line, rhs.column):
+                        break
+                    op = t.spelling
+            self.bop[h] = op
+        return self.bop[h]
+
+    def _call_name(self, h: int) -> str:
+        try:
+            ref = self.cursors[h].referenced
+        except Exception:
+            ref = None
+        if ref is not None and ref.kind == CK.FUNCTION_DECL:
+            return ref.spelling
+        try:
+            return next(self.cursors[h].get_tokens()).spelling
+        except StopIteration:
+            return ""
+
+    def _call_args(self, h: int) -> list[int]:
+        """Direct child hashes of a call, minus the callee slot."""
+        return self.kids.get(h, [])[1:]
+
+    def _function_of(self, h: int):
+        seen = 0
+        while h is not None and seen < 10_000:
+            c = self.cursors.get(h)
+            if c is not None and c.kind == CK.FUNCTION_DECL:
+                return h
+            p = self.parent.get(h)
+            h = p.hash if p is not None else None
+            seen += 1
+        return None
+
+    def _flag(self, pos, kind: str, detail: str = "") -> None:
+        f, line = pos if pos is not None else (None, None)
+        detail = detail[:160]
+        if any(x["kind"] == kind and x["file"] == f and x["line"] == line and x["detail"] == detail for x in self.flags):
+            return
+        self.flags.append({"file": f, "line": line, "kind": kind, "detail": detail})
+
+    def _emit(self, obj: tuple, fields: list, pos, op: str, direct: bool = False) -> None:
+        """Record an access. ``direct``: reached through the resource's own name,
+        not through a pointer or a function parameter."""
+        if pos is None:
+            return
+        key = (obj, tuple(fields), pos[0], pos[1])
+        self.raw.setdefault(key, set()).update(op)
+        if direct:
+            self.raw_direct.add(key)
+
+    # ------------------------------------------------------- expressions
+
+    def _access(self, h: int, op: str) -> Acc | None:
+        h = self._unwrap(h)
+        c = self.cursors.get(h)
+        if c is None:
+            return None
+        k = c.kind
+        if k == CK.DECL_REF_EXPR:
+            v = self._var_of(h)
+            if v is None:
+                return None
+            return Acc("val", node=("p", v.id)) if v.is_ptr else Acc("var", var=v)
+        if k == CK.MEMBER_REF_EXPR:
+            ch = self.kids.get(h, [])
+            if not ch:
+                return None
+            base = self._access(ch[0], op)
+            if base is None:
+                return None
+            try:
+                fd = c.referenced
+            except Exception:
+                fd = None
+            fd_hash = fd.hash if fd is not None and fd.kind == CK.FIELD_DECL else None
+            toks = [t.spelling for t in c.get_tokens()]
+            if len(toks) >= 2 and toks[-2] == "->":
+                base = self._deref(base, h, op)
+                if base is None:
+                    return None
+            return base.add_field(c.spelling, fd_hash)
+        if k == CK.ARRAY_SUBSCRIPT_EXPR:
+            ch = self.kids.get(h, [])
+            if not ch:
+                return None
+            bh = self._unwrap(ch[0])
+            bc = self.cursors.get(bh)
+            if bc is not None and bc.type.kind in ARRAY_KINDS:
+                return self._access(ch[0], op)  # element of an array: same variable
+            base = self._access(ch[0], op)
+            return None if base is None else self._deref(base, h, op)
+        if k == CK.UNARY_OPERATOR:
+            u = self._unary_op(h)
+            ch = self.kids.get(h, [])
+            if u in ("*", "++", "--") and ch:
+                base = self._access(ch[0], op)
+                if base is None:
+                    return None
+                return self._deref(base, h, op) if u == "*" else base
+        return None
+
+    def _deref(self, acc: Acc, h: int, op: str) -> Acc | None:
+        pos = self._file_of(h)
+        if acc.kind == "val":
+            if acc.node is not None:
+                v = self._node_var(acc.node)
+                if v is not None:
+                    self._emit(("v", v.id), [], pos, "R", direct=True)
+            req = {"node": acc.node, "objs": acc.objs, "fields": [], "pos": pos, "op": op, "text": self._text(h)}
+            self.pending.append(req)
+            return Acc("pending", req=req)
+        if acc.kind == "var":  # a pointer kept in a struct field, e.g. a.p->x
+            self._emit(("v", acc.var.id), acc.fields, pos, "R")
+            self._flag(pos, "deref_through_field", self._text(h))
+            return None
+        if acc.kind == "pending":  # **pp
+            self._flag(pos, "double_deref", self._text(h))
+        return None
+
+    def _eval(self, h: int, op: str) -> Acc | None:
+        acc = self._access(h, op)
+        if acc is None:
+            return None
+        pos = self._file_of(h)
+        if acc.kind == "var":
+            self._emit(("v", acc.var.id), acc.fields, pos, op, direct=True)
+        elif acc.kind == "val":
+            if acc.node is not None:
+                v = self._node_var(acc.node)
+                if v is not None:
+                    self._emit(("v", v.id), [], pos, op, direct=True)
+            for k, vid, path in acc.objs:
+                self._emit((k, vid), list(path) + acc.fields, pos, op, direct=True)
+        return acc
+
+    def _addr_acc(self, acc: Acc | None) -> Acc | None:
+        """The pointer value ``&acc``."""
+        if acc is None:
+            return None
+        if acc.kind == "var":
+            return Acc("val", objs=(("v", acc.var.id, tuple(acc.fields)),))
+        if acc.kind == "val":
+            if acc.node is not None:
+                return acc
+            return Acc("val", objs=tuple((k, vid, tuple(path) + tuple(acc.fields)) for k, vid, path in acc.objs))
+        if acc.kind == "pending":  # &(*p), &p[i] or &p->f: the pointer value itself
+            out = Acc("val", node=acc.req["node"], objs=acc.req["objs"])
+            out.fields = list(acc.req["fields"])
+            return out
+        return None
+
+    def _extends(self, cur: int, par: int) -> bool:
+        """True when ``par`` continues the access chain that ``cur`` belongs to."""
+        pc = self.cursors.get(par)
+        if pc is None:
+            return False
+        k = pc.kind
+        kids = self.kids.get(par, [])
+        if k in WRAP_KINDS:
+            return bool(kids) and kids[-1] == cur and (k == CK.CSTYLE_CAST_EXPR or len(kids) == 1)
+        if k in (CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR):
+            return self._is_first(cur, par)
+        return k == CK.UNARY_OPERATOR and self._unary_op(par) in ("&", "*", "++", "--") and self._is_first(cur, par)
+
+    # --------------------------------------------------------- traversal
+
+    def run(self) -> dict:
+        self.parse()
+        for h in list(self.cursors):
+            if self.cursors[h].kind not in CHAIN_KINDS:
+                continue
+            par = self.parent.get(h)
+            if par is None or not self._extends(h, par.hash):
+                self._top(h)
+        return self.build()
+
+    def _top(self, T: int) -> None:
+        P = self.parent.get(T)
+        if P is None:
+            return
+        core = self._unwrap(T)
+        cc = self.cursors.get(core)
+        if cc is None:
+            return
+        if cc.kind == CK.UNARY_OPERATOR:
+            u = self._unary_op(core)
+            if u == "&":
+                self._address_of(core, T)
+                return
+            if u in ("++", "--"):
+                self._eval(core, "RW")
+                return
+        op = self._context_op(T, P)
+        acc = self._eval(T, op)
+        pk = P.kind
+        if pk == CK.BINARY_OPERATOR and self._binary_op(P.hash) == "=" and len(self.kids[P.hash]) > 1 and self.kids[P.hash][1] == T:
+            self._rhs_constraint(self._lhs_pointer(self.kids[P.hash][0]), core, acc)
+            return
+        if pk in WRAP_KINDS and len(self.kids.get(P.hash, [])) == 1:
+            gp = self.parent.get(P)
+            if gp is not None and gp.kind in (CK.VAR_DECL, CK.FIELD_DECL) and self.kids[P.hash][0] == T:
+                self._rhs_constraint(self.by_cursor.get(gp.hash), core, acc)
+                return
+        if pk == CK.VAR_DECL:  # initializer: `T *q = expr;`
+            self._rhs_constraint(self.by_cursor.get(P.hash), core, acc)
+            return
+        if pk == CK.CALL_EXPR and T in self.kids[P.hash][1:]:
+            self._bind(P.hash, self.kids[P.hash].index(T) - 1, acc, core)
+
+    def _context_op(self, T: int, P) -> str:
+        if P.kind in (CK.BINARY_OPERATOR, CK.COMPOUND_ASSIGNMENT_OPERATOR) and self._is_first(T, P.hash):
+            if P.kind == CK.COMPOUND_ASSIGNMENT_OPERATOR:
+                return "RW"
+            return "W" if self._binary_op(P.hash) == "=" else "R"
+        return "R"
+
+    def _lhs_pointer(self, h: int) -> Var | None:
+        v = self._var_of(self._unwrap(h))
+        return v if v is not None and v.is_ptr else None
+
+    def _rhs_constraint(self, lhs: Var | None, rhs: int, acc: Acc | None) -> None:
+        """``lhs = rhs`` where lhs is a pointer variable."""
+        if lhs is None:
+            return
+        node = ("p", lhs.id)
+        rc = self.cursors.get(rhs)
+        pos = self._file_of(rhs)
+        if rc is None or pos is None:
+            return
+        if rc.kind == CK.CALL_EXPR:
+            name = self._call_name(rhs)
+            if name in ALLOC_NAMES:
+                self.directs.append((node, ("h", lhs.id, ())))
+                self.heap_lines[lhs.id].add(pos)
+            else:
+                try:
+                    callee = rc.referenced
+                except Exception:
+                    callee = None
+                if callee is not None and callee.hash in self.functions:
+                    self.edges.append((node, ("ret", callee.hash)))
+                else:
+                    self._flag(pos, "pointer_from_call", self._text(rhs))
+            return
+        if rc.kind == CK.UNARY_OPERATOR and self._unary_op(rhs) == "&":
+            for k, vid, path in (acc.objs if acc is not None and acc.kind == "val" else ()):
+                self.directs.append((node, (k, vid, path)))
+            return
+        if acc is not None and acc.kind == "val":
+            if acc.node is not None:
+                self.edges.append((node, acc.node))
+            for k, vid, path in acc.objs:
+                self.directs.append((node, (k, vid, path)))
+            return
+        if rc.kind in (CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR) or (
+            rc.kind == CK.UNARY_OPERATOR and self._unary_op(rhs) == "*"
+        ):
+            self._flag(pos, "pointer_from_member", self._text(rhs))
+
+    def _address_of(self, amp: int, T: int) -> None:
+        W = self.parent.get(T)
+        if W is None or not self.kids.get(amp):
+            return
+        operand = self.kids[amp][0]
+        call_h = W.hash if W.kind == CK.CALL_EXPR else None
+        sync = call_h is not None and bool(SYNC_CALL_RE.match(self._call_name(call_h)))
+        op = "RW" if sync else "A"
+        acc = self._eval(operand, op)
+        pos = self._file_of(amp)
+        if acc is None or pos is None:
+            return
+        if acc.kind == "var" and acc.var.kind == "local":
+            self.addr_local_lines[acc.var.id].add(pos)
+            if sync:
+                self.sync_locals[acc.var.id].add(pos)
+        if call_h is not None:
+            self._bind(call_h, self.kids[call_h].index(T) - 1, self._addr_acc(acc), amp)
+            return
+        addr = self._addr_acc(acc)
+        w = W
+        while w is not None and w.kind in WRAP_KINDS and len(self.kids.get(w.hash, [])) == 1:
+            w = self.parent.get(w)
+        if w is None:
+            return
+        wh = w.hash
+        if w.kind == CK.BINARY_OPERATOR and self._binary_op(wh) == "=" and len(self.kids[wh]) > 1:
+            self._rhs_constraint(self._lhs_pointer(self.kids[wh][0]), amp, addr)
+            return
+        if w.kind in (CK.VAR_DECL, CK.FIELD_DECL):
+            self._rhs_constraint(self.by_cursor.get(wh), amp, addr)
+            return
+        if w.kind == CK.RETURN_STMT:
+            f = self._function_of(wh)
+            for k, vid, path in (addr.objs if addr is not None else ()):
+                self.directs.append((("ret", f), (k, vid, path)))
+            return
+        if acc.kind == "var" and acc.var.kind == "local":
+            self._flag(pos, "local_addr_stored", self._text(amp))
+
+    def _thread_param(self, call_h: int) -> Var | None:
+        args = self._call_args(call_h)
+        if len(args) < 3:
+            return None
+        start = self._unwrap(args[2])
+        sc = self.cursors.get(start)
+        if sc is not None and sc.kind == CK.UNARY_OPERATOR and self._unary_op(start) == "&" and self.kids.get(start):
+            start = self._unwrap(self.kids[start][0])
+            sc = self.cursors.get(start)
+        if sc is None or sc.kind != CK.DECL_REF_EXPR:
+            return None
+        try:
+            fn = sc.referenced
+        except Exception:
+            fn = None
+        if fn is None or fn.kind != CK.FUNCTION_DECL:
+            return None
+        params = [p for p in fn.get_children() if p.kind == CK.PARM_DECL]
+        return self.by_cursor.get(params[0].hash) if params else None
+
+    def _bind(self, call_h: int, i: int, acc: Acc | None, arg_h: int) -> None:
+        name = self._call_name(call_h)
+        pos = self._file_of(arg_h)
+        if pos is None or acc is None:
+            return
+        if name == "pthread_create":
+            if i != 3:
+                return
+            p0 = self._thread_param(call_h)
+            if p0 is None:
+                self._flag(pos, "unknown_start_routine", self._text(call_h))
+                return
+            dst = ("p", p0.id)
+            self.thread_params.append(dst)
+        elif SYNC_CALL_RE.match(name):
+            self.effect_reqs.append((acc, pos, "RW"))
+            return
+        elif i in LIBC_EFFECTS.get(name, {}):
+            self.effect_reqs.append((acc, pos, LIBC_EFFECTS[name][i]))
+            return
+        else:
+            dst = None
+            try:
+                callee = self.cursors[call_h].referenced
+            except Exception:
+                callee = None
+            if callee is not None and callee.hash in self.functions:
+                params = [p for p in callee.get_children() if p.kind == CK.PARM_DECL]
+                if i < len(params) and params[i].type.kind == TK.POINTER:
+                    dst = ("p", self.by_cursor[params[i].hash].id)
+            if dst is None:
+                if acc.kind == "val":
+                    for k, vid, path in acc.objs:
+                        if self.vars[vid].kind == "local":
+                            self.external_addr[vid].add(pos)
+                return
+        if acc.kind == "val":
+            if acc.node is not None:
+                self.edges.append((dst, acc.node))
+                if name == "pthread_create":
+                    self.thread_value_ptrs.append(acc.node)
+            for k, vid, path in acc.objs:
+                self.directs.append((dst, (k, vid, path)))
+        elif acc.kind == "var" and acc.var.is_array and not acc.fields:
+            self.directs.append((dst, ("v", acc.var.id, ())))  # array name decays to &arr[0]
+        elif acc.kind == "pending":
+            self._flag(pos, "deref_passed_as_pointer", self._text(arg_h))
+
+    # ----------------------------------------------------------- fixpoint
+
+    def _fixpoint(self) -> None:
+        pts = self.pts
+        for dst, obj in self.directs:
+            pts[dst].add(obj)
+        changed = True
+        guard = 0
+        while changed and guard < 100:
+            changed = False
+            guard += 1
+            for dst, src in self.edges:
+                before = len(pts[dst])
+                pts[dst] |= pts[src]
+                changed = changed or len(pts[dst]) != before
+
+    def build(self) -> dict:
+        self._fixpoint()
+        for req in self.pending:
+            objs = self.pts.get(req["node"], set()) if req["node"] is not None else req["objs"]
+            if not objs:
+                self._flag(req["pos"], "no_pointee", req["text"])
+            for k, vid, path in objs:
+                # a member access needs a record; skips type-incompatible alias targets
+                if req["fields"] and k == "v" and not self.vars[vid].is_record:
+                    continue
+                self._emit((k, vid), list(path) + req["fields"], req["pos"], req["op"])
+        for acc, pos, op in self.effect_reqs:
+            if acc.kind != "val":
+                continue
+            objs = self.pts.get(acc.node, set()) if acc.node is not None else acc.objs
+            for k, vid, path in objs:
+                if (path or acc.fields) and k == "v" and not self.vars[vid].is_record:
+                    continue
+                self._emit((k, vid), list(path) + acc.fields, pos, op, direct=(acc.node is not None and acc.node[1] == vid))
+
+        # which variables are shared resources
+        resources: dict[str, str] = {}
+        for v in self.vars.values():
+            if v.kind in ("global", "static") and not v.is_tls:
+                resources[v.id] = v.kind
+        thread_objs = set()
+        for n in self.thread_params + self.thread_value_ptrs:
+            thread_objs |= self.pts.get(n, set())
+        for k, vid, path in thread_objs:
+            v = self.vars[vid]
+            if v.kind == "local":
+                self.escaped[vid] = "heap_to_thread" if k == "h" else "addr_to_thread"
+        for v in self.vars.values():
+            if v.is_ptr and v.kind in ("global", "static"):
+                for k, vid, path in self.pts.get(("p", v.id), set()):
+                    if self.vars[vid].kind == "local":
+                        self.escaped.setdefault(vid, "heap_stored_global" if k == "h" else "addr_stored_global")
+        for vid in self.sync_locals:
+            self.escaped.setdefault(vid, "local_sync_object")
+        for vid, why in self.escaped.items():
+            if not self.vars[vid].is_handle:
+                resources[vid] = "escape_local"
+        heap = {
+            v.id for v in self.vars.values()
+            if v.is_ptr and ("h", v.id, ()) in self.pts.get(("p", v.id), set())
+        }
+        return {"resources": resources, "heap": heap, "escaped": dict(self.escaped)}
+
+    # -------------------------------------------------------------- output
+
+    def share_list(self) -> list[dict]:
+        """Draft resources with location tuples; the caller converts them to schema format.
+
+        Each resource: ``key, type, owner, decl (file, line) | None, impl (file, line) | None,
+        use [{pos (file, line), op set, direct bool, level}]``.
+        """
+        info = self.build()
+        resources, heap = info["resources"], info["heap"]
+        out: dict[str, dict] = {}
+
+        def field_decl(owner: Var, fields, k: int):
+            """(decl, impl) for the k-th field of a path: the record declaring the field,
+            and the declaration of the instance that contains it."""
+            fd_hash = fields[k - 1][1]
+            fd = self.cursors.get(fd_hash) if fd_hash is not None else None
+            decl = None
+            if fd is not None:
+                rec = fd.semantic_parent
+                if rec is not None and rec.location.file is not None and (
+                    rec.location.file.name in self.members or rec.location.file.name.startswith(REPO_ROOT + "/")
+                ):
+                    decl = (rec.location.file.name, rec.location.line)
+            if k == 1:
+                return decl, (owner.file, owner.line)
+            prev_hash = fields[k - 2][1]
+            prev = self.cursors.get(prev_hash) if prev_hash is not None else None
+            impl = (prev.location.file.name, prev.location.line) if prev is not None else None
+            return decl, impl
+
+        def ensure(owner: Var, fields, k: int) -> dict:
+            key = ".".join([owner.name] + [f[0] for f in fields[:k]])
+            res = out.get(key)
+            if res is None:
+                types = [resources[owner.id]] + (["heap"] if owner.id in heap else [])
+                if k == 0:
+                    decl = (owner.file, owner.line)
+                    impl = (owner.file, owner.impl_line) if owner.impl_line else None
+                else:
+                    decl, impl = field_decl(owner, fields, k)
+                    if decl is None:
+                        self._flag(None, "field_decl_unknown", key)
+                    if impl is None:
+                        impl = (owner.file, owner.line)
+                res = {"key": key, "type": types, "owner": owner.id, "decl": decl, "impl": impl, "use": []}
+                out[key] = res
+            return res
+
+        def add(res: dict, pos, ops, level: int) -> None:
+            entry = next((x for x in res["use"] if x["pos"] == pos and x["level"] == level), None)
+            if entry is None:
+                entry = {"pos": pos, "op": set(), "direct": False, "level": level}
+                res["use"].append(entry)
+            entry["op"] |= set(ops)
+
+        for vid in resources:
+            ensure(self.vars[vid], [], 0)
+        for (obj, fields, f, line), ops in self.raw.items():
+            k, vid = obj
+            if vid not in resources:
+                continue
+            owner = self.vars[vid]
+            fields = list(fields)
+            for depth in range(len(fields) + 1):
+                res = ensure(owner, fields, depth)
+                add(res, (f, line), ops, depth + 1)
+                if (obj, tuple(fields), f, line) in self.raw_direct:
+                    next(x for x in res["use"] if x["pos"] == (f, line) and x["level"] == depth + 1)["direct"] = True
+        for res in out.values():
+            # "direct" requires both: reached through the resource's own name, and that name
+            # spelled on the line (an access expanded from a macro body is indirect)
+            pat = re.compile(_direct_regex(res["key"]))
+            for entry in res["use"]:
+                f, line = entry["pos"]
+                text = self.lines.get(f, [])
+                if not (line - 1 < len(text) and pat.search(text[line - 1])):
+                    entry["direct"] = False
+            res["use"].sort(key=lambda e: e["pos"])
+        return sorted(out.values(), key=lambda r: (r["decl"] or ("", 0), r["key"]))
+
+
+def _direct_regex(key: str) -> str:
+    parts = key.split(".")
+    pat = r"(?<![\w.])" + re.escape(parts[0]) + r"\b"
+    for part in parts[1:]:
+        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(part) + r"\b"
+    return pat
+
+
+def _direct_regex(key: str) -> str:
+    parts = key.split(".")
+    pat = r"(?<![\w.])" + re.escape(parts[0]) + r"\b"
+    for part in parts[1:]:
+        pat += r"(?:\s*(?:\[[^\]]*\]|\(|\)|\*))*\s*(?:\.|->)\s*" + re.escape(part) + r"\b"
+    return pat
+
+
+def _loc(repo_rel: dict[str, str], pos) -> str | None:
+    if pos is None or pos[1] is None:
+        return None
+    return f"DRPBench/{repo_rel[pos[0]]}:{pos[1]}"
