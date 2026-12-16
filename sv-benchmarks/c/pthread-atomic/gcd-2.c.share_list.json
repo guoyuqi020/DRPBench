@@ -1,0 +1,37 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "a",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:94",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:94",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:98", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:99", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:104", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:105", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:112", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:124", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:134", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:145", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "b",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:94",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:94",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:98", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:99", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:104", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:105", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:112", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:124", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/gcd-2.c:135", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

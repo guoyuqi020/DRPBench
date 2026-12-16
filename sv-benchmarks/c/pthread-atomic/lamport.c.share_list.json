@@ -1,0 +1,82 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:25", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:98", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:121", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:28", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:35", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:39", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:45", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:71", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:84", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:101", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:108", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:112", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:118", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:136", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:140", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:144", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:157", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "b1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:22", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:32", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:52", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:87", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:128", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:132", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "b2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:95", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:105", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:125", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:160", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "X",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:80", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:81", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:153", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-atomic/lamport.c:154", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
