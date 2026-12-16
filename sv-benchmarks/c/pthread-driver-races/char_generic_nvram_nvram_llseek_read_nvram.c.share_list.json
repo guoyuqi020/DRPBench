@@ -1,0 +1,275 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "default_alloc_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:153",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:153",
+      "use": [
+      ]
+    },
+    {
+      "key": "nvram_mutex",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:568",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:568",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:670", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:672", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "nvram_len",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:569",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:569",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:580", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:602", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:604", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:622", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:624", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:701", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:702", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:703", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "nvram_fops",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:677",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:677",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:688", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "nvram_dev",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:685",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:685",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:697", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:711", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "_whoop_init",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:714",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:714",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:796", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "_whoop_exit",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:715",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:715",
+      "use": [
+      ]
+    },
+    {
+      "key": "whoop_inode_0",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:718",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:718",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:773", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_file_0",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:719",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:719",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:742", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:774", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_inode_1",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:720",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:720",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:775", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_file_1",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:721",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:721",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:748", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:776", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_inode_2",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:722",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:722",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:777", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_file_2",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:723",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:723",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:754", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:778", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_inode_3",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:724",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:724",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:779", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_file_3",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:725",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:725",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:577", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:588", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:589", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:591", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:760", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:780", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_inode_4",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:726",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:726",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:781", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_file_4",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:727",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:727",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:782", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_pci_dev",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:728",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:728",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:783", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_buf",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:729",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:729",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:742", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:748", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:784", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_platform_device",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:730",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:730",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:785", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_vm_area_struct",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:731",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:731",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:786", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_cx_dev",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:732",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:732",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:787", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_poll_table",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:734",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:734",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:789", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_loff_t",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:736",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:736",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:602", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:604", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:607", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:608", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:622", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:624", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:629", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:630", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:742", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:748", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:791", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_int",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:737",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:737",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:742", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:748", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:754", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:760", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:792", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:793", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "whoop_file_3.f_pos",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/model/linux/fs.h:171",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:725",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:577", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:588", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:589", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_read_nvram.c:591", "op": ["R"], "type": "indirect", "level": 2}
+      ]
+    }
+  ]
+}
