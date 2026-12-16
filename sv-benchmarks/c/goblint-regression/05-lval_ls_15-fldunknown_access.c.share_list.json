@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "data.x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:19", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:26", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:29", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "data.y",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:27", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:29", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:26", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:27", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:29", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    }
+  ]
+}
