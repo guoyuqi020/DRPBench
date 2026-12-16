@@ -28,9 +28,9 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:43",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:43",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:55", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:56", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:57", "op": ["R", "W"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:56", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_40-trylock_racing.c:57", "op": ["R"], "type": "direct", "level": 1}
       ]
     },
     {
