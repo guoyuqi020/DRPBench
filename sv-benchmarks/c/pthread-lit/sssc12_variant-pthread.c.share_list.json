@@ -1,0 +1,52 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "len",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:10",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:10",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:36", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:37", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:38", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "next",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:20", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:21", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:35", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:18", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:23", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:9",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:9",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:27", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:38", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

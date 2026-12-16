@@ -1,0 +1,128 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "area",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:67", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:162", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:164", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "intervalMidPoint",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:41",
+      "use": [
+      ]
+    },
+    {
+      "key": "intervalWidth",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:130", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "iCount",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:133", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:135", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:141", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:143", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "interval",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "use": [
+      ]
+    },
+    {
+      "key": "iteration",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "use": [
+      ]
+    },
+    {
+      "key": "num_threads",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:111", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:133", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "numberOfIntervals",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:105", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:106", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:111", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:113", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:121", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:128", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:130", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:141", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "distance",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:58", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "four",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:59", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "area_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:47",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:47",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:66", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:68", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:88", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "pi_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:48",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-numerical-integration.c:48",
+      "use": [
+      ]
+    }
+  ]
+}

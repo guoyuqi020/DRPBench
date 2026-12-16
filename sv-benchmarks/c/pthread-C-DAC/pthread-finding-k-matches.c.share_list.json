@@ -1,0 +1,91 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "a",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:88", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:149", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "count",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:63", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:152", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:154", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "iterations",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:53", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:105", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "num_threads",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:98", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:100", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:105", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:107", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:108", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:129", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:139", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "search_no",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:40",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:40",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:97", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:149", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "count_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:62", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:64", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:113", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:161", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "tids",
+      "type": ["escape_local", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:74",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:74",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:52", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:54", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:108", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:130", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:131", "op": ["R", "A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-finding-k-matches.c:167", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
