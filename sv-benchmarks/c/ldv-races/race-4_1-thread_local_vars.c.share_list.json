@@ -1,0 +1,53 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:17", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:114", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:125", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:135", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "pdev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:18", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:94", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:95", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:107", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:108", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:116", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:117", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:123", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:124", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:137", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:138", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "ldv_usb_state",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:70",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:70",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:74", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:79", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:83", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:90", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:92", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-4_1-thread_local_vars.c:99", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

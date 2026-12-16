@@ -1,0 +1,114 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "data.shared.a",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:25",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:33",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:43", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:53", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:55", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:98", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:102", "op": ["W"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:104", "op": ["R"], "type": "direct", "level": 3}
+      ]
+    },
+    {
+      "key": "data.shared.b",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:25",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:33",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:44", "op": ["R", "W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:54", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:56", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:99", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:103", "op": ["W"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:105", "op": ["R"], "type": "direct", "level": 3}
+      ]
+    },
+    {
+      "key": "data.dev",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:30",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:94",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:63", "op": ["A"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "data.lock",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:30",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:94",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:42", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:45", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:52", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:71", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:79", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "data.shared",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:30",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:94",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:43", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:44", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:53", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:54", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:55", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:56", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:98", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:99", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:102", "op": ["W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:103", "op": ["W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:104", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:105", "op": ["R"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "my_dev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:36",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:36",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:63", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:94",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:94",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:42", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:43", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:44", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:45", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:52", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:53", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:54", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:55", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:56", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:63", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:71", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:79", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:95", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:97", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:98", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:99", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:102", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:103", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:104", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-3_1-container_of-global.c:105", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
