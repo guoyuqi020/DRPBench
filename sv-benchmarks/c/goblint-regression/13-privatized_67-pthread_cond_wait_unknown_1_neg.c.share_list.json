@@ -1,0 +1,42 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:24", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:34", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:35", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mut",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:37", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cond",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_67-pthread_cond_wait_unknown_1_neg.c:36", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
