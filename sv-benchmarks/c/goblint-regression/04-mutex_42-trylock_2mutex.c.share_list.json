@@ -1,0 +1,52 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:10",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:10",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:16", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:35", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "g2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:10",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:10",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:35", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:15", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:17", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:38", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:21", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_42-trylock_2mutex.c:37", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
