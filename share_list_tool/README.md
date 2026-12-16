@@ -38,6 +38,15 @@ python3 share_list_tool/server.py --dry-run  # 只校验和写文件，不提交
 服务端只在 `share-list-gt` 分支上保存并推送（每个文件一次提交）；
 在其他分支上需要加 `--allow-any-branch`，或使用 `--dry-run`。
 
+## 标注流程
+
+1. `prepass.py` 为每个程序生成机器草稿、分析包和提示数据。
+2. 分析 agent 以 `AGENT_TASK.md` 为任务说明、每批不超过 10 个程序，对照源码核对并修正草稿，
+   把没把握的条目写进 `work/notes/`。编排脚本在 `work/analyze_workflow.js`，分批表在 `work/batches/`。
+3. 一组结束后用 `commit_batches.py <组名> --push` 校验并按批次提交。
+4. `fixups.py` 从源码重新计算每个资源的 `decl` / `impl` 和部分 `op`，把 agent 之间不一致的机械属性统一起来。
+5. 人工在界面里逐个文件审阅：修正、标记已审阅（文件变绿，状态写回 JSON），每次保存是一次提交。
+
 ## 重新生成草稿
 
 ```bash
