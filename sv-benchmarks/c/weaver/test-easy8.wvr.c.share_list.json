@@ -1,0 +1,29 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "b",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:65", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "c",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:45", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:56", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:66", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/test-easy8.wvr.c:74", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
