@@ -1,0 +1,33 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "mutexa",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:17", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:34", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:36", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "count",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:8",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:8",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:18", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:24", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/35_double_lock_p3_vs-pthread.c:35", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
