@@ -1,0 +1,48 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "MTX",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:34",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:39", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:40", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:45", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:46", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:70", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:76", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:82", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:86", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:93", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "COND",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:35",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:64", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "refctr",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:49",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:49",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:53", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:83", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/42_FreeBSD_rdma_addr_sliced.c:87", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

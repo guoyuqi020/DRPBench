@@ -1,0 +1,72 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "memory",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:58", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:62", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "next_alloc_idx",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:28", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:32", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:33", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:27", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:34", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:60", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:66", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "top",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:41", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:45", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:64", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:89",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:89",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:93", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:101", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "state",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:90",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:90",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:94", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/25_stack_longest-2-pthread.c:98", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
