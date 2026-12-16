@@ -1,0 +1,52 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "d.x",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:23", "op": ["W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:39", "op": ["R"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "d.y",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:24", "op": ["W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:41", "op": ["R"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "d",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:24", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:33", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:34", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:39", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:41", "op": ["R"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:38", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:40", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
