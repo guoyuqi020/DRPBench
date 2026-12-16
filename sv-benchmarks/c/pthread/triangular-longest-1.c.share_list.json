@@ -1,0 +1,28 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "i",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:26", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:35", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:48", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "j",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:35", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/triangular-longest-1.c:52", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
