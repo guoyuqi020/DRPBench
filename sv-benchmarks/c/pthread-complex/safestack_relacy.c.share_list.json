@@ -1,0 +1,121 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "stack.array.Next",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:28",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:39", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:51", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:52", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:100", "op": ["A"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:102", "op": ["A"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:110", "op": ["A"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:122", "op": ["A"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:135", "op": ["A"], "type": "direct", "level": 3}
+      ]
+    },
+    {
+      "key": "stack.array.Value",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:28",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:156", "op": ["W"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:157", "op": ["R"], "type": "direct", "level": 3}
+      ]
+    },
+    {
+      "key": "stack.array",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:39", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:51", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:52", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:100", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:102", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:110", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:122", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:135", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:156", "op": ["W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:157", "op": ["R"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "stack.count",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:39", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:45", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:78", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:79", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:87", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:88", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:96", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:107", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:117", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:138", "op": ["A"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "stack.head",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:39", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:45", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:61", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:63", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:68", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:97", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:109", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:115", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:132", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:137", "op": ["A"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "stack",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:34",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:39", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:45", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:51", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:52", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:61", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:63", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:68", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:78", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:79", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:87", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:88", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:96", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:97", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:100", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:102", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:107", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:109", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:110", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:115", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:117", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:122", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:132", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:135", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:137", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:138", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:156", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/safestack_relacy.c:157", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

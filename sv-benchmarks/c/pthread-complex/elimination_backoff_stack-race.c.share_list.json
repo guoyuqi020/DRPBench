@@ -1,0 +1,239 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "threads.cell.pdata",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:25",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:155", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:169", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:218", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:231", "op": ["R"], "type": "indirect", "level": 3}
+      ]
+    },
+    {
+      "key": "threads.cell.pnext",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:25",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:145", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:155", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:158", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:169", "op": ["W"], "type": "indirect", "level": 3}
+      ]
+    },
+    {
+      "key": "threads.cell",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:88",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:145", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:146", "op": ["A"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:155", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:158", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:160", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:164", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:169", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:180", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:199", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:218", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:231", "op": ["R"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "threads.id",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:88",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:111", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:117", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:179", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:189", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:216", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:226", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "threads.op",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:88",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:117", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:143", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:152", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:178", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:190", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:197", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:217", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:227", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "PushOpen",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:236",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:236",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:242", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:246", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:251", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "PushDone",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:237",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:237",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:242", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:252", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "PopOpen",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:238",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:238",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:259", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:264", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "PopDone",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:239",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:239",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:242", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:265", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "S.ptop",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:28",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:31",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:79", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:80", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:144", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:146", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:153", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:159", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:211", "op": ["W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "S",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:31",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:31",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:79", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:80", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:144", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:146", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:153", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:159", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:211", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "location",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:32",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:32",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:57", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:58", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:68", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:69", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:112", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:116", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:118", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:130", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:180", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:181", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:191", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:198", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:200", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "collision",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:33",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:33",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:45", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:46", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:113", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:114", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "unique_id",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:35",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:216", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:226", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:88",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:88",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:98", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:105", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:111", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:117", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:143", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:145", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:146", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:152", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:155", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:158", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:160", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:164", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:169", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:178", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:179", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:180", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:189", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:190", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:197", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:199", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:216", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:217", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:218", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:226", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:227", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:231", "op": ["R"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "allocated",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:89",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:89",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:95", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:96", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:106", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/elimination_backoff_stack-race.c:165", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
