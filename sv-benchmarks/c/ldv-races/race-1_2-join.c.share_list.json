@@ -1,0 +1,36 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:57", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "pdev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:21", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:30", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:37", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:45", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:59", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_2-join.c:60", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

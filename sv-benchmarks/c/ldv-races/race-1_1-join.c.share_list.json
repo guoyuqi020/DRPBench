@@ -1,0 +1,35 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:17", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:40", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:50", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "pdev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:18", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:28", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:38", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:39", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:52", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-1_1-join.c:53", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
