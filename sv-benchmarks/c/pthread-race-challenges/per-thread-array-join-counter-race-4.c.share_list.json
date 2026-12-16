@@ -1,0 +1,98 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "threads_total",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:57", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:60", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:64", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:71", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:75", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:82", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:74", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:77", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:81", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:83", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:84", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive_cond",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:46", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:76", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:83", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "tids",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:26",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:60", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:72", "op": ["R", "A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:86", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "datas",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:27",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:61", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:88", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "datas_mutex",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:28",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:28",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:34", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:50", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:62", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-join-counter-race-4.c:65", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
