@@ -1,0 +1,15 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/atomic-gcc.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/atomic-gcc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/atomic-gcc.c:21", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

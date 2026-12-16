@@ -1,0 +1,17 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "datas",
+      "type": ["escape_local", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-ptr.c:29",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-ptr.c:29",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-ptr.c:20", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-ptr.c:33", "op": ["R", "A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-ptr.c:42", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
