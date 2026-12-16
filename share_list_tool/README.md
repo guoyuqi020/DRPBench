@@ -18,12 +18,15 @@
 | `prepass.py` | 预分析：生成草稿 JSON、给分析 agent 的分析包、给界面的提示数据 |
 | `validate.py` | 校验 share_list.json |
 | `batches.py` | 把程序分批，每批不超过 10 个文件 |
+| `AGENT_TASK.md` | 分析 agent 的任务说明（配合 `work/analyze_workflow.js` 编排） |
+| `commit_batches.py` | 一组分析完成后：校验、统一排版、按批次提交 |
+| `fixups.py` | 从源码重新计算字段资源的 `decl` / `impl`，统一被 agent 改偏的条目 |
 | `server.py` | 标注界面的服务端（`API.md`） |
 | `gitpub.py` | 保存后的提交和推送队列 |
 | `web/` | 标注界面 |
 | `test_tools.py` | 测试：`python3 -m pytest share_list_tool` |
 
-`work/` 是预分析的中间产物（分析包、提示数据、symtool 索引），不入库。
+`work/` 是预分析的中间产物（分析包、提示数据、symtool 索引、分批表、分析 agent 的备注），不入库。
 
 ## 使用
 
