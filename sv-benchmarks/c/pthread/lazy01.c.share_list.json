@@ -1,0 +1,32 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:21", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:39", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:51", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/lazy01.c:40", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

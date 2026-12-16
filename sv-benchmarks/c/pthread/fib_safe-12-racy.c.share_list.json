@@ -1,0 +1,89 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "i",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:33", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:51", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:60", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "j",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:25", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:54", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:60", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "p",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:23", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "q",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:31", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cur",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:44", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "next",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:42", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:44", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "prev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:43", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:46", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-12-racy.c:41", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
