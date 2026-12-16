@@ -1,0 +1,105 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "M1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:90", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:92", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "M2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:74", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:91", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:92", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "N1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:88", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:92", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "N2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:89", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:92", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "counter",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:53", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:54", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:65", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:76", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:77", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:104", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:43", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:55", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "j1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:66", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "j2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:74", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-proofs-counter-add-4-semi-Q67.wvr.c:78", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

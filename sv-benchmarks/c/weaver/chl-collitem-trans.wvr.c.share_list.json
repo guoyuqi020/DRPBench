@@ -1,0 +1,177 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "cardId_10",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:57", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:88", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardId_2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:80", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardId_6",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:57", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:84", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardRarity_1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:45", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:79", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardRarity_5",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:45", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:83", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardRarity_9",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:87", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardSet_0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:44", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:78", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardSet_4",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:44", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:82", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardSet_8",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:86", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardType_11",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:69", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:89", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardType_3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:47", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:69", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:81", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cardType_7",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:47", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:85", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "result_12",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:44", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:46", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:99", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "result_13",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:56", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:57", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:58", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:99", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "result_14",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:66", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:67", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:68", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:69", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-collitem-trans.wvr.c:99", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
