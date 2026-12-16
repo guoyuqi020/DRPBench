@@ -1,0 +1,42 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "state",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:105",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:105",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:109", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:113", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:30",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:30",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:34", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:35", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:41", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "seed",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:30",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:30",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:50", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:52", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:65", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:68", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:85", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/08_rand_cas-race.c:91", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
