@@ -1,0 +1,26 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:24", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:49", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-array-dynamic-race-3.c:25", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
