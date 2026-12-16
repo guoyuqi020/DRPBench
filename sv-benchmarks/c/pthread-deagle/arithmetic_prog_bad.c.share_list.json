@@ -1,0 +1,78 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "num",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:43", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:55", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "total",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:56", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:70", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "flag",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:49", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:69", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:27", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:39", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:58", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "empty",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:27", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:59", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "full",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/arithmetic_prog_bad.c:60", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

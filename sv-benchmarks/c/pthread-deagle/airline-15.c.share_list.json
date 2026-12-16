@@ -1,0 +1,38 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "numberOfSeatsSold",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:26",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:32", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:40", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:60", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:74", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "stopSales",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:27",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:35", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:63", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "numOfTickets",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:28",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:28",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/airline-15.c:57", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

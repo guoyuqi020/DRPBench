@@ -1,0 +1,42 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "a",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:22", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:34", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "b",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:25", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:34", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:43", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:44", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:49", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:50", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/reorder_c11_good-50.c:51", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
