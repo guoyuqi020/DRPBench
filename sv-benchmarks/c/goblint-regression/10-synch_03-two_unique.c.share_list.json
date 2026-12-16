@@ -1,0 +1,24 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "myglobal1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_03-two_unique.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_03-two_unique.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_03-two_unique.c:15", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "myglobal2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_03-two_unique.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_03-two_unique.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/10-synch_03-two_unique.c:20", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

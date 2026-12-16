@@ -1,0 +1,26 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "global",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:11",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:13", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:27", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "f",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_21-sound_base.c:26", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
