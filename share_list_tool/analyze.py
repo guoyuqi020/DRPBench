@@ -30,6 +30,7 @@ HEAP_MARK = ("h", None, ())
 WRAP_KINDS = (CK.UNEXPOSED_EXPR, CK.CSTYLE_CAST_EXPR, CK.PAREN_EXPR)
 CHAIN_KINDS = WRAP_KINDS + (CK.DECL_REF_EXPR, CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR, CK.UNARY_OPERATOR)
 COMPOUND_OPS = {"+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
+ASSIGN_OPS = COMPOUND_OPS | {"="}
 ALLOC_NAMES = {"malloc", "calloc", "realloc", "aligned_alloc", "strdup"}
 # what well-known library functions do to the storage their pointer arguments point to
 LIBC_EFFECTS = {
@@ -38,7 +39,7 @@ LIBC_EFFECTS = {
     "mempcpy": {0: "W", 1: "R"}, "memccpy": {0: "W", 1: "R"}, "memset": {0: "W"},
     "memcmp": {0: "R", 1: "R"}, "sprintf": {0: "W"}, "snprintf": {0: "W"},
     "vsprintf": {0: "W"}, "vsnprintf": {0: "W"}, "sscanf": {0: "R"}, "gets": {0: "W"},
-    "fgets": {0: "W"}, "strerror_r": {1: "W"},
+    "fgets": {0: "W"}, "strerror_r": {1: "W"}, "free": {0: "R"}, "strlen": {0: "R"}, "strcmp": {0: "R", 1: "R"},
 }
 UNEVAL_OPS = {"sizeof", "_Alignof", "__alignof__", "alignof", "__builtin_offsetof", "typeof", "__typeof__"}
 UNARY_OPS = {"&", "*", "+", "-", "~", "!", "++", "--"}
@@ -53,7 +54,21 @@ SYNC_CALL_RE = re.compile(
     r"|complete(?:_all)?|wait_for_completion(?:_interruptible|_timeout|_killable)?)$"
 )
 SYNC_TYPE_RE = re.compile(r"\b(pthread_(?:mutex|cond|barrier|rwlock|spinlock|once)_t|sem_t)\b")
-HANDLE_RE = re.compile(r"^\s*pthread_t\s*(\[[^\]]*\]\s*)*$")
+HANDLE_RE = re.compile(r"^\s*(?:const\s+)?pthread_t\s*(?:\*\s*)*(?:\[[^\]]*\]\s*)*$")
+# atomic builtins: what they do to the storage their first pointer argument points to
+ATOMIC_EFFECTS = {
+    "__atomic_load_n": "R", "__atomic_load": "R", "__atomic_store_n": "W", "__atomic_store": "W",
+    "__atomic_exchange_n": "RW", "__atomic_exchange": "RW", "__atomic_compare_exchange_n": "RW",
+    "__atomic_compare_exchange": "RW", "__atomic_fetch_add": "RW", "__atomic_fetch_sub": "RW",
+    "__atomic_fetch_and": "RW", "__atomic_fetch_or": "RW", "__atomic_fetch_xor": "RW",
+    "__atomic_add_fetch": "RW", "__atomic_sub_fetch": "RW", "__atomic_and_fetch": "RW",
+    "__atomic_or_fetch": "RW", "__atomic_xor_fetch": "RW", "__atomic_test_and_set": "RW",
+    "__atomic_clear": "W", "__sync_fetch_and_add": "RW", "__sync_fetch_and_sub": "RW",
+    "__sync_fetch_and_or": "RW", "__sync_fetch_and_and": "RW", "__sync_fetch_and_xor": "RW",
+    "__sync_add_and_fetch": "RW", "__sync_sub_and_fetch": "RW", "__sync_or_and_fetch": "RW",
+    "__sync_and_and_fetch": "RW", "__sync_xor_and_fetch": "RW", "__sync_val_compare_and_swap": "RW",
+    "__sync_bool_compare_and_swap": "RW", "__sync_lock_test_and_set": "RW", "__sync_lock_release": "W",
+}
 TLS_RE = re.compile(r"\b(__thread|_Thread_local|thread_local)\b")
 
 
@@ -116,6 +131,7 @@ class Analysis:
         self.kids: dict[int, list[int]] = {}
         self.uop: dict[int, str] = {}
         self.bop: dict[int, str] = {}
+        self.toks: dict[int, tuple] = {}
         self.vars: dict[str, Var] = {}
         self.by_cursor: dict[int, Var] = {}
         self.functions: dict[int, str] = {}
@@ -279,28 +295,71 @@ class Analysis:
         ch = self.kids.get(par, [])
         return bool(ch) and ch[0] == cur
 
+    def _tokens(self, h: int) -> tuple[list[str], bool]:
+        """(spellings, reliable).
+
+        For an expression that came out of a macro expansion libclang returns the tokens of
+        the macro body followed by unrelated tokens, not the tokens of the invocation line.
+        Such a list is flagged unreliable: it does not start with the text at the cursor's extent.
+        """
+        if h not in self.toks:
+            c = self.cursors[h]
+            toks = [t.spelling for t in c.get_tokens()]
+            start = c.extent.start
+            lines = self.lines.get(start.file.name, []) if start.file is not None else []
+            text = lines[start.line - 1][start.column - 1:] if start.line - 1 < len(lines) else ""
+            head = text.lstrip()
+            reliable = bool(toks) and head.startswith(toks[0])
+            rest = head[len(toks[0]):] if reliable else ""
+            if reliable and re.match(r"^\w+$", toks[0]) and re.match(r"^[\w$]", rest):
+                reliable = False  # 'spin_unlock(..)' merely starts with the token 's'
+            self.toks[h] = (toks, reliable)
+        return self.toks[h]
+
     def _unary_op(self, h: int) -> str:
         if h not in self.uop:
             c = self.cursors[h]
-            toks = [t.spelling for t in c.get_tokens()] if c.kind == CK.UNARY_OPERATOR else []
-            self.uop[h] = toks[0] if toks and toks[0] in UNARY_OPS else (toks[-1] if toks and toks[-1] in UNARY_OPS else "")
+            op = ""
+            if c.kind == CK.UNARY_OPERATOR:
+                toks, reliable = self._tokens(h)
+                if toks and toks[0] in UNARY_OPS:
+                    op = toks[0]  # prefix form, also for macro-expanded expressions
+                elif reliable and len(toks) >= 2 and toks[-1] in ("++", "--"):
+                    op = toks[-1]  # postfix form
+                elif not reliable and self.parent.get(h) is not None and \
+                        self.parent[h].kind in (CK.COMPOUND_STMT, CK.FOR_STMT, CK.WHILE_STMT, CK.DO_STMT, CK.IF_STMT):
+                    op = "++"  # postfix ++/-- of a macro-expanded statement: the value is not used
+            self.uop[h] = op
         return self.uop[h]
 
     def _binary_op(self, h: int) -> str:
         if h not in self.bop:
             c = self.cursors[h]
             op = ""
+            toks, reliable = self._tokens(h)
             if c.kind == CK.COMPOUND_ASSIGNMENT_OPERATOR:
-                op = next((t.spelling for t in c.get_tokens() if t.spelling in COMPOUND_OPS), "+=")
+                op = next((t for t in toks[:8] if t in COMPOUND_OPS), "+=")
             elif c.kind == CK.BINARY_OPERATOR and len(self.kids.get(h, [])) > 1:
-                # the operator is the first token after the left operand; an operand's extent is
-                # reliable, its location may point at a member name in the middle of the expression
-                lhs_end = self.cursors[self.kids[h][0]].extent.end
-                for t in c.get_tokens():
-                    tl = t.location
-                    if (tl.line, tl.column) >= (lhs_end.line, lhs_end.column):
-                        op = t.spelling
-                        break
+                if reliable:
+                    # the operator is the first token after the left operand; an operand's extent is
+                    # reliable, its location may point at a member name in the middle of the expression
+                    lhs_end = self.cursors[self.kids[h][0]].extent.end
+                    op = ""
+                    for t in c.get_tokens():
+                        tl = t.location
+                        if (tl.line, tl.column) >= (lhs_end.line, lhs_end.column):
+                            op = t.spelling
+                            break
+                else:
+                    # macro-expanded expression: the tokens are the macro body from this node on,
+                    # so the assignment operator, if any, follows the short left-hand side
+                    op = ""
+                    for t in toks[:6]:
+                        if t in ASSIGN_OPS:
+                            op = t
+                            break
+                        if t in (";", "{", "}"):
+                            break
             self.bop[h] = op
         return self.bop[h]
 
@@ -373,8 +432,8 @@ class Analysis:
             except Exception:
                 fd = None
             fd_hash = fd.hash if fd is not None and fd.kind == CK.FIELD_DECL else None
-            toks = [t.spelling for t in c.get_tokens()]
-            if len(toks) >= 2 and toks[-2] == "->":
+            base_type = self.cursors[self._unwrap(ch[0])].type if ch[0] in self.cursors else None
+            if base_type is not None and base_type.kind == TK.POINTER:
                 base = self._deref(base, h, op)
                 if base is None:
                     return None
@@ -684,8 +743,8 @@ class Analysis:
             return
         operand = self.kids[amp][0]
         call_h = W.hash if W.kind == CK.CALL_EXPR else None
-        sync = call_h is not None and bool(SYNC_CALL_RE.match(self._call_name(call_h)))
-        op = "RW" if sync else "A"
+        op = self._address_arg_op(call_h, T)
+        sync = op == "RW" and bool(SYNC_CALL_RE.match(self._call_name(call_h)))
         acc = self._eval(operand, op)
         pos = self._file_of(amp)
         if acc is None or pos is None:
@@ -717,6 +776,19 @@ class Analysis:
             return
         if acc.kind == "var" and acc.var.kind == "local":
             self._flag(pos, "local_addr_stored", self._text(amp))
+
+    def _address_arg_op(self, call_h, T: int) -> str:
+        """op for a chain whose address is passed as call argument ``T``: A, or what a
+        synchronisation or atomic primitive does to the object."""
+        if call_h is None:
+            return "A"
+        name = self._call_name(call_h)
+        if SYNC_CALL_RE.match(name):
+            return "RW"
+        effect = ATOMIC_EFFECTS.get(name)
+        if effect and T in self._call_args(call_h):
+            return effect
+        return "A"
 
     def _thread_param(self, call_h: int) -> Var | None:
         args = self._call_args(call_h)
@@ -937,7 +1009,7 @@ class Analysis:
         # which variables are shared resources
         resources: dict[str, str] = {}
         for v in self.vars.values():
-            if v.kind in ("global", "static") and not v.is_tls:
+            if v.kind in ("global", "static") and not v.is_tls and not v.is_handle:
                 resources[v.id] = v.kind
         thread_objs = set()
         for n in self.thread_params + self.thread_value_ptrs:
@@ -1027,6 +1099,9 @@ class Analysis:
                 continue
             owner = self.vars[vid]
             fields = list(fields)
+            if any(fd is not None and self.cursors[fd].kind == CK.FIELD_DECL and HANDLE_RE.match(self.cursors[fd].type.spelling)
+                   for _name, fd in fields):
+                continue
             for depth in range(len(fields) + 1):
                 res = ensure(owner, fields, depth)
                 add(res, (f, line), ops, depth + 1)
