@@ -1,0 +1,155 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "__global_lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:27",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "c.slot.next",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:54",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:61", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:62", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:67", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:68", "op": ["A"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:73", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:74", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:75", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:76", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:77", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:84", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:97", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:102", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:121", "op": ["R", "W"], "type": "indirect", "level": 3}
+      ]
+    },
+    {
+      "key": "c.slot.next.next",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:61", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:75", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:102", "op": ["R"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:121", "op": ["R", "W"], "type": "indirect", "level": 4}
+      ]
+    },
+    {
+      "key": "c.slot.next.prev",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:62", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:74", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:76", "op": ["W"], "type": "indirect", "level": 4}
+      ]
+    },
+    {
+      "key": "c.slot.prev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:54",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:62", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:74", "op": ["W"], "type": "indirect", "level": 3}
+      ]
+    },
+    {
+      "key": "c.slot.next.datum",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:48",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:67", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 4}
+      ]
+    },
+    {
+      "key": "c.slot.next.next.datum",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:48",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:67", "op": ["W"], "type": "indirect", "level": 5},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 5}
+      ]
+    },
+    {
+      "key": "c.slot",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:53",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:58",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:61", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:62", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:67", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:68", "op": ["A"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:73", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:74", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:75", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:76", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:77", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:84", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:97", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:100", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:102", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:115", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:117", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:121", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "c.slots_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:53",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:58",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:96", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:106", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:116", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "c",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:58",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:58",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:61", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:62", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:67", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:68", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:73", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:74", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:75", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:76", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:77", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:84", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:96", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:100", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:101", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:102", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:106", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:115", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:116", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:117", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_92-evilcollapse_racing-deref.c:121", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    }
+  ]
+}
