@@ -1,0 +1,126 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "X_0",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:70", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:109", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:135", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:155", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "i_3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:50", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:51", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:69", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:70", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:77", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:87", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:128", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i_7",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:101", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:107", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:108", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:109", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:116", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:132", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "n_1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:50", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:68", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:77", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:107", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:116", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:126", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:134", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:135", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "s_2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:55", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:73", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:88", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:127", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:143", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "s_6",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:102", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:112", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:131", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:143", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "t_4",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:52", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:129", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "t_5",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:70", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:130", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "t_8",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:109", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:112", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-parallel-sum-equiv.wvr.c:133", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
