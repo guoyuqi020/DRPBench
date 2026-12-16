@@ -1,0 +1,50 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "iSet",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:40", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:45", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:63", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "iCheck",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:41", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:70", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "a",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:82", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:93", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "b",
+      "type": ["static"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:85", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/reorder_5-2.c:96", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
