@@ -1,0 +1,20 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "key",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:26",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:30", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:32", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:33", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:34", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-pthread-value.c:39", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

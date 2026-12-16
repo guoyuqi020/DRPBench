@@ -1,0 +1,62 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "threads_alive",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:43", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:54", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:53", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:55", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:56", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive_cond",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:55", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:26", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:58", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-outer-race-3.c:27", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

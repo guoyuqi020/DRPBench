@@ -1,0 +1,40 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "threads_mask",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:47", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:49", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_mask_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:50", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "datas",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:41", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask.c:61", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

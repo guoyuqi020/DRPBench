@@ -1,0 +1,63 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "threads_alive",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:27", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:36", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:55", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:35", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:38", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:54", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:56", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:57", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "threads_alive_cond",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:37", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:56", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:32", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:59", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "data_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-join-counter-inner-race-5.c:33", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
