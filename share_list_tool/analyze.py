@@ -27,6 +27,11 @@ TK = ci.TypeKind
 ARRAY_KINDS = (TK.CONSTANTARRAY, TK.INCOMPLETEARRAY, TK.VARIABLEARRAY)
 # a heap block that is known only from the allocation site (remapped to the field or array that receives it)
 HEAP_MARK = ("h", None, ())
+# how deep a chain of struct fields is followed (A.next.next.next stops here)
+MAX_FIELD_PATH = 5
+# functions whose pointer arguments from this index on are written (variadic)
+VARIADIC_WRITERS = {"scanf": 1, "fscanf": 1, "sscanf": 1, "__isoc99_scanf": 1, "__isoc99_fscanf": 1, "__isoc99_sscanf": 1}
+ATTR_CALL_RE = re.compile(r"^pthread_(?:mutex|cond|barrier|rwlock|spinlock)attr_(init|destroy|set\w*|get\w*)$")
 WRAP_KINDS = (CK.UNEXPOSED_EXPR, CK.CSTYLE_CAST_EXPR, CK.PAREN_EXPR)
 CHAIN_KINDS = WRAP_KINDS + (CK.DECL_REF_EXPR, CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR, CK.UNARY_OPERATOR)
 COMPOUND_OPS = {"+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
@@ -147,6 +152,9 @@ class Analysis:
         self.astores: list[tuple] = []   # (node, value)    arr[i] = value
         # (variable id, field path) pairs that denote a heap block; an empty path is the variable itself
         self.heap_paths: set = set()
+        # heap block -> blocks that received it through a helper's return value: the block a helper
+        # allocates and initialises through a local pointer belongs to whoever keeps it
+        self.heap_alias: dict = {}
         self.raw: dict[tuple, set] = {}
         self.raw_direct: set = set()
         self.flags: list[dict] = []
@@ -505,7 +513,9 @@ class Analysis:
         if acc is None:
             return None
         if acc.kind == "val":
-            return ("node", acc.node) if acc.node is not None else ("objs", acc.objs)
+            if acc.node is not None:
+                return ("addr_of", acc.node, tuple(acc.fields)) if acc.fields else ("node", acc.node)
+            return ("objs", acc.objs)
         fld = self._fld_from_acc(acc)
         if fld is not None:
             return ("fld",) + fld
@@ -719,8 +729,11 @@ class Analysis:
                     self._flag(pos, "pointer_from_call", self._text(rhs))
             return
         if rc.kind == CK.UNARY_OPERATOR and self._unary_op(rhs) == "&":
-            for k, vid, path in (acc.objs if acc is not None and acc.kind == "val" else ()):
-                self.directs.append((node, (k, vid, path)))
+            if acc is not None and acc.kind == "val":
+                if acc.node is not None and acc.fields:  # &p->f: the field f of whatever p points to
+                    self.edges.append((node, ("addr_of", acc.node, tuple(acc.fields))))
+                for k, vid, path in acc.objs:
+                    self.directs.append((node, (k, vid, path)))
             return
         if acc is not None and acc.kind == "val":
             if acc.node is not None:
@@ -729,7 +742,7 @@ class Analysis:
                 self.directs.append((node, (k, vid, path)))
             return
         val = self._value_desc(acc, rhs)
-        if val is not None and val[0] in ("fld", "node", "objs", "ret"):
+        if val is not None and val[0] in ("fld", "node", "objs", "ret", "addr_of"):
             self._apply_value(node, val)
             return
         if rc.kind in (CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR) or (
@@ -744,7 +757,8 @@ class Analysis:
         operand = self.kids[amp][0]
         call_h = W.hash if W.kind == CK.CALL_EXPR else None
         op = self._address_arg_op(call_h, T)
-        sync = op == "RW" and bool(SYNC_CALL_RE.match(self._call_name(call_h)))
+        sync = op == "RW" and bool(SYNC_CALL_RE.match(self._call_name(call_h))) and \
+            T == (self._call_args(call_h) or [None])[0]
         acc = self._eval(operand, op)
         pos = self._file_of(amp)
         if acc is None or pos is None:
@@ -771,24 +785,47 @@ class Analysis:
             return
         if w.kind == CK.RETURN_STMT:
             f = self._function_of(wh)
-            for k, vid, path in (addr.objs if addr is not None else ()):
-                self.directs.append((("ret", f), (k, vid, path)))
+            if addr is not None:
+                for k, vid, path in addr.objs:
+                    self.directs.append((("ret", f), (k, vid, path)))
+                if addr.node is not None and addr.fields:
+                    self.edges.append((("ret", f), ("addr_of", addr.node, tuple(addr.fields))))
             return
         if acc.kind == "var" and acc.var.kind == "local":
             self._flag(pos, "local_addr_stored", self._text(amp))
+
+    def _call_arg_effect(self, name: str, i: int):
+        """What a well-known function does to the storage its i-th pointer argument points to
+        (None when unknown, which means the address is merely handed over: A)."""
+        effect = LIBC_EFFECTS.get(name)
+        if effect and i in effect:
+            return effect[i]
+        start = VARIADIC_WRITERS.get(name)
+        if start is not None and i >= start:
+            return "W"
+        m = ATTR_CALL_RE.match(name)
+        if m and i == 0:  # an attribute object is not a synchronisation object
+            return "R" if m.group(1).startswith("get") else "W"
+        if SYNC_CALL_RE.match(name):
+            if i == 0 or (name in ("pthread_cond_wait", "pthread_cond_timedwait") and i == 1):
+                return "RW"  # the synchronisation object itself
+            if i == 1 and name.endswith("_init"):
+                return "R"  # the attributes are only read
+            if i == 2 and name == "pthread_cond_timedwait":
+                return "R"
+        return None
 
     def _address_arg_op(self, call_h, T: int) -> str:
         """op for a chain whose address is passed as call argument ``T``: A, or what a
         synchronisation or atomic primitive does to the object."""
         if call_h is None:
             return "A"
+        args = self._call_args(call_h)
+        i = args.index(T) if T in args else -1
         name = self._call_name(call_h)
-        if SYNC_CALL_RE.match(name):
-            return "RW"
-        effect = ATOMIC_EFFECTS.get(name)
-        if effect and T in self._call_args(call_h):
-            return effect
-        return "A"
+        if i == 0 and name in ATOMIC_EFFECTS:
+            return ATOMIC_EFFECTS[name]
+        return self._call_arg_effect(name, i) or "A"
 
     def _thread_param(self, call_h: int) -> Var | None:
         args = self._call_args(call_h)
@@ -819,6 +856,8 @@ class Analysis:
             self.edges.append((dst, val[1]))
         elif kind == "ret":
             self.edges.append((dst, ("ret", val[1])))
+        elif kind == "addr_of":
+            self.edges.append((dst, val))
         else:
             for obj in self._value_objects(val):
                 self.directs.append((dst, obj))
@@ -837,13 +876,12 @@ class Analysis:
                 return
             dst = ("p", p0.id)
             self.thread_params.append(dst)
-        elif SYNC_CALL_RE.match(name):
-            self.effect_reqs.append((acc, pos, "RW"))
-            return
-        elif i in LIBC_EFFECTS.get(name, {}):
-            self.effect_reqs.append((acc, pos, LIBC_EFFECTS[name][i]))
-            return
         else:
+            effect = ATOMIC_EFFECTS.get(name) if i == 0 else None
+            effect = effect or self._call_arg_effect(name, i)
+            if effect is not None and acc is not None and acc.kind == "val":
+                self.effect_reqs.append((acc, pos, effect))
+                return
             dst = None
             try:
                 callee = self.cursors[call_h].referenced
@@ -871,7 +909,10 @@ class Analysis:
             self.fbinds.append((dst, fld))
         elif acc.kind == "val":
             if acc.node is not None:
-                self.edges.append((dst, acc.node))
+                if acc.fields:  # &p->f passed on: the field f of p's pointees
+                    self.edges.append((dst, ("addr_of", acc.node, tuple(acc.fields))))
+                else:
+                    self.edges.append((dst, acc.node))
                 if name == "pthread_create":
                     self.thread_value_ptrs.append(acc.node)
             for k, vid, path in acc.objs:
@@ -900,17 +941,17 @@ class Analysis:
             base = self._field_values(csrc[1])
         else:
             base = set()
-        return {(k, vid, p + cpath) for (k, vid, p) in base if vid is not None}
+        return {(k, vid, p + cpath) for (k, vid, p) in base if vid is not None and len(p) + len(cpath) < MAX_FIELD_PATH}
 
     def _field_values(self, fld: tuple) -> set:
         """Objects a pointer field can point to. A heap block stored in the field is the field's own block."""
         out = set()
         for cobj in self._field_objects(fld):
             for k, vid, path in self.pts.get(("f", cobj, fld[2]), set()):
-                if k == "h":
+                if k == "h":  # any heap block kept in this field is the field's own block
                     out.add(("h", cobj[1], cobj[2] + (fld[2],)))
                     self.heap_paths.add((cobj[1], cobj[2] + (fld[2],)))
-                else:
+                elif vid is not None and len(path) <= MAX_FIELD_PATH:
                     out.add((k, vid, path))
         return out
 
@@ -926,7 +967,17 @@ class Analysis:
             return set(self.pts.get(("ret", val[1]), set()))
         if kind == "fld":
             return self._field_values(val[1:])
+        if kind == "addr_of":
+            return {(k, vid, path + val[2]) for k, vid, path in self.pts.get(val[1], set()) if vid is not None}
         return set()
+
+    def _blocks(self, objs) -> set:
+        """``objs`` plus the heap blocks that received these through a helper's return value."""
+        out = set(objs)
+        for o in objs:
+            if o[0] == "h":
+                out |= self.heap_alias.get(o, set())
+        return out
 
     def _fixpoint(self) -> None:
         pts = self.pts
@@ -938,12 +989,22 @@ class Analysis:
             changed = False
             guard += 1
             for dst, src in self.edges:
+                if src[0] == "addr_of":  # &p->f: the field f of each object p points to
+                    new = {(k, vid, path + src[2]) for k, vid, path in pts.get(src[1], set()) if vid is not None} - pts[dst]
+                    if new:
+                        pts[dst] |= new
+                        changed = True
+                    continue
                 before = len(pts[dst])
                 pts[dst] |= pts[src]
                 changed = changed or len(pts[dst]) != before
                 # `p = make_node()`: a heap block handed back by a helper is p's own block
-                if src[0] == "ret" and dst[0] == "p" and self.vars[dst[1]].kind != "param" \
-                        and any(o[0] == "h" for o in pts.get(src, set())):
+                if src[0] == "ret" and dst[0] == "p" and self.vars[dst[1]].kind != "param":
+                    for o in list(pts.get(src, set())):
+                        if o[0] != "h":
+                            continue
+                        if o != HEAP_MARK and o[1] != dst[1] and self.vars[o[1]].kind == "local":
+                            self.heap_alias.setdefault(o, set()).add(("h", dst[1], ()))
                     own = ("h", dst[1], ())
                     if own not in pts[dst]:
                         pts[dst].add(own)
@@ -952,16 +1013,23 @@ class Analysis:
             for fld, val in self.fstores:
                 for cobj in self._field_objects(fld):
                     fnode = ("f", cobj, fld[2])
+                    block = ("h", cobj[1], cobj[2] + (fld[2],))
                     new = self._value_objects(val) - pts[fnode]
                     if new:
                         pts[fnode] |= new
                         changed = True
+                    for o in self._value_objects(val):  # a block still owned by a helper's local pointer
+                        if o[0] == "h" and o not in (HEAP_MARK, block) and self.vars[o[1]].kind == "local":
+                            self.heap_alias.setdefault(o, set()).add(block)
             for dst, fld in self.floads + self.fbinds:
                 new = self._field_values(fld) - pts[dst]
                 if new:
                     pts[dst] |= new
                     changed = True
             for node, val in self.astores:  # whatever heap an array of pointers receives is the array's block
+                for o in self._value_objects(val):
+                    if o[0] == "h" and o not in (HEAP_MARK, ("h", node[1], ())) and self.vars[o[1]].kind == "local":
+                        self.heap_alias.setdefault(o, set()).add(("h", node[1], ()))
                 new = {("h", node[1], ()) if o[0] == "h" else o for o in self._value_objects(val)} - pts[node]
                 if ("h", node[1], ()) in new:
                     self.heap_paths.add((node[1], ()))
@@ -984,6 +1052,7 @@ class Analysis:
                 objs = self.pts.get(req["node"], set()) if req["node"] is not None else req["objs"]
             if not objs:
                 self._flag(req["pos"], "no_pointee", req["text"])
+            objs = self._blocks(objs)
             for k, vid, path in objs:
                 if vid is None:
                     continue
@@ -1000,8 +1069,10 @@ class Analysis:
         for acc, pos, op in self.effect_reqs:
             if acc.kind != "val":
                 continue
-            objs = self.pts.get(acc.node, set()) if acc.node is not None else acc.objs
+            objs = self._blocks(self.pts.get(acc.node, set())) if acc.node is not None else acc.objs
             for k, vid, path in objs:
+                if vid is None:
+                    continue
                 if (path or acc.fields) and k == "v" and not self.vars[vid].is_record:
                     continue
                 self._emit((k, vid), list(path) + acc.fields, pos, op, direct=(acc.node is not None and acc.node[1] == vid))
@@ -1071,7 +1142,8 @@ class Analysis:
 
         def ensure(owner: Var, fields, k: int) -> dict:
             key = ".".join([owner.name] + [f[0] for f in fields[:k]])
-            res = out.get(key)
+            slot = (owner.id, tuple(fields[:k]))  # same-named locals of different functions stay apart
+            res = out.get(slot)
             if res is None:
                 # a resource is heap-backed if it is a heap block or lies inside one reached through a pointer field
                 in_heap = any((owner.id, tuple(fields[:j])) in heap_paths for j in range(k + 1))
@@ -1086,7 +1158,7 @@ class Analysis:
                     if impl is None:
                         impl = (owner.file, owner.line)
                 res = {"key": key, "type": types, "owner": owner.id, "decl": decl, "impl": impl, "use": []}
-                out[key] = res
+                out[slot] = res
             return res
 
         def add(res: dict, pos, ops, level: int) -> None:

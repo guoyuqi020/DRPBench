@@ -80,6 +80,20 @@ void pop(struct fifo *self) { self->head->next = 0; }       // 第 5 行
 第 4 行是 `q`、`q.head` 的写；第 5 行是 `q`、`q.head`、`q.head.next` 的写。节点的字段资源同样要展开：
 `q.head.next` 存在时，`q` 和 `q.head` 也必须存在。
 
+**一个堆块只有一个根。** 辅助函数里先分配、再初始化、最后交出去的堆块，属于最终保存它的那个资源：
+
+```c
+struct s *new(int x) {                       // 第 1 行
+  struct s *p = malloc(sizeof(struct s));    // 第 2 行
+  p->datum = x;                              // 第 3 行
+  return p;
+}
+slot[k] = new(1);                            // 第 5 行（slot 是全局的指针数组）
+```
+
+`p` 只是临时的持有者，不单独列为资源。第 3 行是 `slot.datum` 的写（`indirect`），第 2 行不算对 `slot` 的访问，
+第 5 行是 `slot` 的写。同理，`q->head = new_node();` 之后节点初始化里的访问都属于 `q.head.*`。
+
 **指针数组**同理，数组本身就是根：`struct s *slot[10]; slot[k] = new(1); slot[j]->next` 记为
 `slot`（`["global", "heap"]`）和 `slot.next` 的访问，节点里的其他字段记为 `slot.next.datum` 这样的路径。
 
@@ -104,6 +118,8 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
 - `a.b = 1` 记三条中的两条：`a` 的 `W`（level 1）和 `a.b` 的 `W`（level 2）。
 - `a.in.c = 2` 记三条：`a`、`a.in`、`a.in.c` 各一条 `W`。
 - 每个字段资源都依赖它的前缀资源：有 `a.b.c` 就必须有 `a.b` 和 `a`。
+- 只列被访问到的字段。从未访问的字段不列（根变量则一律列出，哪怕没有使用点）。
+- `decl` 取 struct 声明的**起始行**（`struct T {` 所在的那一行），不是字段所在的那一行；一行写完的 struct 两者相同。
 - 字段资源的 `type` 与根变量相同（根变量有 `heap` 则字段也有）。
 - 字段类型的声明不在仓库里（系统头文件）时，`decl` 写 `null`。
 - **数组不展开**：`arr[i]` 属于 `arr`；`arr[i].b` 记为 `arr` 和 `arr.b`。
@@ -127,10 +143,17 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
 **几条容易拿不准的规则**：
 
 - 取成员的地址时，整体和字段都记 `A`：`f(&a.b)` 是 `a` 的 `A`，也是 `a.b` 的 `A`。
+- 声明的初始化式如果引用了别的资源，那是被引用资源的 use：`int *p = &x;` 是 `x` 的 `A`，`int y = x + 1;`
+  是 `x` 的 `R`。“初始化式不算 use”说的只是被声明的变量自己。
+- 同步接口只对同步对象本身记 `R` + `W`：`pthread_mutex_lock(&m)`、`pthread_cond_wait(&c, &m)`（`c` 和 `m` 都是）。
+  其他参数按普通函数处理：`pthread_mutex_init(&m, &attr)` 里 `attr` 记 `R`（只被读取）；
+  `pthread_mutexattr_init(&attr)`、`pthread_mutexattr_settype(&attr, ..)` 是 `attr` 的 `W`。
+  属性对象（`pthread_mutexattr_t` 等）不是同步对象，但它仍然是全局或 static 变量，照常列为资源。
 - 把指针按值交给 `pthread_create` 作为线程参数（`pthread_create(.., thread, p)`）：这是 `p` 所指堆块的地址
   交给新线程的时刻，对 `p` 记 `R` 和 `A`。
 - 同步对象也包括内核风格的接口：`mutex_lock(&m)`、`spin_lock(&s)`、`atomic_inc(&a)`、`wait_for_completion(&c)`
   等对同步对象记 `R` + `W`。
+- 会写入内存的库函数按效果记：`scanf("%d", &x)`、`fscanf`、`sscanf` 对后面的指针参数记 `W`。
 - 只沿真实存在的调用链归属。从未被调用的函数里，经形参的访问不归属到任何资源。
 - 宏的调用参数根本不会被求值时（例如 `#define fprintf(...) do { } while (0)`、驱动代码里的 `dev_dbg(..)`），
   调用行上不记 use。
