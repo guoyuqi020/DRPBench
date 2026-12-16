@@ -18,9 +18,9 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:17",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:17",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:28", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:29", "op": ["A"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:31", "op": ["R", "W"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:28", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:29", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_16-idxunknown_unlock.c:31", "op": ["R"], "type": "direct", "level": 1}
       ]
     },
     {
