@@ -1,0 +1,64 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:28", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:38", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:39", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:41", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:82", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:41", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:82", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex_A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:37", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:79", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:85", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex_B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:40", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:43", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:57", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:60", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:64", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:80", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_04-priv_multi_true.c:84", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
