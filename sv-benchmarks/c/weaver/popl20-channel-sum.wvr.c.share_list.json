@@ -1,0 +1,82 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "queue",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:71", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:78", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:96", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:116", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:71", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:74", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:78", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:81", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:94", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "element",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:52", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:54", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:53", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:93", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:94", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "n",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:95", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:96", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "sum",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:54", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-channel-sum.wvr.c:104", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
