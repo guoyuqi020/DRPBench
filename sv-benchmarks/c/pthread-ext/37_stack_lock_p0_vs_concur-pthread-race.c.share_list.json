@@ -1,0 +1,47 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "memory",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:44", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:47", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "next_alloc_idx",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:23",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:23",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:29", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:30", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:49", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "top",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:25",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:25",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:48", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/37_stack_lock_p0_vs_concur-pthread-race.c:54", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

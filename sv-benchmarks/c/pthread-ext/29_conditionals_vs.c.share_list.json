@@ -1,0 +1,18 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/29_conditionals_vs.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/29_conditionals_vs.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/29_conditionals_vs.c:21", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/29_conditionals_vs.c:22", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/29_conditionals_vs.c:27", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/29_conditionals_vs.c:28", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

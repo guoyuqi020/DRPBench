@@ -1,0 +1,19 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "value",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:31",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:31",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:21", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:23", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:38", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:47", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/02_inc_cas.c:51", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
