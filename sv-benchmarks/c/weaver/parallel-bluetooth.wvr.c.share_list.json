@@ -1,0 +1,82 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "count",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:43", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:67", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:70", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:94", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:103", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "pos",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:95", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:102", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "sEvent",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:77", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:81", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:97", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:105", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "sFlag",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:44", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:64", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:96", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:104", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "stopped",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:44", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:84", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:98", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:106", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "v_assert",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:44", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:99", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:107", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-bluetooth.wvr.c:114", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
