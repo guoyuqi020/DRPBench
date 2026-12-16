@@ -1,0 +1,60 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "r.q",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:71",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:26", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:31", "op": ["R"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "r.reader",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:71",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:25", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:31", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:32", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:37", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:41", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "r.writer",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:71",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:25", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:26", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:27", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:37", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:41", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "r",
+      "type": ["escape_local"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:71",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:71",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:25", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:26", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:27", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:31", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:32", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:37", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:41", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:72", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:73", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_1w1r-2.c:74", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

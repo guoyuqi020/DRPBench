@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:24", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:32", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cond",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:24", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:37", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:25", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar_spurious_wakeup.c:36", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

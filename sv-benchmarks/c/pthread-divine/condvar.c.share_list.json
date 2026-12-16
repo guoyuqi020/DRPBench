@@ -1,0 +1,47 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:27", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cond",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:37", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:35", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x_set",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:24", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/condvar.c:36", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
