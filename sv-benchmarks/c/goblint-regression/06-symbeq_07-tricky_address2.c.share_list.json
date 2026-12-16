@@ -1,0 +1,45 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "a.datum",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:27", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:42", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "a.mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:26", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:28", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:34", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:41", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:43", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "a",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:25", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:26", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:27", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:28", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:34", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:42", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_07-tricky_address2.c:43", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
