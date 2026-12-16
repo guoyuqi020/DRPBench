@@ -66,5 +66,10 @@ def nlines(rel: str) -> int:
     return _read_nlines(os.path.join(REPO_ROOT, rel))
 
 
+def all_unit_jsons() -> dict[str, list[str]]:
+    """json path -> members, for the unit files (as opposed to LDV fragments)."""
+    return {u["json"]: u["members"] for u in all_units()}
+
+
 def is_dir_unit(json_path: str) -> bool:
     return json_path == LDV_JSON

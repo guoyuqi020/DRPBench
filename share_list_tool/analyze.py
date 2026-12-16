@@ -77,6 +77,11 @@ ATOMIC_EFFECTS = {
 TLS_RE = re.compile(r"\b(__thread|_Thread_local|thread_local)\b")
 
 
+def _plain_name(name: str) -> str:
+    """Drop the size suffix of a builtin: ``__sync_fetch_and_add_4`` -> ``__sync_fetch_and_add``."""
+    return re.sub(r"_\d+$", "", name) if name else name
+
+
 def gcc_include_dirs() -> list[str]:
     try:
         out = subprocess.run(
@@ -362,12 +367,14 @@ class Analysis:
                     # macro-expanded expression: the tokens are the macro body from this node on,
                     # so the assignment operator, if any, follows the short left-hand side
                     op = ""
-                    for t in toks[:6]:
+                    for t in toks[:60]:  # the macro body from this node on, up to the end of the statement
                         if t in ASSIGN_OPS:
                             op = t
                             break
-                        if t in (";", "{", "}"):
+                        if t == ";":
                             break
+                    if not op and self._statement_context(h):
+                        op = "="  # `cnd_broadcast(c)` expands to the statement `(c = 1)`: a discarded value means a store
             self.bop[h] = op
         return self.bop[h]
 
@@ -541,8 +548,16 @@ class Analysis:
         if fld is not None:
             if acc.kind == "var":
                 self._emit(("v", acc.var.id), acc.fields, pos, "R", direct=True)  # reading the pointer field
+            if acc.kind == "var":
+                spelled = True  # q.head->next: the chain starts at the resource's own name
+            elif acc.req.get("fld") is not None:
+                spelled = bool(acc.req.get("direct"))  # continues a chain that was spelled so far
+            else:  # continues a dereference of a pointer variable: spelled if that pointer is the resource
+                node = acc.req["node"]
+                nv = self._node_var(node) if node is not None else None
+                spelled = nv is not None and node[1] == nv.id
             req = {"node": None, "objs": (), "fld": fld, "fields": [], "pos": pos, "op": op,
-                   "text": self._text(h), "direct": acc.kind == "var"}
+                   "text": self._text(h), "direct": spelled}
             self.pending.append(req)
             return Acc("pending", req=req)
         if acc.kind == "var" and acc.var.is_ptr_array:  # slot[i]->x: a pointer kept in an array of pointers
@@ -692,6 +707,19 @@ class Analysis:
             i = self.kids[P.hash].index(T) - 1
             self._bind(P.hash, i, acc, core, None if acc is not None else self._value_desc(None, core))
 
+    def _statement_context(self, h: int) -> bool:
+        """True when expression ``h`` (through parentheses) is a statement by itself."""
+        cur = h
+        for _ in range(20):
+            p = self.parent.get(cur)
+            if p is None:
+                return False
+            if p.kind in WRAP_KINDS and len(self.kids.get(p.hash, [])) == 1:
+                cur = p.hash
+                continue
+            return p.kind in (CK.COMPOUND_STMT, CK.CASE_STMT, CK.DEFAULT_STMT, CK.LABEL_STMT)
+        return False
+
     def _context_op(self, T: int, P) -> str:
         if P.kind in (CK.BINARY_OPERATOR, CK.COMPOUND_ASSIGNMENT_OPERATOR) and self._is_first(T, P.hash):
             if P.kind == CK.COMPOUND_ASSIGNMENT_OPERATOR:
@@ -756,6 +784,11 @@ class Analysis:
             return
         operand = self.kids[amp][0]
         call_h = W.hash if W.kind == CK.CALL_EXPR else None
+        if call_h is None:  # a builtin may wrap &x in an extra node that is the call's argument
+            pw = self.parent.get(W.hash)
+            if pw is not None and pw.kind == CK.CALL_EXPR and W.hash in self._call_args(pw.hash):
+                call_h = pw.hash
+                T = W.hash
         op = self._address_arg_op(call_h, T)
         sync = op == "RW" and bool(SYNC_CALL_RE.match(self._call_name(call_h))) and \
             T == (self._call_args(call_h) or [None])[0]
@@ -822,7 +855,7 @@ class Analysis:
             return "A"
         args = self._call_args(call_h)
         i = args.index(T) if T in args else -1
-        name = self._call_name(call_h)
+        name = _plain_name(self._call_name(call_h))
         if i == 0 and name in ATOMIC_EFFECTS:
             return ATOMIC_EFFECTS[name]
         return self._call_arg_effect(name, i) or "A"
@@ -877,6 +910,7 @@ class Analysis:
             dst = ("p", p0.id)
             self.thread_params.append(dst)
         else:
+            name = _plain_name(name)
             effect = ATOMIC_EFFECTS.get(name) if i == 0 else None
             effect = effect or self._call_arg_effect(name, i)
             if effect is not None and acc is not None and acc.kind == "val":
