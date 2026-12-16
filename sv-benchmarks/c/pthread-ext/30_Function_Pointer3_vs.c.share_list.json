@@ -1,0 +1,28 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:21", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:22", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:27", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:28", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "res",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:53", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/30_Function_Pointer3_vs.c:63", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
