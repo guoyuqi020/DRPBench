@@ -9,7 +9,7 @@
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_20-stdfun_rc.c:11",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_20-stdfun_rc.c:14", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_20-stdfun_rc.c:21", "op": ["W", "A"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_20-stdfun_rc.c:21", "op": ["W"], "type": "direct", "level": 1}
       ]
     }
   ]
