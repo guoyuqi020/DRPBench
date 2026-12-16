@@ -1,0 +1,274 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "client",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:85", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:139", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:160", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:197", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "manager",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:79", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:103", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:121", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:133", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:155", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:197", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "node1",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:165", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:197", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "node2",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:115", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:170", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:197", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "client_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:84", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:85", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:86", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:138", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:158", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "client_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:138", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:139", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:140", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:157", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:158", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "client_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:84", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:138", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:159", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:160", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:72", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:78", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:102", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:103", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:104", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:120", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:121", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:122", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:132", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:133", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:134", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:154", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:56", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:72", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:74", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:78", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:79", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:80", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:153", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:154", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "manager_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:72", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:78", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:102", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:120", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:132", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:152", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:155", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node1_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:60", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:62", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:96", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:163", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node1_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:96", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:98", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:162", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:163", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node1_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:60", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:96", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:164", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:165", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node2_back",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:45",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:45",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:68", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:114", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:168", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node2_front",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:45",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:45",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:114", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:115", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:116", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:167", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:168", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "node2_size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:45",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:45",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:114", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:169", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:170", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "ok",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:46",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:46",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:79", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:85", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:103", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:121", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:139", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:172", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "update",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:46",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:46",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:97", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:115", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:133", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:173", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "safe",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:47",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:47",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:55", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:73", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:79", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:97", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:115", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:139", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:150", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-commit-2.wvr.c:185", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
