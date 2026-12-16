@@ -1,0 +1,63 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:27", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:54", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:73", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "h",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:28", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:31", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:74", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:53", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:56", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:72", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:78", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:52", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:57", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:75", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/36-apron_21-traces-cluster-based_true.c:77", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
