@@ -1,0 +1,17 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "s",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/45_monabsex1_vs.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/45_monabsex1_vs.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/45_monabsex1_vs.c:20", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/45_monabsex1_vs.c:23", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/45_monabsex1_vs.c:31", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

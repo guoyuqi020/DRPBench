@@ -1,0 +1,48 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "count",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:20", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:23", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "MTX",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:18", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:27", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "COND",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:21", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:25", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "CONDVAR",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/40_barrier_vf-pthread.c:26", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
