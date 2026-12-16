@@ -1,0 +1,46 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "__global_lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:26",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:26",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:48", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:56", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "global",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:48", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:56", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:49", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:55", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_01-simple_racing.c:57", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

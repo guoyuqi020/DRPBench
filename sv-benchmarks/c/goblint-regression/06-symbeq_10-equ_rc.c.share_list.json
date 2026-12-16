@@ -1,0 +1,86 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "A.datum",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:51", "op": ["A"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:56", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "A.mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:21", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:23", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:28", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:50", "op": ["A"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:55", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:57", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "B.datum",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:22", "op": ["W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:51", "op": ["A"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:56", "op": ["W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "B.mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:29", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:50", "op": ["A"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:55", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:57", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:21", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:23", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:28", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:42", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:50", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:51", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:55", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:56", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:57", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:22", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:45", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:50", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:51", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:55", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:56", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_10-equ_rc.c:57", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    }
+  ]
+}
