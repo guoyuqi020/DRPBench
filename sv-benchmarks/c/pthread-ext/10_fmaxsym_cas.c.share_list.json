@@ -1,0 +1,28 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "max",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:28", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:30", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:50", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:59", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "storage",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/10_fmaxsym_cas.c:45", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

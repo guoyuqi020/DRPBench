@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "memory",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:36",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:36",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:58", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:61", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "next_alloc_idx",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:45", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:46", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "top",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:25", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:27", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:60", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:62", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/36_stack_cas_p0_vs_concur-race.c:68", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

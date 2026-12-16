@@ -1,0 +1,29 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:25", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:26", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:32", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "seed",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:52", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/39_rand_lock_p0_vs.c:59", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
