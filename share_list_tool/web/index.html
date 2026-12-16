@@ -10,9 +10,13 @@
   调试用 URL hash（可组合，用 & 连接）：
     #path=<单元的源文件或 JSON 路径>   启动时直接打开该单元
     #demo=popup&line=N               启动后在第 N 行打开提示弹层（需要 #path）
+    #demo=select&line=A&to=B          启动后在 A–B 行构造真实选区并派发 mouseup，测试划选打开弹层（需要 #path）
+    #demo=accept&line=N               启动后滚动、在第 N 行接受弹层（只改内存，不保存），把滚动位置写进 document.title
+    #debug                           把弹层状态写进 document.title（配合 --dump-dom 检查）
     #demo=json                       启动后切换到 JSON 模式
     #tab=resources|race|todo         启动时选中的右栏标签页
     #focus=<key>                     启动时选中该资源（强调显示）
+    #suite=<name>                    启动时把「下一个未审阅」的范围限定为该套件
     #theme=light|dark|system         覆盖主题
   #path / #focus / #theme 是正式功能；#demo=popup / #demo=json 只用于无头浏览器截图。
 -->
@@ -90,6 +94,7 @@
         <button data-f="all" class="on">全部</button><button data-f="unreviewed">未审阅</button><button data-f="reviewed">已审阅</button><button data-f="warnings">有警告</button><button data-f="races">含 race</button>
       </div>
       <label class="search"><svg class="ic sm"><use href="#i-search"/></svg><input id="q" placeholder="搜索文件名或路径（/）" spellcheck="false"><kbd>/</kbd></label>
+      <div class="scope" id="scopeRow" hidden title="点击套件进度条或面包屑中的套件名可设置范围"><svg class="ic sm"><use href="#i-branch"/></svg><span>「下一个未审阅」范围：<b id="scopeName"></b></span><button id="scopeClear" title="清除范围，回到全部单元"><svg class="ic sm" aria-hidden="true"><use href="#i-x"/></svg>清除</button></div>
       <button class="next-unreviewed" id="btnNextUnreviewed"><svg class="ic sm"><use href="#i-down"/></svg>下一个未审阅 <span class="mono cnt"></span><kbd>N</kbd></button>
     </div>
     <div class="fl-scroll" id="flist"></div>

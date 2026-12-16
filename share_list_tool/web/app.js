@@ -123,7 +123,7 @@ const state = {
   serverErrors: [],      // PUT 被拒绝时服务端给出的错误（以服务端为准）
   json: null,            // {text, parse, errors, warnings, diff}
   undo: [], redo: [],
-  save: { dirty: false, saving: false, lastError: null },
+  save: { dirty: false, saving: false, phase: null, lastError: null },   // phase: check（并发检测）| put（请求中）
   job: null,             // 最近的提交任务
   jobPollTimer: null,
   index: null,           // §6.2 派生索引
@@ -176,6 +176,10 @@ const normalizeTypes = types => {
   return out;
 };
 const normalizeOps = ops => OPS.filter(o => ops.includes(o));
+/* = schema.code_only：去掉字符串和字符字面量（"%d" 里的 d 不算写出了名字 d） */
+function codeOnly(line) {
+  return String(line).replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'/g, '""');
+}
 
 /* ======================================================================
    4. 客户端校验镜像（§9）与 canonical 文本
@@ -239,6 +243,8 @@ function validateData(data, ctx) {
         const loc = parseLoc(decl);
         if (!loc) errors.push(`${tag}：decl：位置格式错误：${decl}`);
         else if (loc.line < 1) errors.push(`${tag}：decl：行 ${loc.line} 超出范围`);
+        else if (ctx.nlines[loc.path] != null && loc.line > ctx.nlines[loc.path]) errors.push(`${tag}：decl：行 ${loc.line} 超出范围（${basename(loc.path)} 共 ${ctx.nlines[loc.path]} 行）`);
+        /* decl 指向仓库内其他文件时，文件是否存在只能由服务端检查 */
       }
     }
     const impl = res.impl ?? null;
@@ -270,10 +276,11 @@ function validateData(data, ctx) {
       const lv = u.level;
       if (!(typeof lv === 'number' && Number.isInteger(lv) && lv >= 1)) errors.push(`${utag}：level 必须是正整数`);
       else if (lv !== level) errors.push(`${utag}：level 必须为 ${level}（key ${key} 的层数）`);
-      /* 警告：direct/indirect 与源码是否写出 key（需要该成员的源码）。
-         根名与单元内某个局部变量/参数同名时（hints.names 中 kind 为 local/param），不报「indirect 但写出了 key」，与 validate.py 一致 */
+      /* 警告：direct/indirect 与源码是否写出 key（需要该成员的源码）。与 validate.py 一致：
+         先去掉字符串/字符字面量（schema.code_only）；根名与单元内某个局部变量/参数同名时
+         （hints.names 中 kind 为 local/param），不报「indirect 但写出了 key」 */
       if (loc && pat && ctx.plain[loc.path]) {
-        const text = ctx.plain[loc.path][loc.line - 1] ?? '';
+        const text = codeOnly(ctx.plain[loc.path][loc.line - 1] ?? '');
         const collides = ctx.localNames && ctx.localNames.has(key.split('.')[0]);
         if (u.type === 'direct' && !pat.test(text)) warnings.push(`${key}：第 ${loc.line} 行标为 direct，但该行没有写出 key`);
         else if (u.type === 'indirect' && pat.test(text) && !collides) warnings.push(`${key}：第 ${loc.line} 行标为 indirect，但该行写出了 key`);
@@ -310,7 +317,7 @@ function canonicalText(data) {
 /* = schema.sort_data：只用于 JSON 文本输出，不改动内存中的顺序 */
 function sortedCopy(data) {
   const d = clone(data);
-  for (const res of d.share_list) res.use.sort((a, b) => {
+  for (const res of d.share_list) if (Array.isArray(res.use)) res.use.sort((a, b) => {
     const la = parseLoc(a.line), lb = parseLoc(b.line);
     if (la && lb) return la.path < lb.path ? -1 : la.path > lb.path ? 1 : la.line - lb.line;
     return a.line < b.line ? -1 : a.line > b.line ? 1 : 0;   // 位置格式错误时按字符串排
@@ -359,20 +366,34 @@ function removeUse(res, lineLoc) {
 function newResource(key, types, decl, impl) {
   return { key, type: normalizeTypes(types), decl: decl ?? null, impl: impl ?? null, use: [] };
 }
-/* 删除资源及其全部后代字段资源 */
-function deleteResource(resIdx) {
-  const key = resList()[resIdx].key;
-  state.data.share_list = state.data.share_list.filter(r => r.key !== key && !r.key.startsWith(key + '.'));
+/* 资源及其后代字段：按显示树的归属判断，而不是只按 key 前缀——
+   同名（key 相同、decl 不同）的资源各有各的字段，不能一起删 / 一起改名 */
+function resourceGroup(resIdx) {
+  const idx = state.index;
+  const out = new Set([resIdx]);
+  if (!idx || !idx.key[resIdx]) return out;
+  const key = idx.key[resIdx];
+  const root = idx.rootIdx[resIdx] == null ? resIdx : idx.rootIdx[resIdx];
+  for (const i of idx.children.get(root) || []) {
+    if (i !== resIdx && typeof idx.key[i] === 'string' && idx.key[i].startsWith(key + '.')) out.add(i);
+  }
+  return out;
 }
-/* 改 key，同时改后代前缀 */
+/* 删除资源及其全部后代字段资源（按身份，不碰同名资源） */
+function deleteResource(resIdx) {
+  const group = resourceGroup(resIdx);
+  state.data.share_list = state.data.share_list.filter((_, i) => !group.has(i));
+}
+/* 改 key，同时改后代前缀（只改本资源及其后代） */
 function renameKey(resIdx, newKey) {
+  const group = resourceGroup(resIdx);
   const list = resList();
   const old = list[resIdx].key;
-  for (const r of list) {
-    if (r.key === old) r.key = newKey;
-    else if (r.key.startsWith(old + '.')) r.key = newKey + r.key.slice(old.length);
+  for (const i of group) {
+    const r = list[i];
+    r.key = i === resIdx ? newKey : newKey + r.key.slice(old.length);
   }
-  for (const r of list) for (const u of r.use) u.level = keyLevel(r.key);
+  for (const i of group) for (const u of list[i].use) u.level = keyLevel(list[i].key);
 }
 /* 撤销栈（§6.4） */
 function snapshot() { return clone(state.data.share_list); }
@@ -396,30 +417,58 @@ function redo() {
   state.data.share_list = step.after;
   afterEdit('redo');
 }
-/* 任何 share_list 变化之后：重建索引并重绘；弹层关闭 */
+/* 任何 share_list 变化之后：关闭弹层（含 DOM）、重建索引并重绘 */
 function afterEdit() {
   state.popup = null;
+  popupEl.hidden = true;
+  popupEl.innerHTML = '';
   state.cardEdit = null;
+  state.cardDelete = null;
   rebuild();
   renderAll();
 }
 /* ======================================================================
    6. 派生索引（§6.2）：每次 data 变化后重建，渲染只读索引
    ====================================================================== */
+/* 与 schema.sort_data 相同的顺序（资源按 decl、key；use 按位置）下的文本，用于比较两组 share_list 是否相同 */
+function sameShareList(a, b) {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return canonicalText({ reviewed: false, reviewed_at: null, share_list: a }) === canonicalText({ reviewed: false, reviewed_at: null, share_list: b })
+    || canonicalText(sortedCopy({ reviewed: false, reviewed_at: null, share_list: a })) === canonicalText(sortedCopy({ reviewed: false, reviewed_at: null, share_list: b }));
+}
 function rebuild() {
   state.index = buildIndex();
-  state.save.dirty = JSON.stringify(state.data.share_list) !== JSON.stringify(state.savedShareList);
+  state.save.dirty = !sameShareList(state.data.share_list, state.savedShareList);
+  /* 焦点资源已被删除/改名时取消选中，避免整页变淡 */
+  const fk = state.view.focusKey;
+  if (fk != null && !state.index.keyToIdx.has(fk)) state.view.focusKey = null;
 }
 const hintsOf = member => (state.unit && state.unit.hints && state.unit.hints[member]) || null;
 
-/* race 覆盖判定 = validate._has_use：成员、候选行上有 key 或其任一前缀的使用点 */
+/* race 覆盖判定 = validate._label_matches / _has_use（逐字移植，2026-12 版）：
+   - 相等，或一方是另一方的字段路径（data.shared.a 对 data），或资源 key 以标签的各段结尾；
+   - 标签用了源码里不存在的名字时（ts->data 对应 t->data，或堆节点字段名 next 对应 q.head.next），
+     仅当标签的根名不是本单元的资源：资源的字段路径（根之后的部分）等于标签的字段路径，
+     或资源 key 以 "." + 标签字段路径 结尾（描述性标签，如 slot.next 对应 c.slots.next） */
+function labelMatches(resourceKey, labelKey, roots) {
+  if (typeof resourceKey !== 'string' || typeof labelKey !== 'string') return false;
+  if (resourceKey === labelKey || labelKey.startsWith(resourceKey + '.') || resourceKey.startsWith(labelKey + '.')) return true;
+  const parts = labelKey.split('.');
+  const rk = resourceKey.split('.');
+  if (rk.length >= parts.length && JSON.stringify(rk.slice(rk.length - parts.length)) === JSON.stringify(parts)) return true;
+  if (roots.has(parts[0])) return false;
+  const tail = parts.slice(1).join('.');
+  return JSON.stringify(rk.slice(1)) === JSON.stringify(parts.slice(1)) || (tail.length > 0 && resourceKey.endsWith('.' + tail));
+}
 function hasUseAt(idx, key, member, line) {
-  const parts = key.split('.');
-  const candidates = [key];
-  for (let i = parts.length - 1; i > 0; i--) candidates.push(parts.slice(0, i).join('.'));
   const entries = idx.useIndex.get(member + '|' + line);
   if (!entries) return false;
-  return entries.some(e => candidates.includes(idx.key[e.resIdx]));
+  return entries.some(e => labelMatches(idx.key[e.resIdx], key, idx.rootNames));
+}
+/* 与某条 race 的 key 相匹配的资源（存在性判断、覆盖方式说明） */
+function resourcesForLabel(idx, labelKey) {
+  return idx.order.filter(i => labelMatches(idx.key[i], labelKey, idx.rootNames));
 }
 
 function buildIndex() {
@@ -490,6 +539,7 @@ function buildIndex() {
   /* 父资源缺失的字段资源（校验错误）：按 (level, key) 追加到最后 */
   list.map((_, i) => i).filter(i => !placed.has(i)).sort(byLevelKey).forEach(i => idx.order.push(i));
   idx.children = children;
+  idx.rootNames = new Set(idx.key.filter(k => typeof k === 'string').map(k => k.split('.')[0]));
   idx.order.forEach((resIdx, p) => {
     idx.pos[resIdx] = p;
     idx.letter[resIdx] = letterOf(p + 1);
@@ -498,7 +548,8 @@ function buildIndex() {
   /* race 状态（§4.7）与按行索引 */
   const races = unit.races || [];
   races.forEach((race, k) => {
-    const status = { key: race.key, exists: idx.keyToIdx.has(race.key), sides: {}, covered: true };
+    const matching = resourcesForLabel(idx, race.key);
+    const status = { key: race.key, exists: matching.length > 0, sides: {}, covered: true };
     for (const side of ['A', 'B']) {
       const lines = (race[side] || []).map(line => {
         const covered = hasUseAt(idx, race.key, race.file, line);
@@ -506,10 +557,10 @@ function buildIndex() {
           if (!idx.raceByLine.has(line)) idx.raceByLine.set(line, []);
           idx.raceByLine.get(line).push({ raceIdx: k, side, covered });
         }
-        /* 覆盖方式：该行上 key 或前缀的使用点 */
+        /* 覆盖方式：该行上与标签匹配的资源的使用点 */
         let how = null;
         const entries = idx.useIndex.get(race.file + '|' + line) || [];
-        const hit = entries.find(e => (race.key === idx.key[e.resIdx] || race.key.startsWith(idx.key[e.resIdx] + '.')));
+        const hit = entries.find(e => labelMatches(idx.key[e.resIdx], race.key, idx.rootNames));
         if (hit) how = { letter: idx.letter[hit.resIdx], key: idx.key[hit.resIdx], op: hit.op, type: hit.type };
         return { line, covered, how };
       });
@@ -536,14 +587,19 @@ function buildIndex() {
   /* 客户端校验镜像 + 与服务端警告合并 */
   const ctx = validationCtx();
   const v = validateData(state.data, ctx);
-  idx.clientErrors = [...v.errors, ...(state.serverErrors || [])];
+  /* 服务端错误（打开时的 /api/unit 或 PUT 被拒绝）与客户端错误一起阻止保存；
+     数量相同时视为同一批问题，只显示中文的客户端版本 */
+  const serverErrs = state.serverErrors || [];
+  idx.serverErrors = serverErrs.length && serverErrs.length !== v.errors.length ? serverErrs : [];
+  idx.clientErrors = [...v.errors, ...idx.serverErrors];
   idx.clientWarnings = v.warnings;
   idx.toConfirm.errors = idx.clientErrors;
-  idx.toConfirm.warnings = mergeWarnings(unit.warnings || [], v.warnings, races, statusWarnings(races, idx.raceStatus));
+  idx.toConfirm.warnings = mergeWarnings(unit.warnings || [], v.warnings, statusWarnings(races, idx.raceStatus));
   return idx;
 }
+/* 校验上下文：行数用 /api/unit 的 nlines（未加载源码的成员也能查行范围），源码文本只对已加载的成员 */
 function validationCtx() {
-  const ctx = { members: state.unit ? state.unit.members : [], nlines: {}, plain: {}, localNames: new Set() };
+  const ctx = { members: state.unit ? state.unit.members : [], nlines: Object.assign({}, (state.unit && state.unit.nlines) || {}), plain: {}, localNames: new Set() };
   for (const [path, src] of state.source) { ctx.nlines[path] = src.nlines; ctx.plain[path] = src.plain; }
   for (const m of ctx.members) {
     const h = hintsOf(m);
@@ -556,19 +612,23 @@ function statusWarnings(races, status) {
   const out = [];
   races.forEach((race, k) => {
     for (const side of ['A', 'B']) {
-      if (!status[k].sides[side].covered) out.push(`race GT 未覆盖：${race.shared_variable}（${side} 侧）第 ${status[k].sides[side].lines.map(l => l.line).join(', ')} 行`);
+      if (status[k].sides[side].covered) continue;
+      out.push({ race, side, text: `race GT 未覆盖：${race.shared_variable}（${side} 侧）第 ${status[k].sides[side].lines.map(l => l.line).join(', ')} 行` });
     }
   });
   return out;
 }
-/* 服务端警告与服务端独有的（变量清单）保留；客户端能算的直接/间接与 race 警告由客户端版本替换 */
-function mergeWarnings(server, client, races, raceWarnings) {
-  const out = [...client, ...raceWarnings];
+/* 合并：客户端能算的（已加载成员的直接/间接、race 覆盖）用客户端版本；其余服务端警告保留。
+   服务端的 race 警告只在客户端对同一条 race（文件、变量、侧）已给出结论时才丢弃 */
+function mergeWarnings(server, client, raceWarnings) {
+  const out = [...client, ...raceWarnings.map(w => w.text)];
   const loaded = state.source;
   for (const w of server) {
     let m;
-    if (/^race GT not covered:/.test(w)) continue;
-    if ((m = w.match(/^(\S+): line (\S+):(\d+) is marked (?:in)?direct/))) {
+    if ((m = w.match(/^race GT not covered: (.+) \(([AB])\) at any of (\S+):\[/))) {
+      const file = (state.unit ? state.unit.members : []).find(p => basename(p) === m[3]);
+      if (raceWarnings.some(r => r.side === m[2] && r.race.shared_variable === m[1] && (!file || r.race.file === file))) continue;
+    } else if ((m = w.match(/^(\S+): line (\S+):(\d+) is marked (?:in)?direct/))) {
       const path = (state.unit ? state.unit.members : []).find(p => basename(p) === m[2]);
       if (path && loaded.has(path)) continue; // 客户端已重算
     }
@@ -824,12 +884,18 @@ function windowRange() {
   const last = Math.min(src.nlines, Math.ceil((st + h) / ROW_H) + 15);
   return [first, Math.max(first, last)];
 }
-/* 数据变化后：清空窗口内的行并重建 */
+/* 数据变化后：清空窗口内的行并重建。短文件清空的瞬间滚动高度为 0，scrollTop 会被钳到 0，所以先记住再恢复 */
 function rerenderWindow() {
+  const st = codeScroll.scrollTop, sl = codeScroll.scrollLeft;
   for (const el of lineEls.values()) { if (linePool.length < 400) linePool.push(el); }
   lineEls.clear();
   codeBody.querySelectorAll('.line').forEach(el => el.remove());
   updateWindow();
+  if (codeScroll.scrollTop !== st || codeScroll.scrollLeft !== sl) {
+    codeScroll.scrollTop = st;
+    codeScroll.scrollLeft = sl;
+    updateWindow();
+  }
 }
 function updateWindow() {
   const src = currentSource();
@@ -1002,16 +1068,16 @@ function applyFocusClasses() {
     el.classList.toggle('has-focus', on);
   }
 }
-/* 选区 → 行范围（按矩形几何位置反查，兼容虚拟滚动） */
+/* 选区 → 行范围：按矩形几何位置反查（兼容虚拟滚动）。矩形是视口坐标，先换算到内容坐标再比行 */
 function selectionLines(range) {
   const sr = codeScroll.getBoundingClientRect();
   const st = codeScroll.scrollTop;
   let lo = Infinity, hi = -Infinity;
   for (const r of range.getClientRects()) {
     if (r.width === 0 && r.height === 0) continue;
+    if (r.bottom < sr.top || r.top > sr.bottom) continue;          // 完全在可视区外
     const top = r.top - sr.top + st, bottom = r.bottom - sr.top + st;
-    if (bottom < 0 || top > sr.height) continue;
-    const a = Math.floor(top / ROW_H) + 1, b = Math.floor(Math.max(top, bottom - 1) / ROW_H) + 1;
+    const a = Math.max(1, Math.floor(top / ROW_H) + 1), b = Math.floor(Math.max(top, bottom - 1) / ROW_H) + 1;
     lo = Math.min(lo, a); hi = Math.max(hi, b);
   }
   return lo <= hi ? [lo, hi] : null;
@@ -1058,7 +1124,7 @@ function renderSuitesBar() {
   const cur = state.unit ? (currentUnitSummary() || {}).suite : null;
   $('#suites').innerHTML = [...suites].map(([name, us]) => {
     const r = us.filter(u => u.reviewed).length, races = us.reduce((a, u) => a + u.races, 0), todo = us.reduce((a, u) => a + unitTodoCount(u), 0);
-    return `<div class="seg${name === cur ? ' active' : ''}" style="flex:${us.length}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length} · race ${races} · 待确认 ${todo}"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div>`;
+    return `<div class="seg${name === cur ? ' active' : ''}" style="flex:${us.length}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length} · race ${races} · 待确认 ${todo} · 点击：在列表中定位并把「下一个未审阅」限定到该套件（再点一次取消）"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div>`;
   }).join('');
 }
 function renderProgress() {
@@ -1066,8 +1132,21 @@ function renderProgress() {
   $('#progressLabel').innerHTML = `已审阅 <b>${r}</b> / ${n}<small>已生成 ${gen}</small>`;
   $('#progressBar').title = `已审阅 ${r} / ${n}`;
   $('#progressBar > i').style.width = (n ? r / n * 100 : 0) + '%';
-  const next = nextUnreviewedTargets().length;
-  $('.next-unreviewed .cnt').textContent = next;
+  renderScope();
+}
+/* 套件范围（点击套件进度条 / 面包屑后生效）：只影响「下一个未审阅」的候选范围，带可见的清除按钮 */
+function renderScope() {
+  const row = $('#scopeRow'), suite = state.list.suite;
+  row.hidden = !suite;
+  $('#scopeName').textContent = suite ? `套件 ${suite}` : '';
+  const n = nextUnreviewedTargets().length;
+  $('.next-unreviewed .cnt').textContent = n;
+  $('.next-unreviewed').title = suite ? `在 ${suite} 套件中找下一个未审阅（共 ${n} 个）` : `在全部单元中找下一个未审阅（共 ${n} 个）`;
+}
+function setSuiteScope(name) {
+  state.list.suite = state.list.suite === name ? null : name;   // 再次点击同一套件：取消范围
+  renderScope();
+  locateSuite(name);
 }
 function rowHtml(u) {
   const cur = state.unit && state.unit.unit === u.json;
@@ -1085,16 +1164,17 @@ function rowHtml(u) {
 function renderFileList() {
   const { filter, search, collapsed } = state.list;
   const suites = suitesOf();
-  let html = '';
+  let html = '', any = false;
   for (const [name, us] of suites) {
     const shown = us.filter(u => unitMatchesFilter(u, filter) && unitMatchesSearch(u, search));
-    if (!shown.length && search) continue;
+    if (!shown.length) continue;            // 当前筛选/搜索下没有行的套件不渲染组头
+    any = true;
     const r = us.filter(u => u.reviewed).length;
     const closed = collapsed.has(name);
-    html += `<div class="suite-head${closed ? ' closed' : ''}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length} · race ${us.reduce((a, u) => a + u.races, 0)} · 待确认 ${us.reduce((a, u) => a + unitTodoCount(u), 0)}">${icon('chev', 'sm chev')}<span class="name">${esc(name)}</span><span class="cnt num">${r} / ${us.length}</span><div class="bar"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div></div>`;
+    html += `<div class="suite-head${closed ? ' closed' : ''}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length} · race ${us.reduce((a, u) => a + u.races, 0)} · 待确认 ${us.reduce((a, u) => a + unitTodoCount(u), 0)}${state.list.suite === name ? ' · 已设为「下一个未审阅」的范围' : ''}">${icon('chev', 'sm chev')}<span class="name">${esc(name)}</span><span class="cnt num">${r} / ${us.length}</span><div class="bar"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div></div>`;
     if (!closed) html += shown.map(rowHtml).join('');
   }
-  if (!html) html = '<div class="fl-empty">没有匹配的文件</div>';
+  if (!any) html = '<div class="fl-empty">没有匹配的文件</div>';
   $('#flist').innerHTML = html;
 }
 /* 列表滚动到当前行并高亮 */
@@ -1161,7 +1241,7 @@ function renderPills() {
   const host = $('#pills');
   let html = '';
   if (state.save.dirty) html += `<span class="pill dirty" title="有未保存的修改">未保存</span>`;
-  if (state.save.saving) html += `<span class="pill dirty" title="正在保存"><span class="spin"></span>保存中…</span>`;
+  if (state.save.saving) html += `<span class="pill dirty" title="正在保存"><span class="spin"></span>${state.save.phase === 'check' ? '检查磁盘上的版本…' : '保存中…'}</span>`;
   const job = state.job;
   if (job) {
     const t = fmtTime(job.time);
@@ -1222,6 +1302,24 @@ function updateDatalist() {
   if (h && h.names) Object.keys(h.names).forEach(k => keys.add(k));
   $('#keys').innerHTML = [...keys].sort().map(k => `<option value="${esc(k)}">`).join('');
 }
+/* 成员标签的文字：13 个成员里 12 个以 linux-3.14--drivers-- 开头，去掉多数成员共享的最长前缀后显示有区分度的尾部 */
+function memberLabel(p) {
+  const names = state.unit.members.map(basename);
+  const name = basename(p);
+  const sorted = names.slice().sort();
+  let best = '';
+  for (let i = 1; i < sorted.length; i++) {           // 相邻名字的公共前缀是候选，取覆盖 ≥70% 成员的最长者
+    let c = sorted[i - 1], d = sorted[i], k = 0;
+    while (k < c.length && k < d.length && c[k] === d[k]) k++;
+    let cand = c.slice(0, k);
+    while (cand.length > best.length) {
+      if (names.filter(n => n.startsWith(cand)).length >= names.length * 0.7) { best = cand; break; }
+      cand = cand.slice(0, -1);
+    }
+  }
+  const tail = best.length >= 8 && name.length - best.length >= 6 ? name.slice(best.length) : name;
+  return shorten(tail, 34);
+}
 function renderCodeHeader() {
   const idx = state.index;
   const u = currentUnitSummary() || { suite: '', members: [state.member] };
@@ -1230,7 +1328,7 @@ function renderCodeHeader() {
   if (isDirUnit()) {
     m.hidden = false;
     const rm = state.data.reviewed_members || {};
-    m.innerHTML = state.unit.members.map(p => `<button data-member="${esc(p)}" class="${p === state.member ? 'on' : ''}" title="${esc(p)}">${rm[p] ? icon('check', 'sm') : ''}${esc(shorten(basename(p), 28))}</button>`).join('');
+    m.innerHTML = state.unit.members.map(p => `<button data-member="${esc(p)}" class="${p === state.member ? 'on' : ''}" title="${esc(p)}">${rm[p] ? icon('check', 'sm') : ''}${esc(memberLabel(p))}</button>`).join('');
   } else { m.hidden = true; m.innerHTML = ''; }
   $$('#levels button').forEach(b => b.classList.toggle('on', +b.dataset.lv === state.view.levelMax));
   const lg = $('#legend');
@@ -1299,17 +1397,20 @@ function renderCards() {
   for (const r of idx.order) {
     const root = idx.rootIdx[r];
     if (root != null && state.view.collapsedRoots.has(root)) continue;
+    if (!visible(r)) continue;                      // 层级筛选：隐藏更深的字段卡片（§4.5）
     const res = resList()[r];
     const cls = ['card', 'res-' + idx.color[r], root != null ? 'field' : '', 'lv' + idx.level[r],
       fk === idx.key[r] ? 'sel' : '', fk != null && fk !== idx.key[r] ? 'dim' : '',
       resWarnings(idx, r).length || idx.toConfirm.aUses.some(a => a.resIdx === r) || idx.toConfirm.notes.some(n => n.key === idx.key[r]) ? 'has-warning' : '',
       state.cardEdit && state.cardEdit.resIdx === r ? 'editing' : '', state.cardEdit && state.cardEdit.resIdx === r && state.cardEdit.invalid ? 'invalid' : ''].join(' ');
     const kids = root == null ? (idx.children.get(r) || []) : [];
+    const group = [...resourceGroup(r)];           // 删除时会一起移除的资源（本资源 + 其后代字段）
+    const groupUses = group.reduce((a, i) => a + (resList()[i].use || []).length, 0);
+    const pcStyle = root != null ? ` style="--pc: var(--res-${idx.color[root]})"` : '';   // 字段卡片左侧的父资源色竖线
+    let h = `<div class="h">`;
+    h += root == null && kids.some(visible) ? `<button class="collapse" data-collapse="${r}" title="折叠/展开字段">${icon('chev', 'sm')}</button>` : root == null ? '<span style="width:18px;flex:none"></span>' : '';
     const sameKey = dlCount.get(idx.key[r]) > 1;
     const declLine = idx.declLoc[r].decl ? idx.declLoc[r].decl.line : null;
-    const lineText = state.member && idx.declLoc[r].decl && idx.declLoc[r].decl.path === state.member ? plainLine(declLine) : '';
-    let h = `<div class="h">`;
-    h += root == null && kids.length ? `<button class="collapse" data-collapse="${r}" title="折叠/展开字段">${icon('chev', 'sm')}</button>` : root == null ? '<span style="width:18px;flex:none"></span>' : '';
     h += `<span class="lt">${idx.letter[r]}</span><span class="key" title="${esc(idx.key[r])}">${esc(idx.key[r])}${sameKey && declLine ? `<span class="dl">（第 ${declLine} 行）</span>` : sameKey ? `<span class="dl">（声明 ${res.decl ? esc(shorten(basename(idx.declLoc[r].decl ? idx.declLoc[r].decl.path : ''), 10)) : 'null'}）</span>` : ''}${root != null ? '<span class="fld">字段</span>' : ''}</span>`;
     for (const t of res.type) h += `<span class="tb${t === 'heap' ? ' heap' : ''}">${t}</span>`;
     h += `<span class="lv">${idx.level[r]} 层</span></div>`;
@@ -1329,11 +1430,12 @@ function renderCards() {
     let body = '';
     if (state.cardEdit && state.cardEdit.resIdx === r) body = cardEditHtml(idx, r, res);
     else if (state.cardDelete === r) {
-      const descs = kids.length ? `同时删除字段 ${kids.map(k => idx.key[k]).join('、')}` : '';
-      const inRace = (state.unit.races || []).some(x => x.key === idx.key[r] || x.key.startsWith(idx.key[r] + '.'));
-      body = `<div class="confirm"><span>删除资源 ${esc(idx.key[r])} 及其 ${nUses} 处使用点？${descs ? esc(descs) : ''}${inRace ? ' race GT 引用了这个资源。' : ''}</span><button class="btn sm danger" data-delete-ok="${r}">删除</button><button class="btn sm" data-delete-cancel="${r}">取消</button></div>`;
+      const others = group.filter(i => i !== r);
+      const descs = others.length ? `同时删除 ${others.map(i => idx.key[i]).join('、')}` : '';
+      const inRace = (state.unit.races || []).some(x => group.some(i => labelMatches(idx.key[i], x.key, idx.rootNames)));
+      body = `<div class="confirm"><span>删除资源 ${esc(idx.key[r])} 及其 ${groupUses} 处使用点？${descs ? esc(descs) : ''}${inRace ? ' race GT 引用了这些资源。' : ''}</span><button class="btn sm danger" data-delete-ok="${r}">删除</button><button class="btn sm" data-delete-cancel="${r}">取消</button></div>`;
     }
-    html += `<div class="${cls}" data-card="${r}" ${declTitle}>${h}${m}${uses}${body}${state.cardEdit && state.cardEdit.resIdx === r ? '' : `<span class="acts"><button data-edit="${r}">${icon('pencil', 'sm')}编辑</button><button class="del" data-delete="${r}">${icon('trash', 'sm')}删除</button></span>`}</div>`;
+    html += `<div class="${cls}" data-card="${r}"${pcStyle} ${declTitle}>${h}${m}${uses}${body}${state.cardEdit && state.cardEdit.resIdx === r ? '' : `<span class="acts"><button data-edit="${r}">${icon('pencil', 'sm')}编辑</button><button class="del" data-delete="${r}">${icon('trash', 'sm')}删除</button></span>`}</div>`;
   }
   host.innerHTML = html;
 }
@@ -1372,7 +1474,7 @@ function renderRaces() {
 function todoGroups() {
   const idx = state.index;
   const groups = [];
-  if (idx.clientErrors.length) groups.push({ id: 'errors', title: '错误（必须修复才能保存）', cls: 'err', icon: 'error', items: idx.clientErrors.map(e => ({ kind: 'error', text: e, static: false })) });
+  if (idx.clientErrors.length) groups.push({ id: 'errors', title: '错误（必须修复才能保存）', cls: 'err', icon: 'error', items: [...idx.clientErrors.filter(e => !idx.serverErrors.includes(e)).map(e => ({ kind: 'error', text: e })), ...idx.serverErrors.map(e => ({ kind: 'error', text: e, server: true }))] });
   groups.push({ id: 'a', title: 'A 类使用点', cls: '', icon: 'dot', items: idx.toConfirm.aUses.map(a => ({ kind: 'a', resIdx: a.resIdx, loc: a.loc, op: a.op, type: a.type })) });
   groups.push({ id: 'notes', title: '分析备注', cls: '', icon: 'info', items: idx.toConfirm.notes.map(n => ({ kind: 'note', note: n })) });
   groups.push({ id: 'warn', title: '校验警告', cls: 'warn', icon: 'warn', items: idx.toConfirm.warnings.map(w => ({ kind: 'warning', text: w })) });
@@ -1391,7 +1493,7 @@ function renderTodo() {
     html += `<div class="grp${closed ? ' closed' : ''}"><div class="gh" data-group="${g.id}">${icon('chev', 'sm chev')}${esc(g.title)} <span class="cnt${g.cls ? ' ' + g.cls : ''}${g.items.length ? '' : ' zero'}">${g.items.length}</span></div><div class="items">`;
     if (!g.items.length) html += '<div class="empty">无</div>';
     for (const it of g.items) {
-      if (it.kind === 'error') html += `<div class="item e">${icon('error', 'sm')}<span class="txt">${esc(it.text)}</span></div>`;
+      if (it.kind === 'error') html += `<div class="item e">${icon('error', 'sm')}<span class="txt">${esc(it.text)}${it.server ? '<span class="tag">服务端</span>' : ''}</span></div>`;
       else if (it.kind === 'a') {
         const stale = !resList()[it.resIdx] || !resList()[it.resIdx].use.some(u => u.line === locOf(it.loc.path, it.loc.line));
         html += `<div class="item a${stale ? ' stale' : ''}" data-use-edit="${esc(locOf(it.loc.path, it.loc.line))}" data-res="${it.resIdx}">${icon('dot', 'sm')}<span class="txt"><b>A</b> ${esc(idx.key[it.resIdx] ?? '?')} 第 <span class="ln">${it.loc.line}</span> 行 · ${it.type} · 资源 ${idx.letter[it.resIdx] ?? '?'}${stale ? '<span class="tag">已失效</span>' : ''}</span></div>`;
@@ -1453,13 +1555,15 @@ function validateDraft(d) {
   const storage = [...d.types].filter(t => STORAGE_TYPES.includes(t));
   if (storage.length !== 1) fe.type.push('type 必须恰好选择 global / static / escape_local 之一');
   const decl = parseLocInput(d.decl), impl = parseLocInput(d.impl);
+  /* 行范围：已加载源码的成员用源码行数，其余成员用 /api/unit 给的 nlines */
+  const linesOf = p => (state.source.get(p) || {}).nlines || (state.unit && state.unit.nlines && state.unit.nlines[p]) || null;
   if (decl === undefined) fe.decl.push('格式应为 17、path:17、null 或留空');
   else if (decl && decl.line < 1) fe.decl.push('行号必须 ≥ 1');
-  else if (decl && decl.path === state.member && currentSource() && decl.line > currentSource().nlines) fe.decl.push(`行 ${decl.line} 超出范围（共 ${currentSource().nlines} 行）`);
+  else if (decl && linesOf(decl.path) != null && decl.line > linesOf(decl.path)) fe.decl.push(`行 ${decl.line} 超出范围（共 ${linesOf(decl.path)} 行）`);
   if (impl === undefined) fe.impl.push('格式应为 17、path:17、null 或留空');
   else if (impl) {
     if (!state.unit.members.includes(impl.path)) fe.impl.push(`${basename(impl.path)} 不是本单元的成员`);
-    else if (currentSource() && impl.path === state.member && impl.line > currentSource().nlines) fe.impl.push(`行 ${impl.line} 超出范围`);
+    else if (linesOf(impl.path) != null && impl.line > linesOf(impl.path)) fe.impl.push(`行 ${impl.line} 超出范围（共 ${linesOf(impl.path)} 行）`);
   }
   if (d.ops && !d.ops.size) errs.push('op 至少选择一项');
   for (const k of ['key', 'type', 'decl', 'impl']) errs.push(...fe[k]);
@@ -1564,19 +1668,20 @@ function loadCandidate(i, opts = {}) {
   p.selected = i;
   const idx = state.index;
   let d;
+  p.editOf = null;
   if (c.kind === 'use') {
     d = prefillFor(idx, p.member, p.lineFrom, c.key, 'use', c.use);
     p.editOf = { resIdx: c.resIdx, loc: locOf(p.member, p.lineFrom) };
   } else if (c.kind === 'access') d = prefillFor(idx, p.member, p.lineFrom, c.key, 'access', null, c.access);
-  else if (c.kind === 'empty') { d = { key: '', types: new Set(['escape_local']), decl: '', impl: '', ops: new Set(['R']), access: 'direct', reason: '新建使用点：请填写 key' }; p.editOf = null; }
-  else {
-    d = prefillFor(idx, p.member, p.lineFrom, c.key, 'ident', null, null);
-    p.editOf = null;
-  }
-  if (c.kind === 'use') p.editOf = { resIdx: c.resIdx, loc: locOf(p.member, p.lineFrom) }; else p.editOf = null;
+  else if (c.kind === 'empty') d = { key: '', types: new Set(['escape_local']), decl: '', impl: '', ops: new Set(['R']), access: 'direct', reason: '新建使用点：请填写 key' };
+  else d = prefillFor(idx, p.member, p.lineFrom, c.key, 'ident', null, null);
   if (opts.op) d.ops = new Set(opts.op);
   if (opts.key) d.key = opts.key;
   p.draft = d;
+  /* 表单的 type/decl/impl 是从哪个资源载入的，以及载入时的值：接受时只有"载入后改过的字段"才写回该资源 */
+  const byKey = idx.keyToIdx.get(d.key.trim()) || [];
+  p.loadedResIdx = c.resIdx != null ? c.resIdx : (c.kind === 'use' || c.kind === 'access' || c.kind === 'ident') && byKey.length ? byKey[0] : null;
+  p.loaded = { types: normalizeTypes([...d.types]), decl: parseLocInput(d.decl) ? parseLocInput(d.decl).text : null, impl: parseLocInput(d.impl) ? parseLocInput(d.impl).text : null };
 }
 function renderPopup() {
   const p = state.popup;
@@ -1706,20 +1811,25 @@ function acceptPopup() {
   if (v.errs.length) { refreshPopupForm(); return; }
   const before = snapshot();
   const key = p.draft.key.trim();
-  let resIdx;
-  if (p.editOf && resList()[p.editOf.resIdx] && resList()[p.editOf.resIdx].key === key && (parseLocInput(p.draft.decl) || null)?.text === (resList()[p.editOf.resIdx].decl ?? '')) {
-    resIdx = p.editOf.resIdx;   // 同一资源：替换该行的使用点
-    removeUse(resList()[resIdx], p.editOf.loc);
-  } else {
-    if (p.editOf && resList()[p.editOf.resIdx]) removeUse(resList()[p.editOf.resIdx], p.editOf.loc);
-    resIdx = ensureResource(key, [...p.draft.types], v.decl, v.impl);
-    const res = resList()[resIdx];
-    res.type = normalizeTypes([...p.draft.types]);
-    res.decl = v.decl ? v.decl.text : null;
-    res.impl = v.impl ? v.impl.text : null;
+  const list = resList();
+  const declText = v.decl ? v.decl.text : null, implText = v.impl ? v.impl.text : null;
+  const types = normalizeTypes([...p.draft.types]);
+  if (p.editOf && list[p.editOf.resIdx]) removeUse(list[p.editOf.resIdx], p.editOf.loc);   // 编辑已有使用点：先移除旧记录
+  let resIdx = locateResource(key, v.decl);
+  if (resIdx == null) {
+    /* 新建资源（字段资源缺父时连同父资源一起创建）：type / decl / impl 全部取自表单 */
+    resIdx = ensureResource(key, types, v.decl, v.impl);
+    Object.assign(list[resIdx], { type: types, decl: declText, impl: implText });
+  } else if (p.loadedResIdx != null && p.loadedResIdx === resIdx && list[resIdx]) {
+    /* 表单是从这个资源载入的：只写回用户改动过的 type / decl / impl */
+    const res = list[resIdx], ld = p.loaded;
+    if (JSON.stringify(types) !== JSON.stringify(ld.types)) res.type = types;
+    if (declText !== ld.decl) res.decl = declText;
+    if (implText !== ld.impl) res.impl = implText;
   }
+  /* 否则：定位到已有资源（key 相同）时只添加使用点，绝不覆盖它的 type / decl / impl */
   const ops = normalizeOps([...p.draft.ops]);
-  for (let n = p.lineFrom; n <= p.lineTo; n++) addUse(resList()[resIdx], locOf(p.member, n), ops, p.draft.access);
+  for (let n = p.lineFrom; n <= p.lineTo; n++) addUse(list[resIdx], locOf(p.member, n), ops, p.draft.access);
   pushUndo(`${p.editOf ? '修改' : '添加'}使用点 ${key}@${p.lineFrom}${p.lineTo > p.lineFrom ? '–' + p.lineTo : ''}`, before);
   state.popup = null;
   popupEl.hidden = true;
@@ -1785,13 +1895,19 @@ function saveCardEdit() {
   const dup = resList().some((x, i) => i !== ce.resIdx && x.key === newKey && (x.decl ?? '') === (v.decl ? v.decl.text : ''));
   if (dup) { toast('资源（key 与声明）重复', 'err'); return; }
   const before = snapshot();
-  if (newKey !== res.key) renameKey(ce.resIdx, newKey);
+  const oldKey = res.key;
+  if (newKey !== oldKey) renameKey(ce.resIdx, newKey);
   res.type = normalizeTypes([...ce.draft.types]);
   res.decl = v.decl ? v.decl.text : null;
   res.impl = v.impl ? v.impl.text : null;
+  /* 选中的资源被改名（或其字段被改名）时，焦点跟着新 key 走 */
+  const fk = state.view.focusKey;
+  if (fk != null) {
+    if (fk === oldKey) state.view.focusKey = newKey;
+    else if (fk.startsWith(oldKey + '.')) state.view.focusKey = newKey + fk.slice(oldKey.length);
+  }
   pushUndo(`编辑资源 ${newKey}`, before);
   state.cardEdit = null;
-  if (state.view.focusKey && !state.index) state.view.focusKey = null;
   rebuild(); renderAll();
 }
 $('#cards').addEventListener('click', e => {
@@ -1804,7 +1920,13 @@ $('#cards').addEventListener('click', e => {
   const use = e.target.closest('[data-use]');
   if (use) { openUseFromChip(use.dataset.use); return; }
   const ml = e.target.closest('[data-member-ln]');
-  if (ml) { const [path, line] = splitLast(ml.dataset.memberLn); switchMember(path); jumpToLine(+line); return; }
+  if (ml) {
+    const [path, line] = splitLast(ml.dataset.memberLn);
+    /* 切换成员是异步的（可能要加载源码）：等它完成后再跳转，否则会按旧成员的索引定位 */
+    const go = () => jumpToLine(+line);
+    if (path !== state.member) switchMember(path).then(go); else go();
+    return;
+  }
   const ln = e.target.closest('[data-ln]');
   if (ln) { jumpToLine(+ln.dataset.ln); return; }
   const ed = e.target.closest('[data-edit]');
@@ -1832,10 +1954,10 @@ $('#cards').addEventListener('click', e => {
   }
 });
 function splitLast(s) { const i = s.lastIndexOf(':'); return [s.slice(0, i), s.slice(i + 1)]; }
-/* 使用点 chip / 待确认条目 → 跳到行并打开弹层（编辑态） */
-function openUseFromChip(ref) {
+/* 使用点 chip / 待确认条目 → 跳到行并打开弹层（编辑态）。跨成员时先等成员切换完成，再读新成员的索引 */
+async function openUseFromChip(ref) {
   const [path, line] = splitLast(ref);
-  if (path !== state.member) switchMember(path);
+  if (path !== state.member) await switchMember(path);
   const n = +line;
   const entries = state.index.usesByLine.get(n) || [];
   const refLoc = locOf(path, n);
@@ -1906,9 +2028,12 @@ function applyJson() {
   if (!j.parse) { validateJsonText(); return false; }
   if (j.errors.length) return false;
   if (!Array.isArray(j.parse.share_list)) { toast('share_list 必须是数组', 'err'); return false; }
-  const before = snapshot();
-  state.data.share_list = clone(j.parse.share_list);
-  pushUndo('编辑 JSON', before);
+  const changed = !sameShareList(j.parse.share_list, state.data.share_list);
+  if (changed) {
+    const before = snapshot();
+    state.data.share_list = clone(j.parse.share_list);
+    pushUndo('编辑 JSON', before);
+  }
   state.json = null;
   state.view.mode = 'code';
   jsonPane.hidden = true;
@@ -1947,6 +2072,7 @@ async function openUnit(path, opts = {}) {
 async function loadUnit(resp, opts = {}) {
   state.unit = {
     unit: resp.unit, members: resp.members || [], dir_unit: !!resp.dir_unit, exists: !!resp.exists,
+    nlines: resp.nlines || {},
     races: resp.races || [], hints: resp.hints || {}, notes: resp.notes || [], errors: resp.errors || [], warnings: resp.warnings || [],
   };
   state.data = clone(resp.data);
@@ -1954,7 +2080,8 @@ async function loadUnit(resp, opts = {}) {
   state.savedShareList = clone(resp.data.share_list);
   state.undo = []; state.redo = [];
   state.popup = null; popupEl.hidden = true; popupEl.innerHTML = '';
-  state.cardEdit = null; state.cardDelete = null; state.serverErrors = [];
+  state.cardEdit = null; state.cardDelete = null;
+  state.serverErrors = (resp.errors || []).slice();   // 打开时服务端已发现的错误：显示并阻止保存，首次编辑后以客户端校验为准
   state.save.dirty = false; state.save.lastError = null;
   Object.assign(state.view, { focusKey: null, activeLine: null, scrollTop: 0, scrollLeft: 0, mode: opts.mode || 'code' });
   state.view.collapsedRoots = new Set();
@@ -2010,36 +2137,48 @@ async function save(mark = [], unmark = [], opts = {}) {
   if (state.index && state.index.clientErrors.length) { toast('有校验错误，修正后才能保存', 'err'); showTab('todo'); return false; }
   if (state.view.mode === 'json' && !applyJson()) { toast('JSON 有错误，请先修正', 'err'); return false; }
   if (!state.save.dirty && !mark.length && !unmark.length && !opts.force) return true;
-  /* §6.6 并发修改检测 */
-  try {
-    const resp = await API.get('/api/unit?path=' + q(state.unit.unit));
-    const same = JSON.stringify(resp.data.share_list) === JSON.stringify(state.loadedShareList);
-    const appeared = resp.exists && !state.unit.exists;
-    if (!same || appeared) {
-      const choice = await showModal(appeared
-        ? { title: '草稿已生成，是否加载草稿？', body: '磁盘上现在已有这个单元的 share_list.json。', buttons: [{ label: '加载草稿', value: 'reload' }, { label: '覆盖保存', value: 'overwrite', kind: 'primary' }, { label: '取消', value: 'cancel' }] }
-        : { title: '文件在磁盘上已被其他进程修改。', body: '要覆盖磁盘上的版本，还是放弃本地修改重新加载？', buttons: [{ label: '覆盖保存', value: 'overwrite', kind: 'primary' }, { label: '重新加载（丢弃本地修改）', value: 'reload' }, { label: '取消', value: 'cancel' }] });
-      if (choice === 'cancel') return false;
-      if (choice === 'reload') { state.save.dirty = false; await loadUnit(resp, {}); toast('已重新加载'); return false; }
-    }
-  } catch (e) { /* 检测失败不阻止保存 */ }
-  state.save.saving = true;
+  /* 从现在起到结束都在"保存中"：顶栏立即给出反馈，第二次 Ctrl+S 不会并发保存 */
+  state.save.saving = true; state.save.phase = 'check';
   renderTopbar();
   try {
-    const resp = await API.put('/api/unit', { unit: state.unit.unit, data: state.data, mark_reviewed: mark, unmark_reviewed: unmark });
-    state.data = resp.data;
-    state.loadedShareList = clone(resp.data.share_list);
-    state.savedShareList = clone(resp.data.share_list);
+    /* §6.6 并发修改检测：请求失败不阻止保存；用户的选择在 try 之外执行，异常不会被当成"继续覆盖" */
+    let resp = null;
+    try { resp = await API.get('/api/unit?path=' + q(state.unit.unit)); } catch (e) { resp = null; }
+    if (resp) {
+      const same = JSON.stringify(resp.data.share_list) === JSON.stringify(state.loadedShareList);
+      const appeared = resp.exists && !state.unit.exists;
+      if (!same || appeared) {
+        let choice = 'cancel';
+        try {
+          choice = await showModal(appeared
+            ? { title: '草稿已生成，是否加载草稿？', body: '磁盘上现在已有这个单元的 share_list.json。', buttons: [{ label: '加载草稿', value: 'reload' }, { label: '覆盖保存', value: 'overwrite', kind: 'primary' }, { label: '取消', value: 'cancel' }] }
+            : { title: '文件在磁盘上已被其他进程修改。', body: '要覆盖磁盘上的版本，还是放弃本地修改重新加载？', buttons: [{ label: '覆盖保存', value: 'overwrite', kind: 'primary' }, { label: '重新加载（丢弃本地修改）', value: 'reload' }, { label: '取消', value: 'cancel' }] });
+        } catch (e) { choice = 'cancel'; }
+        if (choice !== 'overwrite') {
+          if (choice === 'reload') {
+            state.save.dirty = false;
+            try { await loadUnit(resp, {}); toast('已重新加载'); } catch (e) { toast('重新加载失败：' + e.message, 'err'); }
+          }
+          return false;
+        }
+      }
+    }
+    state.save.phase = 'put';
+    renderTopbar();
+    const put = await API.put('/api/unit', { unit: state.unit.unit, data: state.data, mark_reviewed: mark, unmark_reviewed: unmark });
+    state.data = put.data;
+    state.loadedShareList = clone(put.data.share_list);
+    state.savedShareList = clone(put.data.share_list);
     state.save.dirty = false; state.save.lastError = null; state.serverErrors = [];
     state.unit.exists = true;
-    state.unit.warnings = [];   // 服务端会在下次打开时重算
-    state.job = resp.job;
+    state.job = put.job;
     startJobPolling();
     if (state.view.mode === 'json') setMode('code');
     rebuild(); renderAll();
     updateUnitSummary();
     toast('已保存，已加入提交队列', 'ok');
     setTimeout(() => refreshUnits(true), 500);
+    refreshServerChecks();   // 服务端独有的警告（变量清单等）按新文件重算，不等重新打开
     return true;
   } catch (e) {
     if (e.status === 400 && e.payload && Array.isArray(e.payload.errors)) {
@@ -2052,9 +2191,21 @@ async function save(mark = [], unmark = [], opts = {}) {
     }
     return false;
   } finally {
-    state.save.saving = false;
+    state.save.saving = false; state.save.phase = null;
     renderTopbar();
   }
+}
+/* 保存后向服务端重新取校验结果（check_file 含客户端算不了的变量清单警告） */
+async function refreshServerChecks() {
+  const unit = state.unit && state.unit.unit;
+  try {
+    const resp = await API.get('/api/unit?path=' + q(unit));
+    if (!state.unit || state.unit.unit !== unit) return;
+    state.unit.warnings = resp.warnings || [];
+    state.unit.errors = resp.errors || [];
+    state.unit.nlines = resp.nlines || state.unit.nlines;
+    if (!state.save.dirty && !state.save.saving) { state.serverErrors = resp.errors || []; rebuild(); renderAll(); }
+  } catch (e) { /* 静默：下次打开时重算 */ }
 }
 function updateUnitSummary() {
   const u = currentUnitSummary();
@@ -2121,7 +2272,12 @@ function nextUnreviewedTargets() {
 }
 async function nextUnreviewed() {
   const t = nextUnreviewedTargets()[0];
-  if (!t) { toast(state.units.every(u => u.reviewed) ? '全部文件都已审阅' : '没有未审阅的文件了'); return; }
+  if (!t) {
+    const scope = state.list.suite;
+    if (scope) toast(`「${scope}」套件中没有未审阅的文件了（可清除范围后再找）`);
+    else toast(state.units.every(u => u.reviewed) ? '全部文件都已审阅' : '没有未审阅的文件了');
+    return;
+  }
   await openUnit(t.json);
 }
 /* 上一个 / 下一个文件：列表顺序，受筛选与搜索影响 */
@@ -2155,11 +2311,15 @@ function showModal({ title, body, buttons }) {
     const mask = $('#modal'), box = $('.modal', mask);
     box.innerHTML = `<h3>${esc(title)}</h3>${body ? `<p>${esc(body)}</p>` : ''}<div class="btns">${buttons.map((b, i) => `<button class="btn ${b.kind || ''}" data-i="${i}">${esc(b.label)}</button>`).join('')}</div>`;
     mask.hidden = false; state.modalOpen = true;
-    const finish = v => { mask.hidden = true; state.modalOpen = false; box.innerHTML = ''; document.removeEventListener('keydown', onKey, true); resolve(v); };
-    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); finish('cancel'); } if (e.key === 'Enter') { e.stopPropagation(); const p = buttons.find(b => b.kind === 'primary'); finish(p ? p.value : 'cancel'); } };
-    document.addEventListener('keydown', onKey, true);
-    box.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) finish(buttons[+b.dataset.i].value); });
-    mask.addEventListener('click', e => { if (e.target === mask) finish('cancel'); });
+    const ac = new AbortController();   // 关闭时一次性移除全部监听
+    const finish = v => { mask.hidden = true; state.modalOpen = false; box.innerHTML = ''; ac.abort(); resolve(v); };
+    const onKey = e => {
+      if (e.key === 'Escape') { e.stopPropagation(); finish('cancel'); }
+      else if (e.key === 'Enter') { e.stopPropagation(); const p = buttons.find(b => b.kind === 'primary'); finish(p ? p.value : 'cancel'); }
+    };
+    document.addEventListener('keydown', onKey, { capture: true, signal: ac.signal });
+    box.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) finish(buttons[+b.dataset.i].value); }, { signal: ac.signal });
+    mask.addEventListener('click', e => { if (e.target === mask) finish('cancel'); }, { signal: ac.signal });
     const first = box.querySelector('.btn.primary') || box.querySelector('.btn');
     if (first) first.focus();
   });
@@ -2266,7 +2426,8 @@ function bindEvents() {
     const row = e.target.closest('.row');
     if (row) openUnit(row.dataset.json);
   });
-  $('#suites').addEventListener('click', e => { const seg = e.target.closest('.seg'); if (seg) { state.list.suite = seg.dataset.suite; locateSuite(seg.dataset.suite); } });
+  $('#suites').addEventListener('click', e => { const seg = e.target.closest('.seg'); if (seg) setSuiteScope(seg.dataset.suite); });
+  $('#scopeClear').addEventListener('click', () => { state.list.suite = null; renderScope(); renderFileList(); });
   /* ---- 顶栏 ---- */
   $('#btnUndo').addEventListener('click', undo);
   $('#btnRedo').addEventListener('click', redo);
@@ -2297,7 +2458,7 @@ function bindEvents() {
   document.addEventListener('click', e => { if (!e.target.closest('.menu-anchor')) closeMenus(); });
   $('#pills').addEventListener('click', e => { const b = e.target.closest('[data-retry]'); if (b) retryJob(+b.dataset.retry); });
   /* ---- 代码区头部 ---- */
-  $('#crumbs').addEventListener('click', e => { const s = e.target.closest('.suite'); if (s) { state.list.suite = s.dataset.suite; locateSuite(s.dataset.suite); } });
+  $('#crumbs').addEventListener('click', e => { const s = e.target.closest('.suite'); if (s) setSuiteScope(s.dataset.suite); });
   $('#members').addEventListener('click', e => { const b = e.target.closest('[data-member]'); if (b) switchMember(b.dataset.member); });
   $('#levels').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -2352,11 +2513,12 @@ function bindEvents() {
   const onSelection = e => {
     if (state.view.mode !== 'code' || e.pointerType === 'touch') return;
     const sel = window.getSelection();
-    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    if (!sel || sel.isCollapsed || !sel.rangeCount || !sel.anchorNode || !sel.focusNode) return;
     const range = sel.getRangeAt(0);
-    const a = range.anchorNode && (range.anchorNode.nodeType === 1 ? range.anchorNode : range.anchorNode.parentElement);
-    const f = range.focusNode && (range.focusNode.nodeType === 1 ? range.focusNode : range.focusNode.parentElement);
-    if (!a || !f || !a.closest('.line') || !f.closest('.line') || a.closest('.code-scroll') !== codeScroll) return;
+    /* anchorNode / focusNode 是 Selection 的属性（Range 上是 startContainer / endContainer） */
+    const node = n => (n.nodeType === 1 ? n : n.parentElement);
+    const a = node(sel.anchorNode), f = node(sel.focusNode);
+    if (!a || !f || !a.closest('.line') || !f.closest('.line') || a.closest('.code-scroll') !== codeScroll || f.closest('.code-scroll') !== codeScroll) return;
     const text = sel.toString();
     if (!/[A-Za-z0-9_]/.test(text)) return;      // 只划选空白或标点：不打开
     const lines = selectionLines(range);
@@ -2371,7 +2533,14 @@ function bindEvents() {
     const ln = e.target.closest('[data-ln]');
     if (ln) { const go = () => jumpToLine(+ln.dataset.ln); if (ln.dataset.member && ln.dataset.member !== state.member) switchMember(ln.dataset.member).then(go); else go(); return; }
     const add = e.target.closest('[data-race-add]');
-    if (add) { const race = state.unit.races[+add.dataset.raceAdd]; const line = race[add.dataset.side][0]; openPopup({ line, key: race.key, why: 'race GT 的候选行' }); return; }
+    if (add) {
+      const race = state.unit.races[+add.dataset.raceAdd];
+      const line = race[add.dataset.side][0];
+      /* 已有与标签匹配的资源（按 validate._label_matches）时用它的 key，否则用标签 key */
+      const target = resourcesForLabel(state.index, race.key)[0];
+      openPopup({ line, key: target != null ? state.index.key[target] : race.key, why: 'race GT 的候选行' });
+      return;
+    }
     const cre = e.target.closest('[data-race-create]');
     if (cre) { const race = state.unit.races[+cre.dataset.raceCreate]; const line = race.A[0] || race.B[0]; openPopup({ line, key: race.key, why: 'race GT 引用的资源不存在' }); }
   });
@@ -2407,22 +2576,29 @@ function bindEvents() {
 function splitAll(s) { const parts = s.split(':'); return [parts[0], parts[1], parts.slice(2).join(':')]; }
 /* §5.12 快捷键总表 */
 function onKeydown(e) {
+  const mod = e.ctrlKey || e.metaKey;
+  const k = e.key.toLowerCase();
+  /* Ctrl+S：任何位置（含弹层、模态框、输入框）都拦截浏览器的「另存为」；模态框打开时只拦截不执行 */
+  if (mod && k === 's') { e.preventDefault(); if (!state.modalOpen) save(); return; }
+  /* Alt+J：JSON 模式下焦点在 textarea 里，所以要在 isTyping 之前处理（其他输入框内仍忽略） */
+  if (e.altKey && k === 'j') {
+    if (isTyping(e) && e.target !== jsonText) return;
+    e.preventDefault();
+    if (!state.modalOpen && !state.popup) setMode(state.view.mode === 'code' ? 'json' : 'code');
+    return;
+  }
   if (state.modalOpen) return;                       // 模态框自己处理 Enter / Esc
   if (state.popup) {
     if (e.key === 'Escape') { e.preventDefault(); closePopup(); return; }
     if (e.key === 'Enter' && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); acceptPopup(); return; }
     return;                                           // 其余按键（含 Tab）交给弹层
   }
-  const mod = e.ctrlKey || e.metaKey;
-  const k = e.key.toLowerCase();
-  if (mod && k === 's') { e.preventDefault(); save(); return; }                  // 任何位置都拦截
   if (mod && e.key === 'Enter' && e.target === jsonText) { e.preventDefault(); applyJson(); return; }
   if (isTyping(e)) return;
   if (mod && k === 'm') { e.preventDefault(); markReviewed(); return; }
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { e.preventDefault(); redo(); return; }
   if (mod && k === 'g') { e.preventDefault(); $('#jump').focus(); $('#jump').select(); return; }
-  if (e.altKey && k === 'j') { e.preventDefault(); setMode(state.view.mode === 'code' ? 'json' : 'code'); return; }
   if (mod || e.altKey) return;
   if (state.cardEdit && e.key === 'Escape') { cancelCardEdit(); return; }
   switch (e.key) {
@@ -2459,7 +2635,42 @@ async function boot() {
   if (hash.get('tab')) showTab(hash.get('tab'));
   if (hash.get('demo') === 'json') setMode('json');
   if (hash.get('demo') === 'popup' && hash.get('line')) openPopup({ line: +hash.get('line'), selText: hash.get('sel') || '' });
+  if (hash.get('demo') === 'select' && hash.get('line')) demoSelect(+hash.get('line'), +(hash.get('to') || hash.get('line')));
+  if (hash.get('demo') === 'accept' && hash.get('line')) demoAccept(+hash.get('line'));
   if (hash.get('focus') && state.index) { state.view.focusKey = hash.get('focus'); applyFocusClasses(); renderCards(); renderCodeHeader(); }
+  if (hash.get('suite') && suitesOf().has(hash.get('suite'))) setSuiteScope(hash.get('suite'));   // 启动时限定「下一个未审阅」的套件范围
+  if (hash.get('debug') && !/DEBUG/.test(document.title)) document.title = 'DEBUG ' + JSON.stringify(state.popup ? { popup: [state.popup.lineFrom, state.popup.lineTo], cands: state.popup.candidates.map(c => c.kind + ':' + c.key) } : { popup: null });
   setInterval(() => refreshUnits(true), 60000);
+}
+/* 测试钩子（#demo=select&line=A&to=B）：用真实布局在 A–B 行之间构造一个选区并派发 mouseup，
+   验证划选 → 弹层（§5.1）的完整路径：Selection 的 anchor/focus、getClientRects 几何反查行号、候选生成 */
+function demoSelect(from, to) {
+  const sel = window.getSelection();
+  const a = lineEls.get(from), b = lineEls.get(to);
+  const info = { rendered: lineEls.size, hasA: !!a, hasB: !!b };
+  try {
+    if (!a || !b) { document.title = 'DEBUG ' + JSON.stringify(info); return; }
+    const range = document.createRange();
+    const ca = a.querySelector('.code'), cb = b.querySelector('.code');
+    range.setStart(ca, 0);
+    range.setEnd(cb, cb.childNodes.length);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    const sr = codeScroll.getBoundingClientRect();
+    Object.assign(info, { ranges: sel.rangeCount, collapsed: sel.isCollapsed, text: sel.toString().slice(0, 40), rects: range.getClientRects().length, srTop: sr.top, srBottom: sr.bottom, firstRect: (() => { const r = range.getClientRects()[0]; return r && [r.top, r.bottom]; })(), scrollable: codeScroll.scrollHeight > codeScroll.clientHeight });
+    codeScroll.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, clientX: 400, clientY: 300 }));
+    info.popup = state.popup ? [state.popup.lineFrom, state.popup.lineTo] : null;
+  } catch (e) { info.err = String(e && e.stack || e); }
+  document.title = 'DEBUG ' + JSON.stringify(info);
+}
+/* 测试钩子（#demo=accept&line=N）：先滚动，再在第 N 行打开弹层并接受（只改内存，不保存），
+   把接受前后的 scrollTop 写进 document.title，用于验证编辑后代码区不会跳回顶部 */
+function demoAccept(n) {
+  codeScroll.scrollTop = Math.max(0, (n - 8) * ROW_H);
+  updateWindow();
+  const before = codeScroll.scrollTop, sl = codeScroll.scrollLeft;
+  openPopup({ line: n });
+  acceptPopup();
+  document.title = `DEBUG accept scrollTop before ${before} after ${codeScroll.scrollTop} scrollLeft ${sl}/${codeScroll.scrollLeft} undo ${state.undo.length}`;
 }
 boot();
