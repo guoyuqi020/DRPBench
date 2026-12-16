@@ -199,6 +199,7 @@ def main(argv: list[str] | None = None) -> int:
         targets += [os.path.join(units.REPO_ROOT, u["json"]) for u in units.all_units()]
     fragments = sorted({os.path.abspath(f) for f in args.fragment})
     targets = sorted({os.path.abspath(t) for t in targets})
+    n_err = n_warn = n_files = 0
     for frag in fragments:
         # a fragment covers the directory unit, so validate it with that unit's members
         errors, warnings, info = check_fragment(frag)
@@ -213,7 +214,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  warning {w}")
     targets = [t for t in targets if t not in fragments]
     gt = RaceGT(os.path.join(WORK, "race_gt.json")) if os.path.exists(os.path.join(WORK, "race_gt.json")) else RaceGT()
-    n_err = n_warn = n_files = 0
     report = []
     for t in targets:
         if not os.path.exists(t):
