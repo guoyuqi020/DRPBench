@@ -1,0 +1,98 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "m1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:43", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:105", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:65", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:70", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:106", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "m3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:84", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:89", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:107", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "s",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:57", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:70", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:76", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:89", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:95", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:108", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:114", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "t",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:65", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:66", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:84", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:85", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:109", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:114", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:51", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:54", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:73", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:92", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:110", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:114", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "b",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:73", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:92", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:111", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:114", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-ticket-3.wvr.c:123", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
