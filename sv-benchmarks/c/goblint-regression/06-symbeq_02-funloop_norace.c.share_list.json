@@ -1,0 +1,40 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "cache.refs",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:18", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "cache.refs_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:11",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:17", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:19", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:31", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "cache",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:17", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:18", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:19", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:25", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_02-funloop_norace.c:37", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "g",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:21", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:23", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:25", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:35", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:37", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "A",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:34", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "B",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:24", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/13-privatized_44-traces-mine2_true.c:36", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

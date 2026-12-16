@@ -1,0 +1,38 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "glob",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:13",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:13",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:38", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:14",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:14",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:27", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "bad",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:18", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:20", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:35", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
