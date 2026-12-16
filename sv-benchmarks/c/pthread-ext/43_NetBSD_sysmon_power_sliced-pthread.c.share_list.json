@@ -1,0 +1,61 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "MTX",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:50", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:54", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:58", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:63", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:69", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:70", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:75", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:76", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:82", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:89", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:92", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:98", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:99", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:104", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:105", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:110", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:111", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:116", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:117", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:124", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:126", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:128", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:129", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:130", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "COND",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:20",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:20",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:61", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:88", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:90", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "CONDVAR",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:62", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/43_NetBSD_sysmon_power_sliced-pthread.c:89", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
