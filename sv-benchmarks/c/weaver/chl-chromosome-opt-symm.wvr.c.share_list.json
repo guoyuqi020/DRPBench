@@ -1,0 +1,72 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "scoreA",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:81", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:104", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "scoreB",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:82", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:104", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "isNullA",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:49", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:83", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "isNullB",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:50", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:65", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:84", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "res1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:53", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:92", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "res2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:69", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/chl-chromosome-opt-symm.wvr.c:92", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
