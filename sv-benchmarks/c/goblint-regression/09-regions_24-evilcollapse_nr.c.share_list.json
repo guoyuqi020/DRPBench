@@ -1,0 +1,130 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "c.slot.next",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:28",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:35", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:41", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:47", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:48", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:49", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:50", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:51", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:58", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:66", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:79", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:83", "op": ["R", "W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:84", "op": ["R"], "type": "indirect", "level": 3}
+      ]
+    },
+    {
+      "key": "c.slot.next.next",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:35", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:49", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:84", "op": ["R"], "type": "indirect", "level": 4}
+      ]
+    },
+    {
+      "key": "c.slot.next.prev",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:36", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:48", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:50", "op": ["W"], "type": "indirect", "level": 4}
+      ]
+    },
+    {
+      "key": "c.slot.prev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:28",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:36", "op": ["W"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:48", "op": ["W"], "type": "indirect", "level": 3}
+      ]
+    },
+    {
+      "key": "c.slot.next.datum",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:41", "op": ["W"], "type": "indirect", "level": 4},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:83", "op": ["R", "W"], "type": "indirect", "level": 4}
+      ]
+    },
+    {
+      "key": "c.slot",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:32",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:35", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:36", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:41", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:47", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:48", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:49", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:50", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:51", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:58", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:66", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:79", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:82", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:83", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:84", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:99", "op": ["A"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:101", "op": ["A"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "c.slots_mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:32",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:78", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:88", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:100", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "c",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:32",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:32",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:35", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:36", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:41", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:47", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:48", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:49", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:50", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:51", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:58", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:66", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:78", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:79", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:82", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:83", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:84", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:88", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:99", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:100", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_24-evilcollapse_nr.c:101", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
