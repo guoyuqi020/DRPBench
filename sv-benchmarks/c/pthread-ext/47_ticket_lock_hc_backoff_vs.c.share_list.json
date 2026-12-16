@@ -1,0 +1,36 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "s",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:21",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:21",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:57", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "t",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:22",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:22",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:26", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:27", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:28", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "c",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:50",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:50",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/47_ticket_lock_hc_backoff_vs.c:56", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

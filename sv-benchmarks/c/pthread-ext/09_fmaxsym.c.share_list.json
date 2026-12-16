@@ -1,0 +1,39 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:22", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:23", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:28", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:29", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "max",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:18",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:18",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:44", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:45", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:50", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "storage",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:32",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:32",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/09_fmaxsym.c:68", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
