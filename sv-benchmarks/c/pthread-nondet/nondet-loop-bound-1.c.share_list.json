@@ -1,0 +1,30 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:15",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:15",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:24", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:25", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:31", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "n",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:32", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:33", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-loop-bound-1.c:35", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

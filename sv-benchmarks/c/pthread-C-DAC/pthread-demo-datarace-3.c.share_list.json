@@ -1,0 +1,27 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "myglobal",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:33",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:33",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:49", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:75", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:84", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:85", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mymutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:34",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-C-DAC/pthread-demo-datarace-3.c:34",
+      "use": [
+      ]
+    }
+  ]
+}

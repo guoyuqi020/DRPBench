@@ -1,0 +1,26 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "a",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:16",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:16",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:21", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:39", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:17",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:17",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:20", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-nondet/nondet-array-1.c:22", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
