@@ -1,0 +1,131 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "queue.amount",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:41", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:69", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:87", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "queue.element",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:68", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:86", "op": ["R"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "queue.head",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:39", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:46", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:86", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:88", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:90", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:93", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "queue.tail",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:40", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:46", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:68", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:70", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:72", "op": ["W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:76", "op": ["R", "W"], "type": "indirect", "level": 2}
+      ]
+    },
+    {
+      "key": "m",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:31",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:31",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:102", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:114", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:123", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:136", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:154", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "stored_elements",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:33",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:33",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:109", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:129", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "dequeue_flag",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:34",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:112", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:124", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:133", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:146", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "enqueue_flag",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:34",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:103", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:111", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:134", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:145", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "queue",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:35",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:39", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:40", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:41", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:46", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:68", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:69", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:70", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:72", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:76", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:86", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:87", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:88", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:90", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:93", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:108", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:128", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:129", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:148", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:150", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:156", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/queue_ok.c:157", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
