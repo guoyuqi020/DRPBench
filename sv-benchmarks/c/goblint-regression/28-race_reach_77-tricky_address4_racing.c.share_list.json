@@ -15,7 +15,7 @@
     {
       "key": "a.datum",
       "type": ["global"],
-      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:44",
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:43",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:46",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:54", "op": ["R", "W"], "type": "direct", "level": 2},
@@ -25,7 +25,7 @@
     {
       "key": "a.mutex",
       "type": ["global"],
-      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:45",
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:43",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:46",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_77-tricky_address4_racing.c:52", "op": ["R", "W"], "type": "indirect", "level": 2},
