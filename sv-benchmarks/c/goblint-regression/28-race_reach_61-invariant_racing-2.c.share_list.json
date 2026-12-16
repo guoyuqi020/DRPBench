@@ -1,0 +1,42 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "__global_lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:27",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:52", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:59", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:61", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:48", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:52", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:59", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:61", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:44",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:47", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:49", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:51", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:60", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_61-invariant_racing-2.c:62", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
