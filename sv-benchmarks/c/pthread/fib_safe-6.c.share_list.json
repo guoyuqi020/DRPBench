@@ -1,0 +1,89 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "i",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:68", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:80", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "j",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:19",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:19",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:30", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:43", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:71", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:80", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "p",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:28", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "q",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:24",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:24",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:41", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "cur",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:51",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:51",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:56", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:57", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "next",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:51",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:51",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:55", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:57", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "prev",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:51",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:51",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:55", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:56", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:59", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:52",
+      "impl": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:52",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread/fib_safe-6.c:54", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
