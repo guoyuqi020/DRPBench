@@ -166,7 +166,11 @@ def _label_matches(resource_key: str, label_key: str, roots: set) -> bool:
     parts = label_key.split(".")
     if resource_key.split(".")[-len(parts):] == parts:
         return True
-    return parts[0] not in roots and resource_key.split(".")[1:] == parts[1:]
+    if parts[0] in roots:
+        return False
+    tail = ".".join(parts[1:])
+    field_path = resource_key.split(".")[1:]
+    return field_path == parts[1:] or (bool(tail) and resource_key.endswith("." + tail))
 
 
 def _has_use(index: dict, key: str, member: str, line: int) -> bool:

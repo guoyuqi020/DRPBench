@@ -1032,6 +1032,11 @@ class Analysis:
 
     # -------------------------------------------------------------- output
 
+    def _is_handle_field(self, fd_hash) -> bool:
+        """True for a struct field that holds a pthread_t (fields declared in headers are not visited)."""
+        fd = self.cursors.get(fd_hash) if fd_hash is not None else None
+        return fd is not None and fd.kind == CK.FIELD_DECL and bool(HANDLE_RE.match(fd.type.spelling))
+
     def share_list(self) -> list[dict]:
         """Draft resources with location tuples; the caller converts them to schema format.
 
@@ -1099,8 +1104,7 @@ class Analysis:
                 continue
             owner = self.vars[vid]
             fields = list(fields)
-            if any(fd is not None and self.cursors[fd].kind == CK.FIELD_DECL and HANDLE_RE.match(self.cursors[fd].type.spelling)
-                   for _name, fd in fields):
+            if any(self._is_handle_field(fd) for _name, fd in fields):
                 continue
             for depth in range(len(fields) + 1):
                 res = ensure(owner, fields, depth)
