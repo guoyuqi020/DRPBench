@@ -1,0 +1,69 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "f",
+      "type": ["global", "heap"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:64", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:77", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:99", "op": ["W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "size",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:50", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:60", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:75", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:76", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:77", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:50", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:51", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:87", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:60", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:61", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:63", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:64", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:87", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "n",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:43",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:43",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:49", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:59", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:74", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/unroll-2.wvr.c:79", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

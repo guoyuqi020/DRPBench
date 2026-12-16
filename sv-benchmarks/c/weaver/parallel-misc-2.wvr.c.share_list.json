@@ -1,0 +1,78 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "N",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:86", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:42", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:54", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:84", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:91", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "i2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:73", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:85", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:91", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "pos",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:38",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:45", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:50", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:64", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:69", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:83", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:91", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:98", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "d1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:43", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:53", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:87", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "d2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:39",
+      "impl": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:39",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:72", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/parallel-misc-2.wvr.c:88", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
