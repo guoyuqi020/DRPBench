@@ -1,0 +1,566 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "__unbuffered_p0_EAX$r_buff1_thd3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:102",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:102",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff1_thd4",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:105",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:105",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$read_delayed",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:108",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:108",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:229", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:387", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$read_delayed_var",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:111",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:111",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:230", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:387", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$w_buff0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:114",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:114",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$w_buff0_used",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:117",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:117",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$w_buff1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:120",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:120",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$w_buff1_used",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:123",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:123",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p2_EAX",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:126",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:129",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:266", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:390", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "main$tmp_guard0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:132",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:132",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:338", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:340", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "main$tmp_guard1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:135",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:135",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:390", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:400", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "x",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:138",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:141",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:236", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:251", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:266", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:390", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:144",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:147",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:220", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:230", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:231", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:232", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:269", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:289", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:360", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:387", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:390", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:393", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$flush_delayed",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:150",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:150",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:219", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:232", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:233", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:357", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:393", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:396", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$mem_tmp",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:153",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:153",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:220", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:232", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:360", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:393", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff0_thd0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:156",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:156",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:343", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:344", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:345", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:346", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:366", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:369", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:372", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:375", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:378", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:381", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff0_thd1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:159",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:159",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:223", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:224", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:226", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:227", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:228", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff0_thd2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:162",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:162",
+      "use": [
+      ]
+    },
+    {
+      "key": "y$r_buff0_thd3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:165",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:165",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:273", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:274", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:275", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:276", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff0_thd4",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:168",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:168",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:293", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:294", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:295", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:296", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff1_thd0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:171",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:171",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:344", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:346", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:366", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:369", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:372", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:375", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:378", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:381", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff1_thd1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:174",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:174",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:223", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:224", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:226", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:227", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:228", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff1_thd2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:177",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:177",
+      "use": [
+      ]
+    },
+    {
+      "key": "y$r_buff1_thd3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:180",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:180",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:274", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:276", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$r_buff1_thd4",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:183",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:183",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:294", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:296", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$read_delayed",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:186",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:186",
+      "use": [
+      ]
+    },
+    {
+      "key": "y$read_delayed_var",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:189",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:189",
+      "use": [
+      ]
+    },
+    {
+      "key": "y$w_buff0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:192",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:192",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:223", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:366", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$w_buff0_used",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:195",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:195",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:223", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:224", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:226", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:227", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:228", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:273", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:274", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:275", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:276", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:293", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:294", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:295", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:296", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:343", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:344", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:345", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:346", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:366", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:369", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:372", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:375", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:378", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:381", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$w_buff1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:198",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:198",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:224", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:369", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "y$w_buff1_used",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:201",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:201",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:223", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:224", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:226", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:227", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:228", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:272", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:274", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:276", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:292", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:294", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:296", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:342", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:344", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:346", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:363", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:366", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:369", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:372", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:375", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:378", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:381", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "weak$$choice0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:204",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:204",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:217", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:226", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:228", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:351", "op": ["W"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "weak$$choice1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:207",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:207",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:221", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:222", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:384", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:387", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "weak$$choice2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:210",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:210",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:218", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:219", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:223", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:224", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:225", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:226", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:227", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:228", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:354", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:357", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:366", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:369", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:372", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:375", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:378", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:381", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "__unbuffered_cnt",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:60",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:63",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:241", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:256", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:279", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:299", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:338", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:66",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:69",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:231", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:387", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:390", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$flush_delayed",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:72",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:72",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$mem_tmp",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:75",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:75",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff0_thd0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:78",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:78",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff0_thd1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:81",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:81",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff0_thd2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:84",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:84",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff0_thd3",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:87",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:87",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff0_thd4",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:90",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:90",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff1_thd0",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:93",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:93",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff1_thd1",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:96",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:96",
+      "use": [
+      ]
+    },
+    {
+      "key": "__unbuffered_p0_EAX$r_buff1_thd2",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:99",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-wmm/safe016_power.oepc.c:99",
+      "use": [
+      ]
+    }
+  ]
+}
