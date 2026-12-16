@@ -1,0 +1,50 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "count",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:12",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:12",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:38", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:65", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:69", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutexa",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:41",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:41",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:21", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:22", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:27", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:28", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:45", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:48", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:64", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:66", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "mutexb",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:42",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:42",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:21", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:22", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:27", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:28", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:53", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:56", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:68", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/34_double_lock_p2_vs.c:70", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "value",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:33",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:33",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:23", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:25", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:41", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:49", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:58", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:69", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:77", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:86", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "inc_flag",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:36",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:36",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:25", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:58", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:69", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "dec_flag",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:37",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:37",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:25", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:41", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/04_incdec_cas.c:86", "op": ["A"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}

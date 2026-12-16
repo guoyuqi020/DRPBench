@@ -1,0 +1,46 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "MTX",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:34",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:34",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:40", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:41", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:46", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:47", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:51", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:57", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:61", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:71", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:85", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "COND",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:35",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:35",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:53", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:63", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:64", "op": ["R"], "type": "direct", "level": 1}
+      ]
+    },
+    {
+      "key": "buf",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:36",
+      "impl": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:36",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:65", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:72", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-ext/41_FreeBSD_abd_kbd_sliced.c:86", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
