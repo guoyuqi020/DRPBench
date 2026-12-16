@@ -61,14 +61,20 @@ def check_file(json_path: str, gt: RaceGT | None = None) -> tuple[list[str], lis
         if isinstance(res, dict) and isinstance(res.get("key"), str):
             index.setdefault(res["key"], []).append(res)
     local_names: set[str] = set()  # locals and parameters declared anywhere in the unit (name collisions)
+    known: set[str] = set()  # names the analyser found, including those produced by macro expansion
     for m in members:
         packet = os.path.join(WORK, "packets", m + ".json")
         if os.path.exists(packet):
             inv = _load_inventory(packet)
             local_names |= {v["name"] for v in inv if v.get("kind") in ("local", "param")}
+            known |= {v["name"] for v in inv}
+    unit_text = schema.code_only("\n".join("\n".join(lines) for lines in sources.values()))
     for res in data.get("share_list", []):
         if not isinstance(res, dict) or not isinstance(res.get("key"), str):
             continue
+        root = res["key"].split(".")[0]
+        if root not in known and not re.search(r"(?<![\w$])" + re.escape(root) + r"(?![\w$])", unit_text):
+            warnings.append(f"{res['key']}: no such name in this unit (the resource does not exist in the source)")
         pat = schema.direct_pattern(res["key"])
         for u in res.get("use", []):
             if not isinstance(u, dict) or not isinstance(u.get("line"), str) or not _valid_loc(u["line"]):

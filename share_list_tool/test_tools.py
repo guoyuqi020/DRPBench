@@ -290,3 +290,19 @@ def test_analyzer_follows_pointers_kept_in_fields_and_pointer_arrays(tmp_path):
     assert _uses(res["slots"]) == {init + 1: ("W", "direct"), work + 1: ("RW", "direct")}
     assert _uses(res["slots.next"]) == {work + 1: ("W", "direct")}
     assert res["q.head"]["decl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct box {" in l)
+
+
+def test_validator_flags_a_resource_that_does_not_exist(monkeypatch):
+    validate = importlib.import_module("validate")
+    path = os.path.join(units.REPO_ROOT, MEMBER + ".share_list.json")
+    if not os.path.exists(path):
+        pytest.skip("draft not generated")
+    real = schema.load_json(path)
+    fake = schema.new_data()
+    fake["share_list"] = list(real["share_list"]) + [
+        schema.new_resource("no_such_variable_anywhere", ["global"], _loc(19), _loc(19))
+    ]
+    monkeypatch.setattr(validate.schema, "load_json", lambda _p: fake)
+    _errors, warnings, _info = validate.check_file(path, None)
+    assert any("no such name in this unit" in w and "no_such_variable_anywhere" in w for w in warnings)
+    assert not any("no such name" in w and " no_such" not in w and "no_such_variable" not in w for w in warnings)
