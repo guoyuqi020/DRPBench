@@ -1,0 +1,55 @@
+{
+  "reviewed": false,
+  "reviewed_at": null,
+  "share_list": [
+    {
+      "key": "__global_lock",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:27",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:27",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:54", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:68", "op": ["R", "W"], "type": "indirect", "level": 1}
+      ]
+    },
+    {
+      "key": "a.datum",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:44",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:46",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:54", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:68", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "a.mutex",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:45",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:46",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:52", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:55", "op": ["R", "W"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:61", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:67", "op": ["R", "W"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:69", "op": ["R", "W"], "type": "direct", "level": 2}
+      ]
+    },
+    {
+      "key": "a",
+      "type": ["global"],
+      "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:46",
+      "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:46",
+      "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:51", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:52", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:54", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:55", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:61", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:67", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:68", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_76-tricky_address3_racefree.c:69", "op": ["R", "W"], "type": "direct", "level": 1}
+      ]
+    }
+  ]
+}
