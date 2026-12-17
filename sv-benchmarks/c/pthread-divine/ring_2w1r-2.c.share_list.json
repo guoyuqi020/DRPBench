@@ -35,7 +35,7 @@
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:27", "op": ["R"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:28", "op": ["R", "W"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:38", "op": ["R"], "type": "indirect", "level": 2},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:42", "op": ["W"], "type": "indirect", "level": 2}
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:42", "op": ["R", "W"], "type": "indirect", "level": 2}
       ]
     },
     {
@@ -50,7 +50,9 @@
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:32", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:33", "op": ["R", "W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:38", "op": ["R"], "type": "indirect", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:42", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:42", "op": ["R", "W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:62", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:72", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:94", "op": ["A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:95", "op": ["A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/ring_2w1r-2.c:96", "op": ["A"], "type": "direct", "level": 1},
