@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T16:14:29+08:00",
+  "confirmed": ["A:i@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:17", "A:i@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:28"],
   "share_list": [
     {
       "key": "mutex1",
@@ -28,6 +29,7 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:26",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:26",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:17", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:19", "op": ["R", "W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:28", "op": ["A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_46a-escape_nr.c:30", "op": ["R", "W"], "type": "direct", "level": 1}
