@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from hashlib import sha1
 
 from units import PATH_PREFIX, REPO_ROOT
 
@@ -20,7 +21,7 @@ OPS = ("R", "W", "A")
 USE_TYPES = ("direct", "indirect")
 RESOURCE_KEYS = ("key", "type", "decl", "impl", "use")
 USE_KEYS = ("line", "op", "type", "level")
-TOP_KEYS = ("reviewed", "reviewed_at", "share_list", "reviewed_members")
+TOP_KEYS = ("reviewed", "reviewed_at", "share_list", "reviewed_members", "confirmed")
 _LOC_RE = re.compile(r"^DRPBench/(.+):(\d+)$")
 # C identifiers as GCC accepts them ($ is allowed), joined with '.' for expanded struct fields
 _KEY_RE = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*$")
@@ -116,6 +117,17 @@ def new_data(dir_unit: bool = False) -> dict:
     return data
 
 
+def todo_id(kind: str, text: str) -> str:
+    """Stable id of a to-confirm item (a validation warning or an analysis note)."""
+    return f"{kind}:" + sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+def confirmed_of(data: dict) -> set:
+    """Ids of to-confirm items the reviewer has confirmed (stored in the file)."""
+    c = data.get("confirmed")
+    return set(c) if isinstance(c, list) else set()
+
+
 def new_resource(key: str, types, decl: str | None, impl: str | None) -> dict:
     return {"key": key, "type": normalize_types(types), "decl": decl, "impl": impl, "use": []}
 
@@ -174,6 +186,12 @@ def validate(data, members: dict[str, int]) -> list[str]:
     ra = data.get("reviewed_at")
     if ra is not None and not (isinstance(ra, str) and _TIME_RE.match(ra)):
         errs.append("reviewed_at must be null or an ISO 8601 timestamp")
+    conf = data.get("confirmed")
+    if conf is not None:
+        if not isinstance(conf, list) or not all(isinstance(c, str) for c in conf):
+            errs.append("confirmed must be a list of strings")
+        elif len(set(conf)) != len(conf) or conf != sorted(conf):
+            errs.append("confirmed must be unique and sorted")
     rm = data.get("reviewed_members")
     if rm is not None:
         if not isinstance(rm, dict):
@@ -314,6 +332,8 @@ def canonical_text(data: dict) -> str:
     if "reviewed_members" in data:
         items = ", ".join(f"{_s(k)}: {_s(v)}" for k, v in sorted(data["reviewed_members"].items()))
         head.append("  \"reviewed_members\": {" + items + "}")
+    if "confirmed" in data:
+        head.append("  \"confirmed\": [" + ", ".join(_s(c) for c in data["confirmed"]) + "]")
     out.append(",\n".join(head))
     if not data["share_list"]:
         out.append(',\n  "share_list": []\n}')

@@ -82,13 +82,47 @@ class App:
     def hints_for(self, members: list[str]) -> dict:
         return {m: _read_json(os.path.join(WORK, "hints", m + ".json")) for m in members}
 
-    def warnings_count(self, unit: dict) -> int | None:
-        """Number of validation warnings of a unit, or None while it is still being computed."""
+    def flags_for(self, members: list[str]) -> list[dict]:
+        """Places the pre-analysis could not resolve."""
+        out = []
+        for m in members:
+            for fl in (_read_json(os.path.join(WORK, "hints", m + ".json")) or {}).get("flags", []) or []:
+                if isinstance(fl, dict):
+                    out.append({"file": m, "line": fl.get("line"), "kind": fl.get("kind"), "detail": fl.get("detail")})
+        return out
+
+    def todo_items(self, data, notes, warnings, flags) -> dict:
+        """The to-confirm items of a unit.
+
+        Every item carries a stable ``id`` and ``confirmed``.  Confirmations are stored in the
+        unit file (``confirmed``), so an item stays confirmed once the reviewer dealt with it.
+        """
+        confirmed = schema.confirmed_of(data or {})
+        items = {"a_uses": [], "notes": [], "warnings": [], "flags": []}
+        for res in (data or {}).get("share_list", []):
+            for u in res.get("use", []):
+                if "A" in u.get("op", []):
+                    items["a_uses"].append({"id": f"A:{res['key']}@{u['line']}", "key": res["key"],
+                                            "line": u["line"], "op": u["op"], "level": u["level"]})
+        for n in notes:
+            core = {k: n[k] for k in ("key", "line", "issue") if k in n}
+            items["notes"].append({**n, "id": schema.todo_id("N", json.dumps(core, ensure_ascii=False, sort_keys=True))})
+        items["warnings"] = [{"id": schema.todo_id("W", w), "text": w} for w in warnings]
+        for fl in flags:
+            items["flags"].append({**fl, "id": f"F:{fl.get('kind')}@{fl.get('file')}:{fl.get('line')}"})
+        for group in items.values():
+            for it in group:
+                it["confirmed"] = it["id"] in confirmed
+        items["counts"] = {k: sum(1 for it in v if not it["confirmed"]) for k, v in items.items()}
+        return items
+
+    def warnings_of(self, unit: dict):
+        """Validation warnings of a unit, or None while they are still being computed."""
         json_abs = os.path.join(units.REPO_ROOT, unit["json"])
         try:
             mtime = os.path.getmtime(json_abs)
         except OSError:
-            return 0
+            return []
         hit = self._warn_cache.get(unit["json"])
         if hit and hit[0] == mtime:
             return hit[1]
@@ -116,7 +150,7 @@ class App:
                 if unit["json"] in self._warn_cache and self._warn_cache[unit["json"]][0] == mtime:
                     continue
                 _, warnings, _ = validate.check_file(json_abs, self.gt)
-                self._warn_cache[unit["json"]] = (mtime, len(warnings))
+                self._warn_cache[unit["json"]] = (mtime, warnings)
                 time.sleep(0.01)  # let request threads run: this is background work
             self._warn_stop.wait(5.0)
 
@@ -130,10 +164,17 @@ class App:
         stamp += tuple(self._mtime(os.path.join(WORK, "notes", m + ".json")) for m in unit["members"])
         hit = self._summary_cache.get(unit["json"])
         if hit and hit[0] == stamp:
-            return {**hit[1], "warnings": self.warnings_count(unit)}
-        summary = self._unit_summary(unit, json_abs)
-        self._summary_cache[unit["json"]] = (stamp, summary)
-        return {**summary, "warnings": self.warnings_count(unit)}
+            summary = hit[1]
+        else:
+            summary = self._unit_summary(unit, json_abs)
+            self._summary_cache[unit["json"]] = (stamp, summary)
+        pending_warn = None
+        warnings = self.warnings_of(unit)
+        if warnings is not None:
+            pending_warn = sum(1 for w in warnings if schema.todo_id("W", w) not in summary.pop("_confirmed"))
+        summary["warnings"] = pending_warn
+        summary["todo"] = None if pending_warn is None else summary["a_uses"] + summary["uncertain"] + pending_warn
+        return summary
 
     @staticmethod
     def _mtime(path: str):
@@ -154,6 +195,8 @@ class App:
             for race in races:
                 ok = all(any(validate._has_use(index, race["key"], race["file"], ln) for ln in race[side]) for side in ("A", "B"))
                 covered += ok
+        # list badges count what is still to confirm: confirmed items (stored in the file) do not count
+        todo = self.todo_items(data, self.notes_for(unit["members"]), [], [])
         return {
             "json": unit["json"],
             "members": unit["members"],
@@ -165,9 +208,10 @@ class App:
             "reviewed_members": sorted((data or {}).get("reviewed_members", {})),
             "races": len(races),
             "races_covered": covered,
-            "a_uses": sum(1 for r in (data or {}).get("share_list", []) for u in r.get("use", []) if "A" in u.get("op", [])),
-            "uncertain": len(self.notes_for(unit["members"])),
+            "a_uses": todo["counts"]["a_uses"],
+            "uncertain": todo["counts"]["notes"],
             "lines": sum(units.nlines(m) for m in unit["members"]),
+            "_confirmed": schema.confirmed_of(data or {}),
         }
 
     def source(self, rel: str) -> dict:
@@ -202,11 +246,16 @@ class App:
             return 400, {"ok": False, "error": "missing data"}
         data.setdefault("reviewed", False)
         data.setdefault("reviewed_at", None)
+        # confirmations are kept when the client does not send them (an older client must not wipe them)
+        existing = _read_json(os.path.join(units.REPO_ROOT, json_rel)) or {}
+        if "confirmed" not in data and isinstance(existing.get("confirmed"), list):
+            data["confirmed"] = list(existing["confirmed"])
+        if isinstance(data.get("confirmed"), list):
+            data["confirmed"] = sorted(set(data["confirmed"]))
         errors = schema.validate(data, {m: units.nlines(m) for m in members})
         if errors:
             return 400, {"ok": False, "error": "validation failed", "errors": errors}
         # review state is owned by the server, never by the edited JSON text
-        existing = _read_json(os.path.join(units.REPO_ROOT, json_rel)) or {}
         data["reviewed"] = bool(existing.get("reviewed"))
         data["reviewed_at"] = existing.get("reviewed_at")
         if units.is_dir_unit(json_rel):
@@ -231,13 +280,27 @@ class App:
                 data["reviewed_at"] = now_iso()  # an edited reviewed file counts as reviewed again now
         if "reviewed_members" in data and not units.is_dir_unit(json_rel):
             del data["reviewed_members"]
+        marking = bool(body.get("mark_reviewed"))
+        if marking:
+            # a reviewed file has nothing left to confirm: whatever is listed now counts as confirmed
+            json_abs = os.path.join(units.REPO_ROOT, json_rel)
+            _, warnings, _ = validate.check_file(json_abs, self.gt, data=data)
+            todo = self.todo_items(data, self.notes_for(members), warnings, self.flags_for(members))
+            pending = {it["id"] for k in ("a_uses", "notes", "warnings", "flags") for it in todo[k] if not it["confirmed"]}
+            if pending:
+                data["confirmed"] = sorted(set(data.get("confirmed") or []) | pending)
+        if "confirmed" in data:
+            data["confirmed"] = sorted(set(data["confirmed"]))
         schema.sort_data(data)
         schema.write_json(os.path.join(units.REPO_ROOT, json_rel), data)
         label = ""
         if body.get("mark_reviewed"):
             label = "reviewed" if not units.is_dir_unit(json_rel) else "reviewed " + ", ".join(body["mark_reviewed"])
         job = self.publisher.enqueue(json_rel, label)
-        return 200, {"ok": True, "unit": json_rel, "data": data, "job": job}
+        json_abs = os.path.join(units.REPO_ROOT, json_rel)
+        _, warnings, _ = validate.check_file(json_abs, self.gt)
+        todo = self.todo_items(data, self.notes_for(members), warnings, self.flags_for(members))
+        return 200, {"ok": True, "unit": json_rel, "data": data, "job": job, "todo": todo}
 
 
 def highlight(text: str) -> list[str]:
@@ -302,13 +365,17 @@ class Handler(BaseHTTPRequestHandler):
         exists = os.path.exists(json_abs)
         errors, warnings, info = validate.check_file(json_abs, self.app.gt) if exists else ([], [], {"a_uses": 0})
         member = path if path in members else members[0]
+        data = _read_json(json_abs) if exists else schema.new_data(units.is_dir_unit(json_rel))
+        notes = self.app.notes_for(members)
         payload = {
             "ok": True, "unit": json_rel, "members": members, "member": member, "dir_unit": units.is_dir_unit(json_rel),
-            "exists": exists, "data": _read_json(json_abs) if exists else schema.new_data(units.is_dir_unit(json_rel)),
+            "exists": exists, "data": data,
             "nlines": {m: units.nlines(m) for m in members},
             "races": self.app.races_for(members), "hints": self.app.hints_for(members),
-            "notes": self.app.notes_for(members), "errors": errors, "warnings": warnings,
+            "notes": notes, "errors": errors, "warnings": warnings,
             "a_uses": info.get("a_uses", 0),
+            # to-confirm items with stable ids and their confirmed state (kept in data.confirmed)
+            "todo": self.app.todo_items(data, notes, warnings, self.app.flags_for(members)),
         }
         return self._send(200, payload)
 

@@ -40,16 +40,21 @@ def _line_numbers(use: dict) -> tuple[str, int]:
     return schema.parse_loc(use["line"])
 
 
-def check_file(json_path: str, gt: RaceGT | None = None) -> tuple[list[str], list[str], dict]:
-    """Return (errors, warnings, info) for one unit file."""
+def check_file(json_path: str, gt: RaceGT | None = None, data=None) -> tuple[list[str], list[str], dict]:
+    """Return (errors, warnings, info) for one unit file.
+
+    ``data`` replaces the file content when given (validating a version that is
+    about to be written).
+    """
     json_rel = os.path.relpath(json_path, units.REPO_ROOT)
     _, members = units.unit_of(json_rel)
     nlines = {m: units.nlines(m) for m in members}
     info = {"json": json_rel, "members": members, "races": 0, "races_covered": 0, "a_uses": 0}
-    try:
-        data = schema.load_json(json_path)
-    except (OSError, schema.SchemaError) as e:
-        return [f"cannot read: {e}"], [], info
+    if data is None:
+        try:
+            data = schema.load_json(json_path)
+        except (OSError, schema.SchemaError) as e:
+            return [f"cannot read: {e}"], [], info
     errors = schema.validate(data, nlines)
     warnings: list[str] = []
     sources = {}

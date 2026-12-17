@@ -306,3 +306,40 @@ def test_validator_flags_a_resource_that_does_not_exist(monkeypatch):
     _errors, warnings, _info = validate.check_file(path, None)
     assert any("no such name in this unit" in w and "no_such_variable_anywhere" in w for w in warnings)
     assert not any("no such name" in w and " no_such" not in w and "no_such_variable" not in w for w in warnings)
+
+
+def test_confirmed_list_is_validated():
+    data = schema.new_data()
+    data["confirmed"] = ["a", "a"]
+    assert any("confirmed must be unique and sorted" in e for e in schema.validate(data, _members()))
+    data["confirmed"] = ["b", "a"]
+    assert any("confirmed must be unique and sorted" in e for e in schema.validate(data, _members()))
+    data["confirmed"] = ["a", 1]
+    assert any("confirmed must be a list of strings" in e for e in schema.validate(data, _members()))
+    data["confirmed"] = ["A:v@DRPBench/x.c:3"]
+    assert schema.validate(data, _members()) == []
+    assert schema.parse_text(schema.canonical_text(data))["confirmed"] == ["A:v@DRPBench/x.c:3"]
+
+
+def test_server_confirms_pending_items_when_a_file_is_marked_reviewed(monkeypatch):
+    server = importlib.import_module("server")
+    app = server.App(dry_run=True)
+    written = {}
+    monkeypatch.setattr(server.schema, "write_json", lambda path, data: written.update({path: data}))
+    unit = MEMBER + ".share_list.json"
+    data = schema.new_data()
+    res = schema.new_resource("v", ["global"], _loc(19), _loc(19))
+    schema.add_use(res, _loc(38), ["A"], "direct")
+    data["share_list"].append(res)
+    status, payload = app.save_unit({"unit": unit, "data": data})
+    assert status == 200 and not payload["data"].get("confirmed")
+    assert payload["todo"]["counts"]["a_uses"] == 1 and payload["todo"]["a_uses"][0]["id"] == "A:v@" + _loc(38)
+    status, payload = app.save_unit({"unit": unit, "data": data, "mark_reviewed": [MEMBER]})
+    assert status == 200 and payload["data"]["reviewed"] is True
+    assert "A:v@" + _loc(38) in payload["data"]["confirmed"] and payload["todo"]["counts"]["a_uses"] == 0
+    # confirmations the client sends are kept, sorted and deduplicated
+    status, payload = app.save_unit({"unit": unit, "data": {**data, "confirmed": ["W:zzz", "W:aaa", "W:aaa"]}})
+    assert payload["data"]["confirmed"] == ["W:aaa", "W:zzz"]
+    # the list summary counts only what is still to confirm
+    summary = app._unit_summary(units.all_units()[5], os.path.join(units.REPO_ROOT, unit))
+    assert summary["a_uses"] == 0 and "_confirmed" in summary

@@ -42,10 +42,10 @@
 - `reviewed` / `reviewed_at`：整体审阅状态。目录单元在 `reviewed_members` 列出已审阅的成员，
   全部成员审阅完后 `reviewed` 才为 `true`。
 - `races` / `races_covered`：race 标注条数及已被 share_list 覆盖的条数。
-- `a_uses`：`op` 含 `A` 的使用点数量（待确认清单的一部分）。
-- `uncertain`：分析 agent 标记为没把握的条目数量。
-- `warnings`：校验警告的数量（直接/间接标记与源码不符、缺少应有的资源、race 未覆盖等）。
-  服务端在后台计算，算出来之前是 `null`，界面应稍后重新请求。
+- `a_uses`、`uncertain`、`warnings`：**尚未确认**的条目数（`op` 含 `A` 的使用点、分析 agent 标记为没把握的条目、
+  校验警告）。已确认的条目（见下面的 `confirmed`）不计入。
+- `warnings` 由服务端在后台计算，算出来之前是 `null`，界面应稍后重新请求。
+- `todo`：以上三项之和；`warnings` 未知时为 `null`。
 - `lines`：源文件总行数。
 
 ## GET /api/unit?path=…
@@ -82,8 +82,23 @@
   - `access`：`{"<行号>": {"<key>": {"op": ["R", "W"], "direct": true}}}`，静态分析在该行识别到的访问；
   - `flags`：`[{line, kind, detail}]`，静态分析没能确定的位置。
   预分析数据不存在时为 `null`，界面退化为按行文本判断。
-- `notes`：分析 agent 标记的待确认条目。
+- `notes`：分析 agent 标记的待确认条目（与 `todo.notes` 相同，保留兼容）。
 - `errors` / `warnings`：当前文件的校验结果（`errors` 非空时无法保存）。
+- `todo`：待确认清单，四个分组，每个条目带稳定的 `id` 和 `confirmed`：
+
+```json
+"todo": {
+  "a_uses":   [{"id": "A:lock@DRPBench/sv-benchmarks/c/pthread-ext/05_tas.c:32", "key": "lock", "line": "DRPBench/sv-benchmarks/c/pthread-ext/05_tas.c:32", "op": ["A"], "level": 1, "confirmed": false}],
+  "notes":    [{"id": "N:3f9c2a1b7d04", "file": "sv-benchmarks/c/pthread-ext/05_tas.c", "key": "lock", "line": 32, "issue": "…", "confirmed": false}],
+  "warnings": [{"id": "W:1c2b3a4d5e60", "text": "…", "confirmed": false}],
+  "flags":    [{"id": "F:no_pointee@sv-benchmarks/c/pthread-ext/05_tas.c:24", "file": "…", "line": 24, "kind": "no_pointee", "detail": "* v", "confirmed": false}],
+  "counts":   {"a_uses": 1, "notes": 1, "warnings": 0, "flags": 1}
+}
+```
+
+  `counts` 是各组尚未确认的条数。`notes` 是 agent 的备注，`warnings` 是校验警告，`flags` 是预分析没能确定的位置。
+  `id` 的规则：使用点是 `A:<key>@<line>`；备注是 `N:` 加备注内容（key、line、issue）的 SHA-1 前 12 位；
+  校验警告是 `W:` 加警告文本的 SHA-1 前 12 位；预分析位置是 `F:<kind>@<file>:<line>`。
 
 ## GET /api/source?path=…
 
@@ -109,15 +124,21 @@
 ```
 
 - `data`：新的 share_list 内容。服务端校验通过后原子写入文件。
+  其中的 `confirmed`（已确认条目的 `id` 列表，字符串，去重并排序）由界面维护：审阅人确认一条待确认条目时，
+  把它的 `id` 加进去，之后该条目不再计入 `a_uses` / `uncertain` / `warnings` / `todo`。
+  请求里不带 `confirmed` 时服务端沿用文件里已有的值。
 - `reviewed`、`reviewed_at`、`reviewed_members` 由服务端维护，`data` 里的值会被忽略。要改变审阅状态，
   用 `mark_reviewed` / `unmark_reviewed`（成员路径列表；普通单元传它的源文件路径）。
 - 目录单元在任一成员文件里保存，写入的都是同一个 JSON。
+- 带了 `mark_reviewed` 时，服务端把当时所有尚未确认的条目一并记为已确认：审阅过的文件不再有待确认条目。
 
 响应：
 
 ```json
-{"ok": true, "unit": "...", "data": {...}, "job": {"id": 3, "json": "...", "state": "queued", "message": ""}}
+{"ok": true, "unit": "...", "data": {...}, "job": {"id": 3, "json": "...", "state": "queued", "message": ""}, "todo": {...}}
 ```
+
+`todo` 是保存后重新计算的待确认清单，结构同 `GET /api/unit`。
 
 保存后服务端把这个文件排队提交并推送：一个文件一次提交，提交信息为
 `share_list: <JSON 路径>`，标记审阅时追加 `(reviewed)`。
