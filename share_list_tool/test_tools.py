@@ -343,3 +343,18 @@ def test_server_confirms_pending_items_when_a_file_is_marked_reviewed(monkeypatc
     # the list summary counts only what is still to confirm
     summary = app._unit_summary(units.all_units()[5], os.path.join(units.REPO_ROOT, unit))
     assert summary["a_uses"] == 0 and "_confirmed" in summary
+
+
+def test_unit_summaries_are_json_serializable_before_and_after_the_warning_pass(monkeypatch):
+    server = importlib.import_module("server")
+    import json as _json
+    app = server.App(dry_run=True)
+    app._warn_stop.set()  # keep the background pass out of the test
+    monkeypatch.setattr(app, "warnings_of", lambda _u: None)
+    rows = [app.unit_summary(u) for u in units.all_units()]
+    _json.loads(_json.dumps(rows))  # warnings not computed yet
+    assert all(r["todo"] is None and r["warnings"] is None for r in rows)
+    monkeypatch.setattr(app, "warnings_of", lambda _u: [])
+    rows = [app.unit_summary(u) for u in units.all_units()]  # served from the summary cache
+    _json.loads(_json.dumps(rows))
+    assert all(r["todo"] == r["a_uses"] + r["uncertain"] + r["warnings"] for r in rows)

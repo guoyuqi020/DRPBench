@@ -164,14 +164,15 @@ class App:
         stamp += tuple(self._mtime(os.path.join(WORK, "notes", m + ".json")) for m in unit["members"])
         hit = self._summary_cache.get(unit["json"])
         if hit and hit[0] == stamp:
-            summary = hit[1]
+            summary, confirmed = dict(hit[1]), hit[2]
         else:
             summary = self._unit_summary(unit, json_abs)
-            self._summary_cache[unit["json"]] = (stamp, summary)
+            confirmed = summary.pop("_confirmed", set())  # not serialised: kept beside the cached summary
+            self._summary_cache[unit["json"]] = (stamp, dict(summary), confirmed)
         pending_warn = None
         warnings = self.warnings_of(unit)
         if warnings is not None:
-            pending_warn = sum(1 for w in warnings if schema.todo_id("W", w) not in summary.pop("_confirmed"))
+            pending_warn = sum(1 for w in warnings if schema.todo_id("W", w) not in confirmed)
         summary["warnings"] = pending_warn
         summary["todo"] = None if pending_warn is None else summary["a_uses"] + summary["uncertain"] + pending_warn
         return summary
