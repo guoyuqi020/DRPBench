@@ -1229,7 +1229,9 @@ function renderMarkButton() {
   const rs = reviewedState();
   const dir = isDirUnit();
   b.classList.toggle('done', rs.reviewed);
-  b.innerHTML = rs.reviewed ? `${icon('check')}已审阅 ▾` : `${icon('check')}${dir ? '标记当前文件已审阅' : '标记已审阅'}`;
+  /* Marking also saves and commits unsaved edits, so say so when there are any. */
+  const save = state.save.dirty ? '保存并' : '';
+  b.innerHTML = rs.reviewed ? `${icon('check')}已审阅 ▾` : `${icon('check')}${dir ? `${save}标记当前文件已审阅` : `${save}标记已审阅`}`;
   b.title = rs.reviewed ? '点击：取消已审阅 / 重新标记' : (dir ? '标记当前文件已审阅并保存 (Ctrl+M)' : '标记已审阅并保存 (Ctrl+M)');
   b.disabled = !state.unit || state.save.saving;
 }
@@ -2230,9 +2232,15 @@ async function pollJobs() {
     const jobs = resp.jobs || [];
     const done = jobs.filter(j => j.state === 'done').pop();
     if (done) state.lastDoneTime = done.time;
+    /* The job being waited for may belong to the unit just left (marking reviewed
+       auto-advances to the next file): follow it by id, whatever unit is open now. */
+    if (state.job) {
+      const tracked = jobs.find(j => j.id === state.job.id);
+      if (tracked) state.job = tracked;
+    }
     const mine = state.unit ? jobs.filter(j => j.json === state.unit.unit) : [];
     const latest = mine.slice(-1)[0];
-    if (latest && (!state.job || latest.id >= state.job.id)) state.job = latest;
+    if (latest && (!state.job || latest.id > state.job.id)) state.job = latest;
     if (state.job && ['done', 'skipped', 'failed'].includes(state.job.state)) stopJobPolling();
   } catch (e) { /* 静默，下次再试 */ }
   renderPills(); renderStatus();
@@ -2400,13 +2408,15 @@ function renderMarkMenu() {
   const rs = reviewedState();
   const dir = isDirUnit();
   let html = '';
+  const save = state.save.dirty ? '保存并' : '';  // every mark action also saves and commits
   if (dir) {
-    html += `<button data-mark="current">${state.data.reviewed_members && state.data.reviewed_members[state.member] ? '重新标记当前文件（刷新时间）' : '标记当前文件已审阅'}</button>`;
-    if (state.data.reviewed_members && state.data.reviewed_members[state.member]) html += `<button class="danger" data-unmark="current">取消当前文件的已审阅</button>`;
-    html += `<button data-mark="all">标记全部成员已审阅（${Object.keys(state.data.reviewed_members || {}).length}/${state.unit.members.length}）</button>`;
+    const cur = !!(state.data.reviewed_members && state.data.reviewed_members[state.member]);
+    html += `<button data-mark="current">${cur ? `${save}重新标记当前文件（刷新时间）` : `${save}标记当前文件已审阅`}</button>`;
+    if (cur) html += `<button class="danger" data-unmark="current">取消当前文件的已审阅</button>`;
+    html += `<button data-mark="all">${save}标记全部成员已审阅（${Object.keys(state.data.reviewed_members || {}).length}/${state.unit.members.length}）</button>`;
     if (state.data.reviewed) html += `<button class="danger" data-unmark="all">取消全部成员的已审阅</button>`;
-  } else if (rs.reviewed) html = `<button data-mark="current">重新标记（刷新时间）</button><button class="danger" data-unmark="current">取消已审阅</button>`;
-  else html = `<button data-mark="current">标记已审阅</button>`;
+  } else if (rs.reviewed) html = `<button data-mark="current">${save}重新标记（刷新时间）</button><button class="danger" data-unmark="current">取消已审阅</button>`;
+  else html = `<button data-mark="current">${save}标记已审阅</button>`;
   $('#markMenu').innerHTML = html;
 }
 function bindEvents() {
