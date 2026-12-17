@@ -8,6 +8,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-divine/tls_destructor_worker.c:28",
       "impl": "DRPBench/sv-benchmarks/c/pthread-divine/tls_destructor_worker.c:28",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_destructor_worker.c:20", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_destructor_worker.c:22", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_destructor_worker.c:29", "op": ["A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_destructor_worker.c:33", "op": ["A"], "type": "direct", "level": 1},
