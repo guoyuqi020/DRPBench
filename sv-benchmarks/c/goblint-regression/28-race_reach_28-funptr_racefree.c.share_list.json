@@ -42,7 +42,7 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_28-funptr_racefree.c:55",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_28-funptr_racefree.c:55",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_28-funptr_racefree.c:62", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_28-funptr_racefree.c:62", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_28-funptr_racefree.c:73", "op": ["W"], "type": "direct", "level": 1}
       ]
     },
