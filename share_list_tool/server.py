@@ -28,6 +28,7 @@ import units
 import validate
 from gitpub import Publisher
 from racemap import RaceGT
+from reviewstate import ReviewState
 
 TOOL_DIR = os.path.join(units.REPO_ROOT, "share_list_tool")
 WEB_DIR = os.path.join(TOOL_DIR, "web")
@@ -57,6 +58,7 @@ class App:
         self._lock = threading.Lock()
         self._warn_cache: dict[str, tuple[float, int]] = {}
         self._summary_cache: dict[str, tuple[tuple, dict]] = {}
+        self.reviews = ReviewState(units.REPO_ROOT)
         self._warn_thread: threading.Thread | None = None
         self._warn_stop = threading.Event()
 
@@ -175,6 +177,14 @@ class App:
             pending_warn = sum(1 for w in warnings if schema.todo_id("W", w) not in confirmed)
         summary["warnings"] = pending_warn
         summary["todo"] = None if pending_warn is None else summary["a_uses"] + summary["uncertain"] + pending_warn
+        # reviewed only while nothing changed the file since the review (commits made after it, or
+        # uncommitted edits): such a unit is reported as not reviewed, with reviewed_stale set
+        rs = self.reviews.of(unit["json"], _read_json(json_abs) or {}, unit["members"])
+        summary["reviewed"] = bool(rs["reviewed"])
+        summary["reviewed_stale"] = bool(rs["stale"])
+        summary["changed_at"] = rs.get("changed_at")
+        if rs.get("members"):
+            summary["reviewed_members"] = [m for m, st in rs["members"].items() if st["reviewed"]]
         return summary
 
     @staticmethod
@@ -277,8 +287,8 @@ class App:
             elif body.get("unmark_reviewed"):
                 data["reviewed"] = False
                 data["reviewed_at"] = None
-            elif data["reviewed"] and data["share_list"] != existing.get("share_list"):
-                data["reviewed_at"] = now_iso()  # an edited reviewed file counts as reviewed again now
+            # a reviewed file that is merely edited keeps its review time: the commit that follows
+            # is newer than it, so the unit counts as changed since review (see reviewstate.py)
         if "reviewed_members" in data and not units.is_dir_unit(json_rel):
             del data["reviewed_members"]
         marking = bool(body.get("mark_reviewed"))
@@ -301,7 +311,9 @@ class App:
         json_abs = os.path.join(units.REPO_ROOT, json_rel)
         _, warnings, _ = validate.check_file(json_abs, self.gt)
         todo = self.todo_items(data, self.notes_for(members), warnings, self.flags_for(members))
-        return 200, {"ok": True, "unit": json_rel, "data": data, "job": job, "todo": todo}
+        self.reviews.refresh()
+        return 200, {"ok": True, "unit": json_rel, "data": data, "job": job, "todo": todo,
+                     "review_state": self.reviews.of(json_rel, data, members)}
 
 
 def highlight(text: str) -> list[str]:
@@ -377,6 +389,8 @@ class Handler(BaseHTTPRequestHandler):
             "a_uses": info.get("a_uses", 0),
             # to-confirm items with stable ids and their confirmed state (kept in data.confirmed)
             "todo": self.app.todo_items(data, notes, warnings, self.app.flags_for(members)),
+            # effective review state: reviewed only while the file was not changed since the review
+            "review_state": self.app.reviews.of(json_rel, data, members),
         }
         return self._send(200, payload)
 

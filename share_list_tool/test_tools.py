@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import importlib
+import json
 import os
 import sys
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -183,7 +185,8 @@ def test_analyzer_heap_pointer_and_library_effects(tmp_path):
     lines = PROGRAM.split("\n")
     malloc_line = next(i + 1 for i, l in enumerate(lines) if "heap = malloc" in l)
     assert res["heap"]["type"] == ["global", "heap"]
-    assert _uses(res["heap"]) == {malloc_line: ("W", "direct"), malloc_line + 1: ("RW", "direct")}
+    # `*heap = 7` is a pure write through the pointer: the pointer records W (loading it is not a read)
+    assert _uses(res["heap"]) == {malloc_line: ("W", "direct"), malloc_line + 1: ("W", "direct")}
 
 
 def test_analyzer_escaped_locals_and_thread_aliases(tmp_path):
@@ -194,11 +197,12 @@ def test_analyzer_escaped_locals_and_thread_aliases(tmp_path):
     write = next(i + 1 for i, l in enumerate(lines) if "b->p.x = 3;" in l)
     lock = write + 1
     assert res["local"]["type"] == ["escape_local"]
-    assert _uses(res["local"]) == {create_local: ("A", "direct"), write: ("W", "indirect"), lock: ("RW", "indirect")}
+    # line 12 copies arg into b: that hands on the address of what arg points to (A, indirect)
+    assert _uses(res["local"]) == {12: ("A", "indirect"), create_local: ("A", "direct"), write: ("W", "indirect"), lock: ("RW", "indirect")}
     assert _uses(res["local.p.x"]) == {write: ("W", "indirect")}
     assert _uses(res["local.lock"]) == {lock: ("RW", "indirect")}
     assert res["shared"]["type"] == ["escape_local"]
-    assert _uses(res["shared"]) == {create_shared: ("A", "direct")}
+    assert _uses(res["shared"]) == {12: ("A", "indirect"), create_shared: ("A", "direct")}
     assert "tid" not in res  # thread handles are not resources
 
 
@@ -280,14 +284,14 @@ def test_analyzer_follows_pointers_kept_in_fields_and_pointer_arrays(tmp_path):
     res = _analyse(tmp_path, NODES)
     lines = NODES.split("\n")
     init = next(i + 1 for i, l in enumerate(lines) if "q.head = malloc" in l)
-    work = init + 4  # `q.head->next = 0;` reads the pointer field and writes the node it points to
+    work = init + 4  # `q.head->next = 0;`: a pure write through the pointer field q.head
     assert res["q.head"]["type"] == ["global", "heap"]
     assert res["q.head.next"]["type"] == ["global", "heap"]
     assert res["slots"]["type"] == ["global", "heap"]
     assert res["slots.next"]["type"] == ["global", "heap"]
-    assert _uses(res["q.head"]) == {init: ("W", "direct"), work: ("RW", "direct"), work + 1: ("R", "direct")}
+    assert _uses(res["q.head"]) == {init: ("W", "direct"), work: ("W", "direct"), work + 1: ("R", "direct")}
     assert _uses(res["q.head.next"]) == {work: ("W", "direct")}
-    assert _uses(res["slots"]) == {init + 1: ("W", "direct"), work + 1: ("RW", "direct")}
+    assert _uses(res["slots"]) == {init + 1: ("W", "direct"), work + 1: ("W", "direct")}  # `slots[0]->next = …`: pure write
     assert _uses(res["slots.next"]) == {work + 1: ("W", "direct")}
     assert res["q.head"]["decl"][1] == next(i + 1 for i, l in enumerate(lines) if "struct box {" in l)
 
@@ -358,3 +362,142 @@ def test_unit_summaries_are_json_serializable_before_and_after_the_warning_pass(
     rows = [app.unit_summary(u) for u in units.all_units()]  # served from the summary cache
     _json.loads(_json.dumps(rows))
     assert all(r["todo"] == r["a_uses"] + r["uncertain"] + r["warnings"] for r in rows)
+
+
+def test_analyzer_pointer_root_records_the_access_made_through_it(tmp_path):
+    """The pointer variable that is a resource records the op of the access made through it."""
+    res = _analyse(tmp_path, POINTER_ROOT)  # the raw string starts with a newline: `int g;` is line 2
+    assert _uses(res["p"]) == {7: ("W", "direct"), 8: ("RW", "direct"), 9: ("R", "direct"), 10: ("AR", "direct")}
+    assert _uses(res["q"]) == {10: ("W", "direct")}
+    # g is reached through p: same ops, indirect; `q = p` hands on its address (A, indirect); `p = &g` is A
+    assert _uses(res["g"]) == {3: ("A", "direct"), 7: ("W", "indirect"), 8: ("RW", "indirect"),
+                               9: ("R", "indirect"), 10: ("A", "indirect")}
+    assert _uses(res["a"]) == {11: ("W", "direct"), 12: ("W", "direct")}
+    assert _uses(res["b"]) == {11: ("RW", "direct"), 12: ("R", "direct")}  # `a = b = 2`: b is written and handed on
+
+POINTER_ROOT = r"""
+int g;
+int *p = &g;
+int *q;
+int a, b;
+void f(void) {
+  *p = 1;
+  (*p)++;
+  (void) *p;
+  q = p;
+  a = b = 2;
+  a = b;
+}
+"""
+
+
+def _git_repo(tmp_path):
+    """An empty repository with one unit file not yet committed."""
+    import subprocess
+    root = tmp_path / "repo"
+    os.makedirs(root / "sv-benchmarks" / "c" / "s")
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+    return str(root), "sv-benchmarks/c/s/a.c.share_list.json"
+
+
+def _commit(root, path, data):
+    import subprocess
+    with open(os.path.join(root, path), "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    subprocess.run(["git", "add", path], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "c"], cwd=root, check=True, env=env)
+
+
+def _reviewed_data(reviewed=True, use_op="R", confirmed=None):
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    data = {"reviewed": reviewed, "reviewed_at": now if reviewed else None, "share_list": [
+        {"key": "x", "type": ["global"], "decl": "DRPBench/sv-benchmarks/c/s/a.c:1", "impl": "DRPBench/sv-benchmarks/c/s/a.c:1",
+         "use": [{"line": "DRPBench/sv-benchmarks/c/s/a.c:2", "op": [use_op], "type": "direct", "level": 1}]}]}
+    if confirmed is not None:
+        data["confirmed"] = confirmed
+    return data
+
+
+def _write(root, path, data):
+    with open(os.path.join(root, path), "w", encoding="utf-8") as f:
+        json.dump(data, f)
+
+
+def test_review_state_follows_what_the_latest_commit_changed(tmp_path):
+    """Reviewed while the latest commit that touched the annotations is the review itself."""
+    import reviewstate
+    root, path = _git_repo(tmp_path)
+    cache = str(tmp_path / "cache.json")
+    member = ["sv-benchmarks/c/s/a.c"]
+
+    generated = _reviewed_data(reviewed=False)
+    _commit(root, path, generated)
+    reviewed = _reviewed_data()
+    _commit(root, path, reviewed)  # the review: reviewed_at changes
+    rs = reviewstate.ReviewState(root, cache_path=cache)
+    assert rs.of(path, reviewed, member)["reviewed"] is True
+    assert rs.of(path, generated, member)["reviewed"] is False  # the flag is what the file records
+
+    # a commit that only records confirmations is bookkeeping, not a change of the annotations
+    confirmed = _reviewed_data(confirmed=["W:abc"])
+    _commit(root, path, confirmed)
+    rs.refresh(max_age=0)  # incremental: only the new commit is looked at
+    st = rs.of(path, confirmed, member)
+    assert st["reviewed"] is True and st["stale"] is False
+
+    # a commit that changes a use afterwards makes the unit stale: it counts as not reviewed
+    changed = _reviewed_data(use_op="W", confirmed=["W:abc"])
+    _commit(root, path, changed)
+    rs.refresh(max_age=0)
+    st = rs.of(path, changed, member)
+    assert st["reviewed"] is False and st["flag"] is True and st["stale"] is True and st["changed_at"]
+
+    # a fresh instance continues from the cached commit instead of rescanning the history
+    rs2 = reviewstate.ReviewState(root, cache_path=cache)
+    assert rs2._head == rs._head and rs2.of(path, changed, member)["stale"] is True
+    assert reviewstate.ReviewState(root, cache_path=cache + ".missing").of(path, changed, member)["stale"] is True
+
+    # marking again after the change makes it reviewed again
+    again = _reviewed_data(use_op="W", confirmed=["W:abc"])
+    again["reviewed_at"] = datetime.now().astimezone().isoformat(timespec="microseconds")  # a new review time
+    _commit(root, path, again)
+    rs.refresh(max_age=0)
+    assert rs.of(path, again, member)["reviewed"] is True
+
+    # uncommitted edits: a changed use counts, a new confirmation does not
+    confirm_only = dict(again, confirmed=["W:abc", "A:x@DRPBench/sv-benchmarks/c/s/a.c:2"])
+    _write(root, path, confirm_only)
+    rs.refresh(max_age=0)
+    st = rs.of(path, confirm_only, member)
+    assert st["reviewed"] is True and st["uncommitted"] is True  # a new confirmation alone is not a change
+    use_edit = dict(confirm_only, share_list=[dict(confirm_only["share_list"][0], use=[
+        dict(confirm_only["share_list"][0]["use"][0], op=["RW"])])])
+    _write(root, path, use_edit)
+    st = rs.of(path, use_edit, member)
+    assert st["reviewed"] is False and st["uncommitted"] is True and st["stale"] is True
+
+
+def test_review_state_judges_each_member_of_a_directory_unit(tmp_path):
+    import reviewstate
+    root, path = _git_repo(tmp_path)
+    a, b = "sv-benchmarks/c/s/a.c", "sv-benchmarks/c/s/b.c"
+    def res(key, member, op):
+        return {"key": key, "type": ["global"], "decl": f"DRPBench/{member}:1", "impl": f"DRPBench/{member}:1",
+                "use": [{"line": f"DRPBench/{member}:2", "op": [op], "type": "direct", "level": 1}]}
+    data = {"reviewed": True, "reviewed_at": None, "reviewed_members": {a: None, b: None},
+            "share_list": [res("p", a, "R"), res("q", b, "R")]}
+    _commit(root, path, data)
+    time_of = datetime.now().astimezone()
+    reviewed = json.loads(json.dumps(data))
+    reviewed["reviewed_members"] = {a: time_of.isoformat(timespec="seconds"), b: time_of.isoformat(timespec="seconds")}
+    _commit(root, path, reviewed)
+    rs = reviewstate.ReviewState(root)
+    assert rs.of(path, reviewed, [a, b])["reviewed"] is True
+    edited = json.loads(json.dumps(reviewed))
+    edited["share_list"][1]["use"][0]["op"] = ["W"]  # a change to member b only
+    _commit(root, path, edited)
+    rs.refresh(max_age=0)
+    st = rs.of(path, edited, [a, b])
+    assert st["members"][a]["reviewed"] is True and st["members"][b]["stale"] is True
+    assert st["reviewed"] is False and st["stale"] is True

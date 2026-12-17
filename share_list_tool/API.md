@@ -39,8 +39,14 @@
 }
 ```
 
-- `reviewed` / `reviewed_at`：整体审阅状态。目录单元在 `reviewed_members` 列出已审阅的成员，
-  全部成员审阅完后 `reviewed` 才为 `true`。
+- `reviewed`：**是否算已审阅**。文件里记录的审阅标记只在文件自审阅之后没有被改动时才生效：
+  看该文件最新一次改动标注内容的提交，如果它改的是 `reviewed_at`，它就是审阅记录本身，算已审阅；
+  如果它改了 `share_list`，说明审阅之后又被改过，此时 `reviewed` 为 `false`，
+  `reviewed_stale` 为 `true`，`changed_at` 给出那次提交的时间。只记录 `confirmed` 的提交不算改动；
+  未提交的本地改动也算改动。判定规则实现在 `reviewstate.py`，增量分析并缓存。
+- `reviewed_at`：文件里记录的最近一次审阅时间（原样返回）。
+- `reviewed_members`：目录单元里当前仍算已审阅的成员。每个成员按自己的资源和.use 判定，
+  全部成员都算已审阅时单元的 `reviewed` 才为 `true`。
 - `races` / `races_covered`：race 标注条数及已被 share_list 覆盖的条数。
 - `a_uses`、`uncertain`、`warnings`：**尚未确认**的条目数（`op` 含 `A` 的使用点、分析 agent 标记为没把握的条目、
   校验警告）。已确认的条目（见下面的 `confirmed`）不计入。
@@ -83,6 +89,8 @@
   - `flags`：`[{line, kind, detail}]`，静态分析没能确定的位置。
   预分析数据不存在时为 `null`，界面退化为按行文本判断。
 - `notes`：分析 agent 标记的待确认条目（与 `todo.notes` 相同，保留兼容）。
+- `review_state`：审阅状态的明细：`reviewed`（是否算已审阅）、`flag`（文件里记录的标记）、`stale`、
+  `changed_at`、`uncommitted`；目录单元另有 `members`（每个成员一项）。
 - `errors` / `warnings`：当前文件的校验结果（`errors` 非空时无法保存）。
 - `todo`：待确认清单，四个分组，每个条目带稳定的 `id` 和 `confirmed`：
 
@@ -131,6 +139,8 @@
   用 `mark_reviewed` / `unmark_reviewed`（成员路径列表；普通单元传它的源文件路径）。
 - 目录单元在任一成员文件里保存，写入的都是同一个 JSON。
 - 带了 `mark_reviewed` 时，服务端把当时所有尚未确认的条目一并记为已确认：审阅过的文件不再有待确认条目。
+- 不带 `mark_reviewed` 的保存不会改动 `reviewed_at`：已审阅的文件被改动并保存后就算未审阅，
+  需要重新标记。响应里的 `review_state` 是保存后重新判定的状态。
 
 响应：
 

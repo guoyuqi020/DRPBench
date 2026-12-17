@@ -154,6 +154,7 @@ class Analysis:
         self.fstores: list[tuple] = []   # (field, value)   x->f = value
         self.floads: list[tuple] = []    # (node, field)    p = x->f
         self.fbinds: list[tuple] = []    # (node, field)    g(x->f)
+        self.alias_reqs: list[tuple] = []  # ('node', node, pos) | ('fld', field, pos): a pointer to it is copied
         self.astores: list[tuple] = []   # (node, value)    arr[i] = value
         # (variable id, field path) pairs that denote a heap block; an empty path is the variable itself
         self.heap_paths: set = set()
@@ -540,14 +541,17 @@ class Analysis:
             if acc.node is not None:
                 v = self._node_var(acc.node)
                 if v is not None:
-                    self._emit(("v", v.id), [], pos, "R", direct=True)
+                    # the pointer stands for the storage it reaches: it records the op of the access made
+                    # through it (write W, read-modify-write R+W, read R); loading the pointer value
+                    # is not a separate read
+                    self._emit(("v", v.id), [], pos, op if op in ("W", "RW", "R") else "R", direct=True)
             req = {"node": acc.node, "objs": acc.objs, "fields": [], "pos": pos, "op": op, "text": self._text(h)}
             self.pending.append(req)
             return Acc("pending", req=req)
         fld = self._fld_from_acc(acc)  # a pointer kept in a struct field, e.g. q.head->read
         if fld is not None:
             if acc.kind == "var":
-                self._emit(("v", acc.var.id), acc.fields, pos, "R", direct=True)  # reading the pointer field
+                self._emit(("v", acc.var.id), acc.fields, pos, op if op in ("W", "RW", "R") else "R", direct=True)  # through the pointer field
             if acc.kind == "var":
                 spelled = True  # q.head->next: the chain starts at the resource's own name
             elif acc.req.get("fld") is not None:
@@ -561,7 +565,7 @@ class Analysis:
             self.pending.append(req)
             return Acc("pending", req=req)
         if acc.kind == "var" and acc.var.is_ptr_array:  # slot[i]->x: a pointer kept in an array of pointers
-            self._emit(("v", acc.var.id), [], pos, "R", direct=True)
+            self._emit(("v", acc.var.id), [], pos, op if op in ("W", "RW", "R") else "R", direct=True)
             req = {"node": ("p", acc.var.id), "objs": (), "fields": [], "pos": pos, "op": op, "text": self._text(h)}
             self.pending.append(req)
             return Acc("pending", req=req)
@@ -671,8 +675,15 @@ class Analysis:
                 self._eval(core, "RW")
                 return
         op = self._context_op(T, P)
-        acc = self._eval(T, op)
         pk = P.kind
+        if pk == CK.CALL_EXPR and T in self.kids.get(P.hash, [])[1:]:
+            # f(p) where f is known to act on *p: p records that effect (a pure write is W, sync is R+W)
+            i = self.kids[P.hash].index(T) - 1
+            name = _plain_name(self._call_name(P.hash))
+            effect = (ATOMIC_EFFECTS.get(name) if i == 0 else None) or self._call_arg_effect(name, i)
+            if effect in ("W", "RW", "R"):
+                op = effect
+        acc = self._eval(T, op)
         if pk == CK.BINARY_OPERATOR and self._binary_op(P.hash) == "=" and len(self.kids[P.hash]) > 1 and self.kids[P.hash][1] == T:
             self._rhs_constraint(self._lhs_pointer(self.kids[P.hash][0]), core, acc)
             return
@@ -724,7 +735,13 @@ class Analysis:
         if P.kind in (CK.BINARY_OPERATOR, CK.COMPOUND_ASSIGNMENT_OPERATOR) and self._is_first(T, P.hash):
             if P.kind == CK.COMPOUND_ASSIGNMENT_OPERATOR:
                 return "RW"
-            return "W" if self._binary_op(P.hash) == "=" else "R"
+            if self._binary_op(P.hash) != "=":
+                return "R"
+            gp = self.parent.get(P.hash)  # `a = b = e`: b is written and its value handed on to a
+            if gp is not None and gp.kind == CK.BINARY_OPERATOR and self._binary_op(gp.hash) == "=" \
+                    and len(self.kids.get(gp.hash, [])) > 1 and self.kids[gp.hash][1] == P.hash:
+                return "RW"
+            return "W"
         return "R"
 
     def _lhs_pointer(self, h: int) -> Var | None:
@@ -766,12 +783,15 @@ class Analysis:
         if acc is not None and acc.kind == "val":
             if acc.node is not None:
                 self.edges.append((node, acc.node))
+                self.alias_reqs.append(("node", acc.node, pos))  # the address stored in src is handed to dst
             for k, vid, path in acc.objs:
                 self.directs.append((node, (k, vid, path)))
             return
         val = self._value_desc(acc, rhs)
         if val is not None and val[0] in ("fld", "node", "objs", "ret", "addr_of"):
             self._apply_value(node, val)
+            if val[0] == "fld":
+                self.alias_reqs.append(("fld", val[1:], pos))
             return
         if rc.kind in (CK.MEMBER_REF_EXPR, CK.ARRAY_SUBSCRIPT_EXPR) or (
             rc.kind == CK.UNARY_OPERATOR and self._unary_op(rhs) == "*"
@@ -842,11 +862,9 @@ class Analysis:
         if SYNC_CALL_RE.match(name):
             if i == 0 or (name in ("pthread_cond_wait", "pthread_cond_timedwait") and i == 1):
                 return "RW"  # the synchronisation object itself
-            if i == 1 and name.endswith("_init"):
-                return "R"  # the attributes are only read
             if i == 2 and name == "pthread_cond_timedwait":
                 return "R"
-        return None
+        return None  # anything else whose address is passed, attribute objects included, is A
 
     def _address_arg_op(self, call_h, T: int) -> str:
         """op for a chain whose address is passed as call argument ``T``: A, or what a
@@ -1100,6 +1118,19 @@ class Analysis:
                 else:
                     own = bool(req.get("direct"))
                 self._emit((k, vid), list(path) + req["fields"], req["pos"], req["op"], direct=own)
+        for kind, src, pos in self.alias_reqs:
+            if pos is None:
+                continue
+            if kind == "node":
+                v = self._node_var(src)
+                if v is not None:
+                    self._emit(("v", v.id), [], pos, "A", direct=True)  # the pointer variable itself: R+A
+                objs = self._blocks(self.pts.get(src, set()))
+            else:
+                objs = self._field_values(src)
+            for k, vid, path in objs:
+                if vid is not None:
+                    self._emit((k, vid), list(path), pos, "A", direct=False)  # what it points to: A, indirect
         for acc, pos, op in self.effect_reqs:
             if acc.kind != "val":
                 continue
