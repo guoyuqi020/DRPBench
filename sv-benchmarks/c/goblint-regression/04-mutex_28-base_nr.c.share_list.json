@@ -31,7 +31,7 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_28-base_nr.c:23",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_28-base_nr.c:23",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_28-base_nr.c:30", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_28-base_nr.c:30", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_28-base_nr.c:42", "op": ["W"], "type": "direct", "level": 1}
       ]
     },
