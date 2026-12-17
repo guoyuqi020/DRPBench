@@ -46,7 +46,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12.c:9",
       "impl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12.c:9",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12.c:41", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12.c:41", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12.c:53", "op": ["W"], "type": "direct", "level": 1}
       ]
     }
