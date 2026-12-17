@@ -108,6 +108,7 @@
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_83-list2_racing1.c:48", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_83-list2_racing1.c:49", "op": ["W"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_83-list2_racing1.c:57", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_83-list2_racing1.c:58", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_83-list2_racing1.c:65", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_83-list2_racing1.c:66", "op": ["W"], "type": "indirect", "level": 1},
