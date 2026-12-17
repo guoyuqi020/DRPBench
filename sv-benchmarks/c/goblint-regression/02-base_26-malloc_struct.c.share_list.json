@@ -31,7 +31,7 @@
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:23", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:24", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:33", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:34", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:34", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:39", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:41", "op": ["R"], "type": "indirect", "level": 1}
       ]
