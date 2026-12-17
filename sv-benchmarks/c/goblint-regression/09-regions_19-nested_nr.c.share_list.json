@@ -8,9 +8,9 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:18",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:24",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:36", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:36", "op": ["R", "A"], "type": "indirect", "level": 3},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:37", "op": ["W"], "type": "indirect", "level": 3},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:67", "op": ["R"], "type": "direct", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:67", "op": ["R", "A"], "type": "direct", "level": 3},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:68", "op": ["R"], "type": "indirect", "level": 3}
       ]
     },
@@ -42,12 +42,12 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:23",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:26",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:36", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:36", "op": ["R", "A"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:37", "op": ["W"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:45", "op": ["R"], "type": "direct", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:60", "op": ["W"], "type": "direct", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:61", "op": ["R"], "type": "direct", "level": 2},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:67", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:67", "op": ["R", "A"], "type": "direct", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:68", "op": ["R"], "type": "indirect", "level": 2}
       ]
     },
@@ -57,7 +57,7 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:26",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:26",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:36", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:36", "op": ["R", "A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:37", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:44", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:45", "op": ["R"], "type": "direct", "level": 1},
@@ -66,7 +66,7 @@
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:60", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:61", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:66", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:67", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:67", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:68", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/09-regions_19-nested_nr.c:69", "op": ["R", "W"], "type": "direct", "level": 1}
       ]
