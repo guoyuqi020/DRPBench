@@ -1,6 +1,7 @@
 {
   "reviewed": true,
   "reviewed_at": "2026-12-17T11:21:23+08:00",
+  "confirmed": ["A:bad@DRPBench/sv-benchmarks/c/goblint-regression/03-practical_15-exit_problems.c:35"],
   "share_list": [
     {
       "key": "glob",
