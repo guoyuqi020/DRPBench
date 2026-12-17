@@ -18,10 +18,10 @@
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:54",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:61", "op": ["W"], "type": "indirect", "level": 3},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:73", "op": ["R"], "type": "indirect", "level": 3},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:73", "op": ["R", "A"], "type": "indirect", "level": 3},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:74", "op": ["W"], "type": "indirect", "level": 3},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:77", "op": ["W"], "type": "indirect", "level": 3},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:89", "op": ["R"], "type": "direct", "level": 3}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:89", "op": ["R", "A"], "type": "direct", "level": 3}
       ]
     },
     {
@@ -51,10 +51,10 @@
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:61", "op": ["W"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:62", "op": ["W"], "type": "indirect", "level": 2},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:73", "op": ["R"], "type": "indirect", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:73", "op": ["R", "A"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:74", "op": ["W"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:77", "op": ["W"], "type": "indirect", "level": 2},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:89", "op": ["R"], "type": "direct", "level": 2},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:89", "op": ["R", "A"], "type": "direct", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:92", "op": ["A"], "type": "direct", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:106", "op": ["A"], "type": "direct", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:108", "op": ["A"], "type": "direct", "level": 2}
@@ -79,11 +79,11 @@
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:61", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:62", "op": ["W"], "type": "indirect", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:73", "op": ["R"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:73", "op": ["R", "A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:74", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:77", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:88", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:89", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:89", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:92", "op": ["A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:98", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_91-arrayloop2_racefree.c:106", "op": ["A"], "type": "direct", "level": 1},
