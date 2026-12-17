@@ -8,6 +8,7 @@
       "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:110",
       "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:110",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:37", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:41", "op": ["R", "W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:43", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:46", "op": ["R"], "type": "indirect", "level": 1},
@@ -70,6 +71,7 @@
       "decl": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:30",
       "impl": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:110",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:37", "op": ["A"], "type": "indirect", "level": 2},
         {"line": "DRPBench/sv-benchmarks/c/ldv-races/race-2_4-container_of.c:56", "op": ["A"], "type": "indirect", "level": 2}
       ]
     },
