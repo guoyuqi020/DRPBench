@@ -10,7 +10,7 @@
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:58", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:79", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:81", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:81", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:93", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:105", "op": ["W"], "type": "indirect", "level": 1}
       ]
@@ -21,7 +21,7 @@
       "decl": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:41",
       "impl": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:41",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:49", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:49", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:76", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:93", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/loop-tiling-eq.wvr.c:105", "op": ["W"], "type": "indirect", "level": 1}
