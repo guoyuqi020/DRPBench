@@ -17,6 +17,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct.c:37",
       "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct.c:37",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct.c:23", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct.c:24", "op": ["W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct.c:25", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-struct.c:38", "op": ["R", "A"], "type": "direct", "level": 1}
