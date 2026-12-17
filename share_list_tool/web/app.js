@@ -46,6 +46,14 @@ function fmtTime(ts) {
   const p = n => String(n).padStart(2, '0');
   return `${p(d.getHours())}:${p(d.getMinutes())}`;
 }
+/* ISO 时间（changed_at / reviewed_at）→ 本地 "MM-DD HH:mm" */
+function fmtIso(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 function basename(p) { return String(p).split('/').pop(); }
 function shorten(s, n = 28) {
   s = String(s);
@@ -127,6 +135,7 @@ const state = {
   save: { dirty: false, saving: false, phase: null, lastError: null },   // phase: check（并发检测）| put（请求中）
   job: null,             // 最近的提交任务
   jobPollTimer: null,
+  pendingReviewJob: null,   // 标记审阅后的提交任务 id：结束后重新取审阅状态
   index: null,           // §6.2 派生索引
   modalOpen: false,
 };
@@ -1207,14 +1216,15 @@ function renderSuitesBar() {
   const suites = suitesOf();
   const cur = state.unit ? (currentUnitSummary() || {}).suite : null;
   $('#suites').innerHTML = [...suites].map(([name, us]) => {
-    const r = us.filter(u => u.reviewed).length, races = us.reduce((a, u) => a + u.races, 0), todo = us.reduce((a, u) => a + unitTodoCount(u), 0);
-    return `<div class="seg${name === cur ? ' active' : ''}" style="flex:${us.length}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length} · race ${races} · 待确认 ${todo} · 点击：在列表中定位并把「下一个未审阅」限定到该套件（再点一次取消）"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div>`;
+    const r = us.filter(u => u.reviewed).length, races = us.reduce((a, u) => a + u.races, 0), todo = us.reduce((a, u) => a + unitTodoCount(u), 0), st = us.filter(u => u.reviewed_stale).length;
+    return `<div class="seg${name === cur ? ' active' : ''}" style="flex:${us.length}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length}${st ? `（${st} 个审阅后有改动）` : ''} · race ${races} · 待确认 ${todo} · 点击：在列表中定位并把「下一个未审阅」限定到该套件（再点一次取消）"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div>`;
   }).join('');
 }
 function renderProgress() {
   const n = state.units.length, r = state.units.filter(u => u.reviewed).length, gen = state.units.filter(u => u.exists).length;
-  $('#progressLabel').innerHTML = `已审阅 <b>${r}</b> / ${n}<small>已生成 ${gen}</small>`;
-  $('#progressBar').title = `已审阅 ${r} / ${n}`;
+  const stale = state.units.filter(u => u.reviewed_stale).length;
+  $('#progressLabel').innerHTML = `已审阅 <b>${r}</b> / ${n}<small>已生成 ${gen}${stale ? ` · 审阅后有改动 ${stale}` : ''}</small>`;
+  $('#progressBar').title = `已审阅 ${r} / ${n}${stale ? ` · ${stale} 个审阅之后被改动过，不再计入` : ''}`;
   $('#progressBar > i').style.width = (n ? r / n * 100 : 0) + '%';
   renderScope();
 }
@@ -1234,16 +1244,18 @@ function setSuiteScope(name) {
 }
 function rowHtml(u) {
   const cur = state.unit && state.unit.unit === u.json;
-  const reviewed = u.reviewed, partial = u.dir_unit && !u.reviewed && u.reviewed_members.length > 0;
-  const st = reviewed ? icon('check') : partial ? icon('half') : icon('circle');
+  /* reviewed / reviewed_stale 来自 /api/units（已按"审阅后是否被改动"判定）：审阅后有改动的行既不是绿色也未审阅的空心圆，而是琥珀色警示 */
+  const reviewed = !!u.reviewed, stale = !!u.reviewed_stale, partial = u.dir_unit && !u.reviewed && u.reviewed_members.length > 0;
+  const st = reviewed ? icon('check') : stale ? icon('warn') : partial ? icon('half') : icon('circle');
   const name = u.dir_unit ? `${basename(u.suite)}/<small>${u.members.length} 个文件 · ${u.reviewed_members.length}/${u.members.length}</small>` : esc(basename(u.members[0]));
   let badges = '';
   if (u.races) badges += `<span class="badge race" title="${u.races} 条 race 标注（已覆盖 ${u.races_covered}）">${icon('flag', 'sm')}${u.races}</span>`;
   const todo = unitTodoCount(u);
   if (todo) badges += `<span class="badge warn" title="待确认 ${todo} 条（A 类使用点 ${u.a_uses} · 分析备注 ${u.uncertain} · 校验警告 ${unitWarnings(u)}）">!${todo}</span>`;
   if (!u.exists) badges += `<span class="badge missing">未生成</span>`;
-  const cls = ['row', reviewed ? 'reviewed' : '', partial ? 'partial' : '', cur ? 'active' : '', u.exists ? '' : 'missing'].join(' ');
-  return `<div class="${cls}" data-json="${esc(u.json)}" title="${esc(u.json)}${u.dir_unit ? ` · 目录单元：${u.members.length} 个 .c 共用一个 JSON，共 ${u.lines.toLocaleString()} 行` : ` · ${u.lines} 行`}"><span class="st">${st}</span><span class="name">${name}</span><span class="badges">${badges}</span></div>`;
+  const cls = ['row', reviewed ? 'reviewed' : '', stale ? 'stale' : '', partial ? 'partial' : '', cur ? 'active' : '', u.exists ? '' : 'missing'].join(' ');
+  const staleNote = stale ? ` · 审阅之后有改动${u.changed_at ? '（' + fmtIso(u.changed_at) + '）' : ''}，不再算已审阅；重新标记即可` : '';
+  return `<div class="${cls}" data-json="${esc(u.json)}" title="${esc(u.json)}${u.dir_unit ? ` · 目录单元：${u.members.length} 个 .c 共用一个 JSON，共 ${u.lines.toLocaleString()} 行` : ` · ${u.lines} 行`}${esc(staleNote)}"><span class="st">${st}</span><span class="name">${name}</span><span class="badges">${badges}</span></div>`;
 }
 function renderFileList() {
   const { filter, search, collapsed } = state.list;
@@ -1255,7 +1267,8 @@ function renderFileList() {
     any = true;
     const r = us.filter(u => u.reviewed).length;
     const closed = collapsed.has(name);
-    html += `<div class="suite-head${closed ? ' closed' : ''}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length} · race ${us.reduce((a, u) => a + u.races, 0)} · 待确认 ${us.reduce((a, u) => a + unitTodoCount(u), 0)}${state.list.suite === name ? ' · 已设为「下一个未审阅」的范围' : ''}">${icon('chev', 'sm chev')}<span class="name">${esc(name)}</span><span class="cnt num">${r} / ${us.length}</span><div class="bar"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div></div>`;
+    const st = us.filter(u => u.reviewed_stale).length;
+    html += `<div class="suite-head${closed ? ' closed' : ''}" data-suite="${esc(name)}" title="${esc(name)} · 已审阅 ${r} / ${us.length}${st ? `（${st} 个审阅后有改动）` : ''} · race ${us.reduce((a, u) => a + u.races, 0)} · 待确认 ${us.reduce((a, u) => a + unitTodoCount(u), 0)}${state.list.suite === name ? ' · 已设为「下一个未审阅」的范围' : ''}">${icon('chev', 'sm chev')}<span class="name">${esc(name)}</span><span class="cnt num">${r} / ${us.length}</span><div class="bar"><i style="width:${(r / us.length * 100).toFixed(1)}%"></i></div></div>`;
     if (!closed) html += shown.map(rowHtml).join('');
   }
   if (!any) html = '<div class="fl-empty">没有匹配的文件</div>';
@@ -1300,23 +1313,44 @@ function updateSaveButton() {
   const errs = idx ? idx.clientErrors.length : 0;
   $('#btnSave').disabled = !state.unit || state.save.saving || (!state.save.dirty) || errs > 0 || state.branch !== 'share-list-gt';
 }
+/* 当前单元的审阅状态，以服务端判定为准（reviewstate.py）：
+   - reviewed：算已审阅（文件标记为真且审阅之后没有被改动）；
+   - flag：文件里记录的标记（审阅后被改动时仍为真，所以「取消已审阅」仍可用）；
+   - stale：审阅之后有改动（reviewed 为假、flag 为真），changedAt 为那次改动的时间；
+   - 目录单元按成员判定：members[当前成员]；all = 全部成员都算已审阅。
+   旧服务端没有 review_state 时退回文件里的标记。 */
+function memberReviewState(member) {
+  const rs = state.unit && state.unit.review_state;
+  const ms = rs && rs.members ? rs.members[member] : null;
+  const flag = !!(state.data && (state.data.reviewed_members || {})[member]);
+  return { reviewed: ms ? !!ms.reviewed : flag, flag, stale: ms ? !!ms.stale : false, changedAt: ms ? ms.changed_at || null : null };
+}
 function reviewedState() {
-  if (!state.unit || !state.data) return { reviewed: false, all: false };
+  if (!state.unit || !state.data) return { reviewed: false, flag: false, stale: false, changedAt: null, all: false, partial: false };
+  const rs = state.unit.review_state || null;
   if (state.unit.dir_unit) {
+    const cur = memberReviewState(state.member);
     const rm = state.data.reviewed_members || {};
-    return { reviewed: !!rm[state.member], all: !!state.data.reviewed, partial: Object.keys(rm).length > 0 };
+    const anyStale = rs && rs.members ? Object.values(rs.members).some(m => m && m.stale) : false;
+    return { ...cur, all: rs ? !!rs.reviewed : !!state.data.reviewed, partial: Object.keys(rm).length > 0, anyStale };
   }
-  return { reviewed: !!state.data.reviewed, all: !!state.data.reviewed };
+  const flag = !!state.data.reviewed;
+  return { reviewed: rs ? !!rs.reviewed : flag, flag, stale: rs ? !!rs.stale : false, changedAt: rs ? rs.changed_at || null : null, uncommitted: rs ? !!rs.uncommitted : false, all: rs ? !!rs.reviewed : flag };
 }
 function renderMarkButton() {
   const b = $('#btnMark');
   const rs = reviewedState();
   const dir = isDirUnit();
-  b.classList.toggle('done', rs.reviewed);
   /* Marking also saves and commits unsaved edits, so say so when there are any. */
   const save = state.save.dirty ? '保存并' : '';
-  b.innerHTML = rs.reviewed ? `${icon('check')}已审阅 ▾` : `${icon('check')}${dir ? `${save}标记当前文件已审阅` : `${save}标记已审阅`}`;
-  b.title = rs.reviewed ? '点击：取消已审阅 / 重新标记' : (dir ? '标记当前文件已审阅并保存 (Ctrl+M)' : '标记已审阅并保存 (Ctrl+M)');
+  b.classList.toggle('done', rs.reviewed);
+  b.classList.toggle('stale', !rs.reviewed && rs.flag);
+  if (rs.reviewed) b.innerHTML = `${icon('check')}已审阅 ▾`;
+  else if (rs.flag) b.innerHTML = `${icon('warn')}${dir ? `${save}重新标记当前文件已审阅` : `${save}重新标记已审阅`} ▾`;   // 审阅后有改动：文件标记仍为真
+  else b.innerHTML = `${icon('check')}${dir ? `${save}标记当前文件已审阅` : `${save}标记已审阅`}`;
+  b.title = rs.reviewed ? '点击：取消已审阅 / 重新标记'
+    : rs.flag ? `审阅之后有改动（${rs.changedAt ? fmtIso(rs.changedAt) : '尚未提交'}），不再算已审阅：点击重新标记（${save ? '保存并' : ''}标记已审阅）或取消已审阅 (Ctrl+M)`
+    : (dir ? '标记当前文件已审阅并保存 (Ctrl+M)' : '标记已审阅并保存 (Ctrl+M)');
   b.disabled = !state.unit || state.save.saving;
 }
 function renderModeCtl() {
@@ -1413,8 +1447,12 @@ function renderCodeHeader() {
   const m = $('#members');
   if (isDirUnit()) {
     m.hidden = false;
-    const rm = state.data.reviewed_members || {};
-    m.innerHTML = state.unit.members.map(p => `<button data-member="${esc(p)}" class="${p === state.member ? 'on' : ''}" title="${esc(p)}">${rm[p] ? icon('check', 'sm') : ''}${esc(memberLabel(p))}</button>`).join('');
+    m.innerHTML = state.unit.members.map(p => {
+      const ms = memberReviewState(p);
+      const mark = ms.reviewed ? icon('check', 'sm') : ms.stale ? icon('warn', 'sm stale') : '';
+      const note = ms.stale ? ` · 审阅之后有改动${ms.changedAt ? '（' + fmtIso(ms.changedAt) + '）' : ''}，不再算已审阅` : ms.flag ? ' · 已审阅' : '';
+      return `<button data-member="${esc(p)}" class="${p === state.member ? 'on' : ''}${ms.stale ? ' stale' : ''}" title="${esc(p)}${esc(note)}">${mark}${esc(memberLabel(p))}</button>`;
+    }).join('');
   } else { m.hidden = true; m.innerHTML = ''; }
   $$('#levels button').forEach(b => b.classList.toggle('on', +b.dataset.lv === state.view.levelMax));
   const lg = $('#legend');
@@ -1436,6 +1474,8 @@ function renderBanners() {
   if (!state.unit.exists) html += `<div class="banner warn">${icon('warn', 'sm')}这个文件的 share_list.json 还没有生成。你可以直接开始标注，保存时会创建文件。</div>`;
   if (state.unit.hints && state.unit.hints[state.member] == null && !hintsBannerClosed) html += `<div class="banner info">${icon('info', 'sm')}没有预分析提示数据，行级建议按行文本推断。<button class="x" data-close="hints" title="关闭">${icon('x', 'sm')}</button></div>`;
   if (idx && idx.clientErrors.length) html += `<div class="banner err" data-goto="todo">${icon('error', 'sm')}这个文件有 ${idx.clientErrors.length} 个校验错误，修正后才能保存。点击查看。</div>`;
+  const rs = reviewedState();
+  if (rs.stale) html += `<div class="banner warn" data-mark="stale">${icon('warn', 'sm')}审阅之后有改动${rs.changedAt ? '（' + esc(fmtIso(rs.changedAt)) + '）' : ''}，这个文件不再算已审阅。${isDirUnit() ? '重新标记当前文件' : '重新标记'}或取消已审阅。</div>`;
   host.innerHTML = html;
   requestAnimationFrame(updateWindow);
 }
@@ -2231,6 +2271,7 @@ async function loadUnit(resp, opts = {}) {
     nlines: resp.nlines || {},
     races: resp.races || [], hints: resp.hints || {}, notes: resp.notes || [], errors: resp.errors || [], warnings: resp.warnings || [],
     todo: resp.todo || null,   // 待确认清单（带 id 与确认状态）；旧服务端没有
+    review_state: resp.review_state || null,   // 审阅状态明细（reviewstate.py）；旧服务端没有
   };
   state.data = clone(resp.data);
   state.loadedShareList = clone(resp.data.share_list);
@@ -2283,6 +2324,8 @@ async function refreshUnits(quiet = true) {
     const resp = await API.get('/api/units');
     state.branch = resp.branch;
     state.units = resp.units;
+    /* 标记审阅后的提交还没完成时，服务端仍会报"审阅后有改动"：保持本地的已审阅显示，等任务结束再校准 */
+    if (state.pendingReviewJob != null && state.unit) updateUnitSummary(state.unit.review_state);
     renderTopbar(); renderFileList();
     if (state.units.some(u => u.warnings == null)) setTimeout(() => refreshUnits(true), 5000);
   } catch (e) {
@@ -2331,14 +2374,26 @@ async function save(mark = [], unmark = [], opts = {}) {
     state.save.dirty = false; state.save.lastError = null; state.serverErrors = [];
     state.unit.exists = true;
     if (put.todo) state.unit.todo = put.todo;                // 保存后重新计算的待确认清单：已确认项立即消失
+    if (put.review_state) state.unit.review_state = put.review_state;   // 保存后的审阅状态是准的（普通保存不改 reviewed_at → 已审阅文件变为"审阅后有改动"）
+    /* 刚标记审阅时，响应里的状态仍是"审阅后有改动"（标注改动与审阅记录都还未提交，reviewstate 把它算作改动）；
+       提交完成后才算已审阅。所以标记保存后先按已审阅显示，等提交任务结束再以服务端为准 */
+    state.pendingReviewJob = mark.length && put.job ? put.job.id : null;
+    if (mark.length) {
+      const opt = Object.assign({}, put.review_state || {}, { reviewed: true, flag: true, stale: false, changed_at: null, uncommitted: true });
+      if (state.unit.dir_unit) {
+        opt.members = Object.assign({}, opt.members || {}, { [state.member]: { reviewed: true, stale: false, changed_at: null } });
+        opt.reviewed = state.unit.members.every(m => opt.members[m] && opt.members[m].reviewed);
+      }
+      state.unit.review_state = opt;
+    }
     state.job = put.job;
     startJobPolling();
     if (state.view.mode === 'json') setMode('code');
     rebuild(); renderAll();
-    updateUnitSummary();
+    updateUnitSummary(state.unit.review_state);
     toast('已保存，已加入提交队列', 'ok');
     setTimeout(() => refreshUnits(true), 500);
-    refreshServerChecks();   // 服务端独有的警告（变量清单等）按新文件重算，不等重新打开
+    if (!mark.length) refreshServerChecks();   // 服务端独有的警告（变量清单等）按新文件重算，不等重新打开；标记保存的等提交任务结束（见 pollJobs）
     return true;
   } catch (e) {
     if (e.status === 400 && e.payload && Array.isArray(e.payload.errors)) {
@@ -2365,15 +2420,26 @@ async function refreshServerChecks() {
     state.unit.errors = resp.errors || [];
     state.unit.nlines = resp.nlines || state.unit.nlines;
     if (resp.todo) state.unit.todo = resp.todo;
-    if (!state.save.dirty && !state.save.saving) { state.serverErrors = resp.errors || []; rebuild(); renderAll(); }
+    if (resp.review_state) state.unit.review_state = resp.review_state;
+    if (!state.save.dirty && !state.save.saving) {
+      state.serverErrors = resp.errors || [];
+      const u = currentUnitSummary();
+      if (u) updateUnitSummary(resp.review_state);
+      rebuild(); renderAll(); renderFileList();
+    }
   } catch (e) { /* 静默：下次打开时重算 */ }
 }
-function updateUnitSummary() {
+function updateUnitSummary(rs) {
   const u = currentUnitSummary();
   if (!u) return;
   const d = state.data;
-  u.exists = true; u.reviewed = !!d.reviewed; u.reviewed_at = d.reviewed_at;
-  u.reviewed_members = Object.keys(d.reviewed_members || {}).sort();
+  /* 审阅状态以服务端为准：reviewed = 算已审阅，reviewed_stale / changed_at 说明审阅后被改动；目录单元只列仍算已审阅的成员 */
+  u.exists = true;
+  u.reviewed = rs ? !!rs.reviewed : !!d.reviewed;
+  u.reviewed_stale = rs ? !!rs.stale : false;
+  u.changed_at = rs ? rs.changed_at || null : null;
+  u.reviewed_at = d.reviewed_at;
+  u.reviewed_members = rs && rs.members ? Object.keys(rs.members).filter(m => rs.members[m] && rs.members[m].reviewed).sort() : Object.keys(d.reviewed_members || {}).sort();
   u.races_covered = state.index.raceStatus.filter(s => s.covered).length;
   u.races = state.unit.races.length;
   /* 列表角标只数尚未确认的条目（与服务端 /api/units 的口径一致） */
@@ -2405,7 +2471,11 @@ async function pollJobs() {
     const mine = state.unit ? jobs.filter(j => j.json === state.unit.unit) : [];
     const latest = mine.slice(-1)[0];
     if (latest && (!state.job || latest.id > state.job.id)) state.job = latest;
-    if (state.job && ['done', 'skipped', 'failed'].includes(state.job.state)) stopJobPolling();
+    if (state.job && ['done', 'skipped', 'failed'].includes(state.job.state)) {
+      stopJobPolling();
+      /* 标记审阅后的提交已完成：以服务端重新判定的审阅状态为准（提交记录了审阅 → 已审阅） */
+      if (state.pendingReviewJob != null && state.job.id === state.pendingReviewJob) { state.pendingReviewJob = null; refreshUnits(true); refreshServerChecks(); }
+    }
   } catch (e) { /* 静默，下次再试 */ }
   renderPills(); renderStatus();
 }
@@ -2429,7 +2499,8 @@ async function markReviewed(member = state.member) {
 }
 async function unmarkReviewed(member) { await save([], [member]); }
 async function markAllMembers() {
-  const remaining = state.unit.members.filter(m => !(state.data.reviewed_members || {})[m]);
+  const rsAll = state.unit.review_state;
+  const remaining = state.unit.members.filter(m => rsAll && rsAll.members ? !(rsAll.members[m] && rsAll.members[m].reviewed) : !(state.data.reviewed_members || {})[m]);
   const ok = await showModal({ title: '标记全部成员已审阅？', body: `将把 ${remaining.length} 个尚未审阅的成员文件一并标记为已审阅（一次提交）。`, buttons: [{ label: '取消', value: false }, { label: '全部标记', value: true, kind: 'primary' }] });
   if (ok) await save(state.unit.members, []);
 }
@@ -2507,7 +2578,7 @@ function toast(msg, kind = '') {
   el.className = 'toast ' + kind;
   el.textContent = msg;
   host.append(el);
-  while (host.children.length > 3) host.firstChild.remove();
+  while (host.children.length > 3 && host.firstChild) host.firstChild.remove();
   setTimeout(() => el.remove(), 4000);
 }
 
@@ -2574,13 +2645,18 @@ function renderMarkMenu() {
   let html = '';
   const save = state.save.dirty ? '保存并' : '';  // every mark action also saves and commits
   if (dir) {
-    const cur = !!(state.data.reviewed_members && state.data.reviewed_members[state.member]);
-    html += `<button data-mark="current">${cur ? `${save}重新标记当前文件（刷新时间）` : `${save}标记当前文件已审阅`}</button>`;
-    if (cur) html += `<button class="danger" data-unmark="current">取消当前文件的已审阅</button>`;
-    html += `<button data-mark="all">${save}标记全部成员已审阅（${Object.keys(state.data.reviewed_members || {}).length}/${state.unit.members.length}）</button>`;
-    if (state.data.reviewed) html += `<button class="danger" data-unmark="all">取消全部成员的已审阅</button>`;
-  } else if (rs.reviewed) html = `<button data-mark="current">${save}重新标记（刷新时间）</button><button class="danger" data-unmark="current">取消已审阅</button>`;
-  else html = `<button data-mark="current">${save}标记已审阅</button>`;
+    const cur = memberReviewState(state.member);
+    if (cur.stale) html += `<div class="note">审阅之后有改动${cur.changedAt ? '（' + esc(fmtIso(cur.changedAt)) + '）' : ''}，不再算已审阅</div>`;
+    html += `<button data-mark="current">${cur.flag ? `${save}重新标记当前文件${cur.stale ? '已审阅' : '（刷新时间）'}` : `${save}标记当前文件已审阅`}</button>`;
+    if (cur.flag) html += `<button class="danger" data-unmark="current">取消当前文件的已审阅</button>`;   // 文件标记仍为真
+    const rsAll = state.unit.review_state;
+    const doneCount = rsAll && rsAll.members ? state.unit.members.filter(m => rsAll.members[m] && rsAll.members[m].reviewed).length : Object.keys(state.data.reviewed_members || {}).length;
+    html += `<button data-mark="all">${save}标记全部成员已审阅（${doneCount}/${state.unit.members.length}）</button>`;
+    if (Object.keys(state.data.reviewed_members || {}).length) html += `<button class="danger" data-unmark="all">取消全部成员的已审阅</button>`;
+  } else if (rs.flag) {   // 已审阅，或审阅后有改动（标记仍为真）
+    if (rs.stale) html += `<div class="note">审阅之后有改动${rs.changedAt ? '（' + esc(fmtIso(rs.changedAt)) + '）' : ''}，不再算已审阅</div>`;
+    html += `<button data-mark="current">${save}重新标记${rs.stale ? '已审阅' : '（刷新时间）'}</button><button class="danger" data-unmark="current">取消已审阅</button>`;
+  } else html = `<button data-mark="current">${save}标记已审阅</button>`;
   $('#markMenu').innerHTML = html;
 }
 function bindEvents() {
@@ -2613,7 +2689,7 @@ function bindEvents() {
   $('#btnMark').addEventListener('click', () => {
     const rs = reviewedState();
     if (!state.unit) return;
-    if (!rs.reviewed && !(isDirUnit() && Object.keys(state.data.reviewed_members || {}).length)) { markReviewed(); return; }
+    if (!rs.flag) { markReviewed(); return; }   // 从未标记过：直接标记；已审阅或审阅后有改动（标记仍为真）：菜单里重新标记 / 取消
     renderMarkMenu(); const m = $('#markMenu'); m.hidden = !m.hidden;
   });
   $('#markMenu').addEventListener('click', e => {
@@ -2821,6 +2897,9 @@ async function boot() {
   if (hash.get('demo') === 'popup' && hash.get('line')) openPopup({ line: +hash.get('line'), selText: hash.get('sel') || '' });
   if (hash.get('demo') === 'select' && hash.get('line')) demoSelect(+hash.get('line'), +(hash.get('to') || hash.get('line')));
   if (hash.get('demo') === 'accept' && hash.get('line')) demoAccept(+hash.get('line'));
+  const demos = (hash.get('demo') || '').split(',');   // demo 钩子可以用逗号组合（如 stale,markmenu）
+  if (demos.includes('stale')) demoStale();                 // 测试钩子：把当前单元在内存里标成"审阅后有改动"
+  if (demos.includes('markmenu')) { renderMarkMenu(); $('#markMenu').hidden = false; }
   if (hash.get('demo') === 'confirm') {   // 测试钩子：在内存里确认第一条待处理条目（不保存）
     const t = state.index.toConfirm;
     const it = [...t.aUses, ...t.notes, ...t.warnings, ...t.flags].find(x => !x.confirmed && x.id != null);
@@ -2829,7 +2908,7 @@ async function boot() {
   if (hash.get('showconfirmed')) { state.view.showConfirmed = true; renderTodo(); }
   if (hash.get('focus') && state.index) { state.view.focusKey = hash.get('focus'); applyFocusClasses(); renderCards(); renderCodeHeader(); }
   if (hash.get('suite') && suitesOf().has(hash.get('suite'))) setSuiteScope(hash.get('suite'));   // 启动时限定「下一个未审阅」的套件范围
-  if (hash.get('debug') && !/DEBUG/.test(document.title)) document.title = 'DEBUG ' + JSON.stringify({ dirty: state.save.dirty, pending: state.index ? state.index.toConfirm.pending : null, confirmed: state.data ? (state.data.confirmed || null) : null, popup: state.popup ? [state.popup.lineFrom, state.popup.lineTo] : null });
+  if (hash.get('debug') && !/DEBUG/.test(document.title)) document.title = 'DEBUG ' + JSON.stringify({ dirty: state.save.dirty, pending: state.index ? state.index.toConfirm.pending : null, confirmed: state.data ? (state.data.confirmed || null) : null, popup: state.popup ? [state.popup.lineFrom, state.popup.lineTo] : null, review: state.unit ? (({ reviewed, flag, stale }) => ({ reviewed, flag, stale }))(reviewedState()) : null, next: nextUnreviewedTargets()[0] ? nextUnreviewedTargets()[0].json.split('/').pop() : null });
   setInterval(() => refreshUnits(true), 60000);
 }
 /* 测试钩子（#demo=select&line=A&to=B）：用真实布局在 A–B 行之间构造一个选区并派发 mouseup，
@@ -2852,6 +2931,18 @@ function demoSelect(from, to) {
     info.popup = state.popup ? [state.popup.lineFrom, state.popup.lineTo] : null;
   } catch (e) { info.err = String(e && e.stack || e); }
   document.title = 'DEBUG ' + JSON.stringify(info);
+}
+/* 测试钩子（#demo=stale）：不经过 git，把当前单元的审阅状态在内存里改成"审阅之后有改动"，用于检查列表行、进度、按钮与菜单 */
+function demoStale() {
+  if (!state.unit) return;
+  const at = new Date(Date.now() - 3600 * 1000).toISOString();
+  const u = currentUnitSummary();
+  if (u) { u.reviewed = false; u.reviewed_stale = true; u.changed_at = at; }
+  if (state.unit.dir_unit) {
+    const ms = {}; state.unit.members.forEach(m => { ms[m] = { reviewed: false, stale: state.data.reviewed_members && !!state.data.reviewed_members[m], changed_at: state.data.reviewed_members && state.data.reviewed_members[m] ? at : null }; });
+    state.unit.review_state = { reviewed: false, flag: !!state.data.reviewed, stale: true, changed_at: null, uncommitted: false, members: ms };
+  } else state.unit.review_state = { reviewed: false, flag: !!state.data.reviewed, stale: !!state.data.reviewed, changed_at: state.data.reviewed ? at : null, uncommitted: false };
+  renderAll(); renderFileList();
 }
 /* 测试钩子（#demo=accept&line=N）：先滚动，再在第 N 行打开弹层并接受（只改内存，不保存），
    把接受前后的 scrollTop 写进 document.title，用于验证编辑后代码区不会跳回顶部 */

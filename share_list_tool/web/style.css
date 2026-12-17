@@ -192,6 +192,15 @@ a:hover, .linkish:hover { color: var(--fg); text-decoration: underline; }
 .row.reviewed .st, .row.reviewed .name { color: var(--ok); }
 .row.reviewed .name { font-weight: 600; }
 .row.reviewed.active { background: var(--ok-bg); border-left-color: var(--ok); }
+/* 审阅之后有改动：不再算已审阅，但要与"从未审阅"区分——琥珀色底、警示图标 */
+.row.stale { background: var(--warn-bg); }
+.row.stale .st, .row.stale .name { color: var(--warn); }
+.row.stale .name { font-weight: 600; }
+.row.stale.active { background: var(--warn-bg); border-left-color: var(--ink); }
+.btn.ok.stale { box-shadow: inset 0 0 0 2px var(--warn-bg); }
+.members button.stale { color: var(--warn); }
+.members button .ic.stale { color: var(--warn); }
+.menu .note { padding: 4px 10px 2px; font-size: 11.5px; color: var(--warn); }
 .row .name { flex: 1; min-width: 0; font: 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row .name small { font: 11px var(--ui); color: var(--fg-muted); margin-left: 4px; }
 .row .badges { display: inline-flex; gap: 5px; font: 11px var(--mono); align-items: center; }

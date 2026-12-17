@@ -13,6 +13,8 @@
     #demo=select&line=A&to=B          启动后在 A–B 行构造真实选区并派发 mouseup，测试划选打开弹层（需要 #path）
     #demo=accept&line=N               启动后滚动、在第 N 行接受弹层（只改内存，不保存），把滚动位置写进 document.title
     #demo=confirm                    启动后在内存里确认第一条待处理条目（不保存），用于截图/检查
+    #demo=stale                      启动后把当前单元在内存里标成"审阅之后有改动"（不保存），用于检查列表行/按钮/菜单
+    #demo=markmenu                   启动后打开顶栏标记按钮的菜单（用于截图；可与 stale 用逗号组合：demo=stale,markmenu）
     #showconfirmed=1                 启动时打开待确认面板的「显示已确认」
     #debug                           把弹层 / dirty / 待处理数写进 document.title（配合 --dump-dom 检查）
     #demo=json                       启动后切换到 JSON 模式
