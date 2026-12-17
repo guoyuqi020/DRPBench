@@ -8,7 +8,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:21",
       "impl": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:21",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:82", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:82", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:87", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:102", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:105", "op": ["R"], "type": "direct", "level": 1},
@@ -21,7 +21,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:22",
       "impl": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:22",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:83", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:83", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:87", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:103", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/twostage_3.c:112", "op": ["R"], "type": "direct", "level": 1},
