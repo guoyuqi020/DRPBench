@@ -1,6 +1,7 @@
 {
   "reviewed": true,
-  "reviewed_at": "2026-12-17T11:05:56+08:00",
+  "reviewed_at": "2026-12-17T18:01:41+08:00",
+  "confirmed": ["A:d@DRPBench/sv-benchmarks/c/goblint-regression/02-base_26-malloc_struct.c:34"],
   "share_list": [
     {
       "key": "d.x",
