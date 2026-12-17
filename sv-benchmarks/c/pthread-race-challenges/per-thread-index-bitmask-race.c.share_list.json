@@ -19,7 +19,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask-race.c:21",
       "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask-race.c:21",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask-race.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask-race.c:25", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask-race.c:38", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-bitmask-race.c:56", "op": ["R"], "type": "direct", "level": 1}
       ]
