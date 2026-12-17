@@ -42,8 +42,8 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:9",
       "impl": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:9",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:25", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:26", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:25", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:26", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:27", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-lit/sssc12_variant-pthread.c:38", "op": ["W"], "type": "direct", "level": 1}
       ]
