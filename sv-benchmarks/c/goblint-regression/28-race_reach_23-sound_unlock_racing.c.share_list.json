@@ -30,8 +30,8 @@
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_23-sound_unlock_racing.c:55", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_23-sound_unlock_racing.c:56", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_23-sound_unlock_racing.c:57", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_23-sound_unlock_racing.c:58", "op": ["R"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_23-sound_unlock_racing.c:57", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_23-sound_unlock_racing.c:58", "op": ["A"], "type": "direct", "level": 1}
       ]
     },
     {
