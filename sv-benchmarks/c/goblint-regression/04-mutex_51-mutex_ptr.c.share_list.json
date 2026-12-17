@@ -44,11 +44,11 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:14",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:14",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:19", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:19", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:22", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:29", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:31", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_51-mutex_ptr.c:34", "op": ["R", "W"], "type": "direct", "level": 1}
       ]
