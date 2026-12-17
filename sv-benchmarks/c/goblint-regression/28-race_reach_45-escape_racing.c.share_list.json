@@ -38,6 +38,7 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_45-escape_racing.c:55",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_45-escape_racing.c:55",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_45-escape_racing.c:46", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_45-escape_racing.c:48", "op": ["R", "W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_45-escape_racing.c:56", "op": ["A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/28-race_reach_45-escape_racing.c:58", "op": ["R"], "type": "direct", "level": 1}
