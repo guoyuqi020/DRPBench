@@ -113,8 +113,8 @@
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:746", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:747", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:750", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:762", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:763", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:762", "op": ["R", "A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:763", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:821", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:823", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_get_pc8736x_gpio_set-set_ovfl.c:836", "op": ["R"], "type": "direct", "level": 1}
