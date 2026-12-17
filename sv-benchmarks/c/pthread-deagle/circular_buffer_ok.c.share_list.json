@@ -30,7 +30,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:21",
       "impl": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:21",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:32", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:32", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:37", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:50", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-deagle/circular_buffer_ok.c:52", "op": ["R"], "type": "direct", "level": 1},
