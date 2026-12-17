@@ -34,7 +34,7 @@
       "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:43",
       "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:43",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:51", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:51", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:81", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:96", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:108", "op": ["W"], "type": "indirect", "level": 1}
@@ -46,8 +46,8 @@
       "decl": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:44",
       "impl": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:44",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:59", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:67", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:59", "op": ["W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:67", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:82", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:96", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-more-vector-add.wvr.c:108", "op": ["W"], "type": "indirect", "level": 1}
