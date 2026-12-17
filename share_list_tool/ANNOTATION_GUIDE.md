@@ -43,14 +43,14 @@
 - 函数、函数参数、类型、宏、枚举常量；
 - 只在本线程内使用的局部变量和局部指针别名。
 
-**`heap` 的判定**：指针变量被赋予 `malloc` / `calloc` / `realloc`（或包装它们的分配函数）的结果，
-并且程序通过它（或它的别名）访问所指向的堆块，就追加 `"heap"`。
+**`heap` 的判定**：直接接收 `malloc` / `calloc` / `realloc`（或包装它们的分配函数）返回值的变量，
+追加 `"heap"`。由它拷贝出来的别名指针如果自己也是资源，照常列出，但**不加** `heap`。
 指向其他变量的指针（`p = &x`）不加 `heap`。
 
 ```c
 int *y;                      // 资源 y，type 在看到第 4 行后定为 ["global", "heap"]
 void *t(void *arg) {
-  *y = 8;                    // y: W（写堆块）+ R（读指针）→ ["R", "W"]，direct
+  *y = 8;                    // y: W（经它做的是纯写；读指针值不单独算 R），direct
 }
 int main() {
   y = malloc(sizeof(int));   // y: W（对指针本身赋值），direct
@@ -80,7 +80,8 @@ void pop(struct fifo *self) { self->head->next = 0; }       // 第 5 行
 第 4 行是 `q`、`q.head` 的写；第 5 行是 `q`、`q.head`、`q.head.next` 的写。节点的字段资源同样要展开：
 `q.head.next` 存在时，`q` 和 `q.head` 也必须存在。
 
-**一个堆块只有一个根。** 辅助函数里先分配、再初始化、最后交出去的堆块，属于最终保存它的那个资源：
+**一个堆块只有一个根：直接接收分配结果的那个变量。** 辅助函数里先分配、再初始化、最后 `return` 交出去的堆块，
+接收返回值的一方成为根，辅助函数里的局部指针只是中转，不单独列为资源：
 
 ```c
 struct s *new(int x) {                       // 第 1 行
@@ -93,6 +94,20 @@ slot[k] = new(1);                            // 第 5 行（slot 是全局的指
 
 `p` 只是临时的持有者，不单独列为资源。第 3 行是 `slot.datum` 的写（`indirect`），第 2 行不算对 `slot` 的访问，
 第 5 行是 `slot` 的写。同理，`q->head = new_node();` 之后节点初始化里的访问都属于 `q.head.*`。
+
+反过来，如果直接接收分配结果的变量自己就是资源，它就是堆块的根，哪怕块后来又被拷贝给了别的指针：
+
+```c
+int *p, *q;                                   // 第 1 行，全局
+void *t_fun(void *arg) {
+  int *a = malloc(sizeof(int));               // 第 3 行：a 是根，["escape_local", "heap"]
+  p = a; q = a;                              // 第 4 行：a 记 ["R", "A"]（值被读走，地址被交给 p、q）
+  pthread_mutex_lock(a);                      // 假设 a 指向互斥锁：a 记 ["R", "W"]（direct）
+}
+```
+
+这里 `p`、`q` 是普通全局指针（不带 `heap`）。通过它们发生的访问记在 `p` / `q` 上（`direct`，op 见第 4 节），
+同时作为经别名的访问记在根 `a` 上（`indirect`，op 相同）。
 
 **指针数组**同理，数组本身就是根：`struct s *slot[10]; slot[k] = new(1); slot[j]->next` 记为
 `slot`（`["global", "heap"]`）和 `slot.next` 的访问，节点里的其他字段记为 `slot.next.datum` 这样的路径。
@@ -133,9 +148,9 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
 
 | op | 含义 | 例子 |
 |---|---|---|
-| `R` | 读取 | `if (x)`、`y = x + 1`、按值传参 `f(x)`、读指针 `p->b` 中的 `p` |
-| `W` | 写入 | 赋值左值 `x = 1`；`x.b = 1` 对 `x` 和 `x.b` 都是 `W`；`p = malloc(..)` 对 `p` 是 `W` |
-| `R` + `W` | 读后写 | `x++`、`x--`、`x += 1`；`*p = *p + 1`（对 `p` 指向的对象是 `R`+`W`，对 `p` 自己是 `R`） |
+| `R` | 读取 | `if (x)`、`y = x + 1`、按值传参 `f(x)`；经资源指针读 `printf("%d", *p)`、`p->f` |
+| `W` | 写入 | 赋值左值 `x = 1`；`x.b = 1` 对 `x` 和 `x.b` 都是 `W`；`p = malloc(..)` 对 `p` 是 `W`；经资源指针纯写 `*p = 8`、`p->f = 1` |
+| `R` + `W` | 读后写 | `x++`、`x--`、`x += 1`；经资源指针读改写 `(*p)++`、`*p = *p + 1`（`p` 和它指向的资源根都记 `R`+`W`） |
 | `A` | 取地址，地址交给了别处 | `pthread_create(.., &s)`；`f(&x)`；`p = &x`；`arr[0] = &x` |
 | `R` + `W` | 同步对象被同步 API 使用 | `pthread_mutex_lock(&m)`、`pthread_cond_wait(&c, &m)`、`sem_post(&s)` |
 | `W` | 经指针写入内存的库函数 | `strcpy(v, ..)`、`memcpy(d, ..)`、`memset(d, 0, n)` 对 `v` / `d` 是 `W` |
@@ -145,12 +160,30 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
 - 取成员的地址时，整体和字段都记 `A`：`f(&a.b)` 是 `a` 的 `A`，也是 `a.b` 的 `A`。
 - 声明的初始化式如果引用了别的资源，那是被引用资源的 use：`int *p = &x;` 是 `x` 的 `A`，`int y = x + 1;`
   是 `x` 的 `R`。“初始化式不算 use”说的只是被声明的变量自己。
-- 同步接口只对同步对象本身记 `R` + `W`：`pthread_mutex_lock(&m)`、`pthread_cond_wait(&c, &m)`（`c` 和 `m` 都是）。
-  其他参数按普通函数处理：`pthread_mutex_init(&m, &attr)` 里 `attr` 记 `R`（只被读取）；
+- 同步接口只对同步对象本身记 `R` + `W`，不加 `A`：`pthread_mutex_lock(&m)`、`pthread_mutex_trylock(&m)`、
+  `pthread_mutex_init(&m, ..)`、`pthread_cond_wait(&c, &m)`（`c` 和 `m` 都是）、`pthread_rwlock_rdlock(&rw)` 等
+  `pthread_{mutex,cond,rwlock,spin,barrier}_*` 接口；函数名和括号之间有空格也一样。
+  其他参数按普通函数处理：`pthread_mutex_init(&m, &attr)` 里 `attr` 记 `A`（地址被交给函数）；
   `pthread_mutexattr_init(&attr)`、`pthread_mutexattr_settype(&attr, ..)` 是 `attr` 的 `W`。
   属性对象（`pthread_mutexattr_t` 等）不是同步对象，但它仍然是全局或 static 变量，照常列为资源。
-- 把指针按值交给 `pthread_create` 作为线程参数（`pthread_create(.., thread, p)`）：这是 `p` 所指堆块的地址
-  交给新线程的时刻，对 `p` 记 `R` 和 `A`。
+- `&x` 作为实参时的三分法：`x` 是同步对象且这是同步接口 → `R` + `W`；已知会写入 `x` 的库函数
+  （`scanf` 一族、`pthread_*attr_init` / `pthread_*attr_set*`、`strcpy` / `memcpy` / `memset`）→ `W`，不加 `A`；
+  其余一律 `A`（用户函数 `f(&x)`、`pthread_*_init(&m, &attr)` 的 `attr` 等）。
+- **指针变量自己就是资源时，它记录的是经它发生的访问的 op**：纯写 `W`、纯读 `R`、读改写和同步操作 `R` + `W`；
+  读指针值本身不另外记一条 `R`。它所指向的资源（具名变量、堆根、同步对象）同时记一条 `indirect`，op 相同。
+  例：`*p = 8`（`p` 指向全局 `data`）→ `p: ["W"]`（direct）、`data: ["W"]`（indirect）；
+  `(*g1)++` → `g1: ["R", "W"]`（direct）。
+- 经**资源指针变量**调用同步接口：指针变量记 `R` + `W`（direct），它指向的同步对象也记 `R` + `W`（indirect）。
+  例：`mp` 是全局指针，`mp = &mutex1; pthread_mutex_lock(mp);` → `mp: ["R", "W"]`、`mutex1: ["R", "W"]`。
+  经局部别名或形参调用时，别名不是资源，只记目标（每个可能的目标各一条，`indirect`）。
+- **别名建立行**给被指向的资源记一条 `A`（`indirect`）：`dst = src;`、`T *dst = (T *) src;`、
+  线程函数里 `int *p = (int *) arg;`（`arg` 所指的资源记 `A`）。`src` 自己是资源指针时，它记 `R` + `A`（`direct`）。
+  例：`mp1 = mp;` → `mp: ["R", "A"]`、`mutex1: ["A"]`；`q = p;`（`p`、`q` 都指向 `data`）→ `p: ["R", "A"]`、`q: ["W"]`、`data: ["A"]`；
+  `z = y;`（`y` 是堆根，`z` 是局部别名）→ `y: ["R", "A"]`。
+- 链式赋值 `a = b = e;`：排在中间的 `b` 记 `R` + `W`（被写，值又被传下去），`a` 记 `W`。
+- 函数指针变量作为资源：`fp()` 记 `R`，`fp = f` 记 `W`，`g = fp` 记 `R`；函数名本身不是资源。
+- 把指针按值交给 `pthread_create` 作为线程参数（`pthread_create(.., thread, p)`）：这是 `p` 所指资源的地址
+  交给新线程的时刻，对 `p` 记 `R` 和 `A`（与别名建立行同一条规则）。
 - 同步对象也包括内核风格的接口：`mutex_lock(&m)`、`spin_lock(&s)`、`atomic_inc(&a)`、`wait_for_completion(&c)`
   等对同步对象记 `R` + `W`。
 - 会写入内存的库函数按效果记：`scanf("%d", &x)`、`fscanf`、`sscanf` 对后面的指针参数记 `W`。
@@ -161,7 +194,8 @@ void f(void) { a.b = 1; a.in.c = 2; }         // 第 4、5 行
   调用行上不记 use。
 - 把指向资源的指针**按值**传给函数（`f(p)`，其中 `p` 是别名、指针字段或指针参数）：调用行本身不是对该资源的访问，
   不记 use；资源经被调函数的指针参数发生的访问记在被调函数里各自的行上。只有 `p` 自己就是资源的根时，
-  调用行才记它的一条 `R`。会读取所指内存的库函数除外：`free(p)`、`strlen(p)`、`strcmp(p, ..)` 在调用行记 `R`。
+  调用行才记它的一条 `R`。会读取所指内存的库函数除外：`free(p)`、`strlen(p)`、`strcmp(p, ..)` 在调用行记 `R`；
+  同步接口见上面的规则。
 - 原子操作内建函数（`__sync_fetch_and_add(&x, 1)`、`__atomic_load_n(&x, ..)`、`__atomic_store_n(&x, ..)`）按效果记：
   读改写是 `R` + `W`，只读是 `R`，只写是 `W`。
 - 只做指针运算、没有解引用的代码不算访问（例如 `container_of` 根据 `dev` 算出 `&data`）；
