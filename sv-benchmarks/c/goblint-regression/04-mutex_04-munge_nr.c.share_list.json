@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T11:52:47+08:00",
+  "confirmed": ["A:mutex@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_04-munge_nr.c:21", "A:mutex@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_04-munge_nr.c:29"],
   "share_list": [
     {
       "key": "myglobal",
