@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T12:00:49+08:00",
+  "confirmed": ["A:mutex1@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_09-ptrmunge_rc.c:23", "A:mutex2@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_09-ptrmunge_rc.c:30", "A:myglobal1@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_09-ptrmunge_rc.c:23", "A:myglobal1@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_09-ptrmunge_rc.c:30"],
   "share_list": [
     {
       "key": "myglobal1",
