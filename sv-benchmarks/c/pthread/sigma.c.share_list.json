@@ -22,7 +22,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread/sigma.c:25",
       "impl": "DRPBench/sv-benchmarks/c/pthread/sigma.c:25",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread/sigma.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/sigma.c:31", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/sigma.c:42", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/sigma.c:45", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/sigma.c:57", "op": ["R"], "type": "direct", "level": 1}
