@@ -16,6 +16,7 @@ import mimetypes
 import os
 import sys
 import threading
+import time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -116,6 +117,7 @@ class App:
                     continue
                 _, warnings, _ = validate.check_file(json_abs, self.gt)
                 self._warn_cache[unit["json"]] = (mtime, len(warnings))
+                time.sleep(0.01)  # let request threads run: this is background work
             self._warn_stop.wait(5.0)
 
     def unit_summary(self, unit: dict) -> dict:
