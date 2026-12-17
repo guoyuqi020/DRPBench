@@ -311,7 +311,7 @@ class App:
         json_abs = os.path.join(units.REPO_ROOT, json_rel)
         _, warnings, _ = validate.check_file(json_abs, self.gt)
         todo = self.todo_items(data, self.notes_for(members), warnings, self.flags_for(members))
-        self.reviews.refresh()
+        self.reviews.refresh(max_age=0)  # the file just changed on disk: do not echo a verdict from before the write
         return 200, {"ok": True, "unit": json_rel, "data": data, "job": job, "todo": todo,
                      "review_state": self.reviews.of(json_rel, data, members)}
 

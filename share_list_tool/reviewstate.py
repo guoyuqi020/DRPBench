@@ -53,16 +53,29 @@ def _key_of(line: str) -> str | None:
     return None
 
 
-def classify_change(old, new, changed_lines=None) -> str:
-    """``'review'`` when a change records a review, ``'confirmation'`` when it only records
-    confirmations, ``'annotation'`` when it changes share_list, ``'none'`` when there is no change."""
-    if (old or {}).get("share_list") != (new or {}).get("share_list"):
-        return "annotation"
-    review_changed = any((old or {}).get(k[1:-1]) != (new or {}).get(k[1:-1]) for k in REVIEW_KEYS)
-    confirm_changed = (old or {}).get("confirmed") != (new or {}).get("confirmed")
-    if review_changed:
+def change_kinds(old, new) -> set:
+    """What a change does: any of ``'annotation'`` (share_list), ``'review'`` (review flags),
+    ``'confirmation'`` (confirmed list)."""
+    old, new = old or {}, new or {}
+    kinds = set()
+    if old.get("share_list") != new.get("share_list"):
+        kinds.add("annotation")
+    if any(old.get(k[1:-1]) != new.get(k[1:-1]) for k in REVIEW_KEYS):
+        kinds.add("review")
+    if old.get("confirmed") != new.get("confirmed"):
+        kinds.add("confirmation")
+    return kinds
+
+
+def classify_change(old, new) -> str:
+    """One word for a change: ``'review'`` when it records a review (even if it also changes the
+    annotations, as "save and mark reviewed" does), ``'annotation'``, ``'confirmation'``, or ``'none'``."""
+    kinds = change_kinds(old, new)
+    if "review" in kinds:
         return "review"
-    return "confirmation" if confirm_changed else "none"
+    if "annotation" in kinds:
+        return "annotation"
+    return "confirmation" if "confirmation" in kinds else "none"
 
 
 class ReviewState:
@@ -192,11 +205,14 @@ class ReviewState:
         """Review state of a unit: the file's, and for a directory unit each member's."""
         self.refresh()
         flag = bool(data.get("reviewed"))
-        dirty_kind = "none"
-        if json_rel in self._dirty:
-            dirty_kind = classify_change(self._head_version(json_rel), data)
+        dirty = json_rel in self._dirty
+        kinds = change_kinds(self._head_version(json_rel), data) if dirty else set()
         last = self._files.get(json_rel) or {}
-        kind = dirty_kind if dirty_kind != "none" else last.get("kind", "none")
+        if dirty and kinds:
+            # uncommitted edits: "save and mark reviewed" records the review together with the edits
+            kind = "review" if "review" in kinds else "annotation" if "annotation" in kinds else "confirmation"
+        else:
+            kind = last.get("kind", "none")
         stale = flag and kind in ("annotation", "none", "unknown")
         out = {
             "reviewed": flag and not stale,
