@@ -1,6 +1,6 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T17:54:21+08:00",
   "share_list": [
     {
       "key": "v",
@@ -9,7 +9,7 @@
       "impl": "DRPBench/sv-benchmarks/c/pthread/bigshot_s2.c:19",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_s2.c:23", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_s2.c:29", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_s2.c:29", "op": ["R", "W", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread/bigshot_s2.c:44", "op": ["R"], "type": "direct", "level": 1}
       ]
     }
