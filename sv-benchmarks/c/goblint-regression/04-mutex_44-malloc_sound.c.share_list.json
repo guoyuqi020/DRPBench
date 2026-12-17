@@ -45,8 +45,8 @@
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:18", "op": ["R", "W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:29", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:30", "op": ["R", "W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:32", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:34", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:32", "op": ["R", "A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:34", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:39", "op": ["R", "W"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:41", "op": ["R", "W"], "type": "indirect", "level": 1}
       ]
