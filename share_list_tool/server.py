@@ -425,12 +425,17 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(argv: list[str] | None = None) -> int:
+    global WEB_DIR
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--dry-run", action="store_true", help="validate and write files, but do not commit or push")
     ap.add_argument("--allow-any-branch", action="store_true", help="do not refuse to start on another branch")
+    ap.add_argument("--web", default=WEB_DIR,
+                    help="directory with the front end (index.html, app.js, style.css); a staged copy can be tried "
+                         "without touching the live one, e.g. share_list_tool/web_next")
     args = ap.parse_args(argv)
+    WEB_DIR = os.path.abspath(args.web)
     app = App(dry_run=args.dry_run)
     branch = app.publisher.current_branch()
     if branch != BRANCH and not (args.dry_run or args.allow_any_branch):
