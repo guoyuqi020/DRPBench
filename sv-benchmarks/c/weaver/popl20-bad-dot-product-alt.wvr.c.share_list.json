@@ -42,7 +42,7 @@
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-dot-product-alt.wvr.c:64", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-dot-product-alt.wvr.c:75", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-dot-product-alt.wvr.c:94", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-dot-product-alt.wvr.c:96", "op": ["R", "W"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/weaver/popl20-bad-dot-product-alt.wvr.c:96", "op": ["W"], "type": "direct", "level": 1}
       ]
     },
     {
