@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T14:32:07+08:00",
+  "confirmed": ["A:mutex1@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:33", "A:mutex2@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:34", "A:mutexattr@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:28", "A:mutexattr@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:29", "N:0ab44b3c58bd"],
   "share_list": [
     {
       "key": "myglobal",
@@ -20,8 +21,8 @@
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:26", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:27", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:28", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:29", "op": ["R"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:28", "op": ["A"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_23-sound_unlock.c:29", "op": ["A"], "type": "direct", "level": 1}
       ]
     },
     {
