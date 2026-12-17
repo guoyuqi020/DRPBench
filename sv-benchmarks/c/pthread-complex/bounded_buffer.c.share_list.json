@@ -212,6 +212,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:354",
       "impl": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:354",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:295", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:306", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:363", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:364", "op": ["W"], "type": "direct", "level": 1},
@@ -225,6 +226,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:355",
       "impl": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:355",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:325", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:335", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:370", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-complex/bounded_buffer.c:371", "op": ["W"], "type": "direct", "level": 1},
