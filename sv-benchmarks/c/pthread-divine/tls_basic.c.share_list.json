@@ -8,6 +8,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-divine/tls_basic.c:28",
       "impl": "DRPBench/sv-benchmarks/c/pthread-divine/tls_basic.c:28",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_basic.c:14", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_basic.c:15", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_basic.c:18", "op": ["R"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-divine/tls_basic.c:21", "op": ["R"], "type": "indirect", "level": 1},
