@@ -8,7 +8,7 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-inc.c:19",
       "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-inc.c:19",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-inc.c:31", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-inc.c:31", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-inc.c:40", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-index-inc.c:53", "op": ["R"], "type": "direct", "level": 1}
       ]
