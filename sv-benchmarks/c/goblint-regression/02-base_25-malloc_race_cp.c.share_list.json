@@ -8,7 +8,7 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:12",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:12",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:19", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:19", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:29", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:36", "op": ["R"], "type": "direct", "level": 1}
       ]
@@ -19,9 +19,9 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:13",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:13",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:20", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:20", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:30", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:31", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:31", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/02-base_25-malloc_race_cp.c:38", "op": ["R"], "type": "indirect", "level": 1}
       ]
     },
