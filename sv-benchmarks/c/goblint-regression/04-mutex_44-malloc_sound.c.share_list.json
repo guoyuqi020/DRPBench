@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T14:50:16+08:00",
+  "confirmed": ["N:23672483ae69"],
   "share_list": [
     {
       "key": "glob",
@@ -19,8 +20,8 @@
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:12",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:32", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:39", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:41", "op": ["R"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:39", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:41", "op": ["R", "W"], "type": "direct", "level": 1}
       ]
     },
     {
@@ -29,8 +30,8 @@
       "decl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:12",
       "impl": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:12",
       "use": [
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:16", "op": ["R"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:18", "op": ["R"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:16", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:18", "op": ["R", "W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:34", "op": ["W"], "type": "direct", "level": 1}
       ]
     },
