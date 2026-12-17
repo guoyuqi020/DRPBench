@@ -1,6 +1,6 @@
 """Validate, normalise and commit the share_list files of one analysis group, one commit per batch.
 
-    python3 share_list_tool/commit_batches.py <group> [--push]     # batch list: share_list_tool/work/batches/<group>.json
+    python3 share_list_tool/commit_batches.py <group> [--push] [--note "..."]   # batch list: share_list_tool/work/batches/<group>.json
 
 A batch is a list of source paths, or for the LDV directory unit an object
 ``{"main": ..., "members": [...]}``.  Batches whose files fail validation are
@@ -16,8 +16,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import units
 
 ROOT = units.REPO_ROOT
-group = sys.argv[1]
+positional = [a for a in sys.argv[1:] if not a.startswith('--') and a != '--push']
+group = positional[0]
 batches = json.load(open(f'{ROOT}/share_list_tool/work/batches/{group}.json'))
+# text appended to the commit body, e.g. which pass produced the changes
+extra = ''
+argv = sys.argv[1:]
+if '--note' in argv:
+    extra = '\n\n' + argv[argv.index('--note') + 1]
 
 def run(*args, check=True):
     r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
@@ -59,7 +65,7 @@ for i, item in enumerate(batches, 1):
         skipped += 1; continue
     suites = sorted({j.split('sv-benchmarks/c/')[1].split('/')[0] for j in jsons})
     run('git', 'add', '--', *jsons)
-    msg = f"share_list: {', '.join(suites)} ({len(jsons)} programs)\n\nDrafts checked and corrected against the source by an analysis agent."
+    msg = (f"share_list: {', '.join(suites)} ({len(jsons)} programs)\n\nDrafts checked and corrected against the source by an analysis agent." + extra)
     run('git', 'commit', '-q', '-m', msg, '--', *jsons)
     ok += 1
 print(f'{group}: committed {ok} batches, {skipped} without changes, {bad} with validation errors')
