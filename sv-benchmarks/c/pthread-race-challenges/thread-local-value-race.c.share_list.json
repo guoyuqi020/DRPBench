@@ -20,7 +20,7 @@
       "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-value-race.c:28",
       "use": [
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-value-race.c:33", "op": ["W"], "type": "direct", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-value-race.c:37", "op": ["R"], "type": "direct", "level": 1}
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/thread-local-value-race.c:37", "op": ["W"], "type": "direct", "level": 1}
       ]
     },
     {
