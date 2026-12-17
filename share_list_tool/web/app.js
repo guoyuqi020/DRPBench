@@ -20,7 +20,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const clone = obj => structuredClone(obj);
 const ROW_H = 22;
 const PATH_PREFIX = 'DRPBench/';
-const TOP_KEYS = ['reviewed', 'reviewed_at', 'share_list', 'reviewed_members'];
+const TOP_KEYS = ['reviewed', 'reviewed_at', 'share_list', 'reviewed_members', 'confirmed'];
 const RESOURCE_KEYS = ['key', 'type', 'decl', 'impl', 'use'];
 const USE_KEYS = ['line', 'op', 'type', 'level'];
 const STORAGE_TYPES = ['global', 'static', 'escape_local'];
@@ -112,10 +112,11 @@ const state = {
   data: null,            // 编辑中的 JSON 对象
   loadedShareList: null, // 打开/上次保存成功时的 share_list（冲突检测）
   savedShareList: null,  // 上次保存成功时的 share_list（计算 dirty）
+  savedConfirmed: null, // 上次保存成功时的 confirmed（null = 文件里没有这个键）
   source: new Map(),     // 成员路径 → {lines, plain, nlines}
   list: { filter: 'all', search: '', collapsed: new Set(), suite: null,
           nextIncludeMissing: false, autoAdvance: true },
-  view: { mode: 'code', focusKey: null, levelMax: 0, activeLine: null, scrollTop: 0, scrollLeft: 0,
+  view: { mode: 'code', focusKey: null, levelMax: 0, activeLine: null, scrollTop: 0, scrollLeft: 0, showConfirmed: false,
           collapsedRoots: new Set(), rightTab: 'resources', dirScroll: {} },
   popup: null,           // §4.6
   cardEdit: null,        // {resIdx, draft} 卡片编辑态
@@ -180,6 +181,43 @@ const normalizeOps = ops => OPS.filter(o => ops.includes(o));
 function codeOnly(line) {
   return String(line).replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'/g, '""');
 }
+/* 同步 SHA-1（UTF-8 文本 → 40 位十六进制）。待确认条目的 id 用它的前 12 位（= schema.todo_id） */
+function sha1hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const l = bytes.length;
+  const words = new Uint32Array((((l + 8) >> 6) + 1) * 16);
+  for (let i = 0; i < l; i++) words[i >> 2] |= bytes[i] << (24 - (i % 4) * 8);
+  words[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+  words[words.length - 1] = (l * 8) >>> 0;
+  let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0;
+  const w = new Uint32Array(80);
+  const rotl = (x, n) => (x << n) | (x >>> (32 - n));
+  for (let b = 0; b < words.length; b += 16) {
+    for (let i = 0; i < 16; i++) w[i] = words[b + i];
+    for (let i = 16; i < 80; i++) w[i] = rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+    let a = h0, c = h1, d = h2, e = h3, f = h4;
+    for (let i = 0; i < 80; i++) {
+      const k = i < 20 ? 0x5a827999 : i < 40 ? 0x6ed9eba1 : i < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+      const t = (rotl(a, 5) + (i < 20 ? ((c & d) | (~c & e)) : i < 40 ? (c ^ d ^ e) : i < 60 ? ((c & d) | (c & e) | (d & e)) : (c ^ d ^ e)) + f + k + w[i]) | 0;
+      f = e; e = d; d = rotl(c, 30); c = a; a = t;
+    }
+    h0 = (h0 + a) | 0; h1 = (h1 + c) | 0; h2 = (h2 + d) | 0; h3 = (h3 + e) | 0; h4 = (h4 + f) | 0;
+  }
+  return [h0, h1, h2, h3, h4].map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const todoId = (kind, text) => kind + ':' + sha1hex(text).slice(0, 12);
+/* 已确认条目（存放在单元 JSON 的 confirmed 列表里） */
+const confirmedList = () => (state.data && Array.isArray(state.data.confirmed)) ? state.data.confirmed : [];
+const confirmedSet = () => new Set(confirmedList());
+/* Python 的字符串排序按码点；id 都是 ASCII，但保持一致 */
+const codepointSort = (a, b) => { const A = Array.from(a), B = Array.from(b); for (let i = 0; i < Math.min(A.length, B.length); i++) if (A[i] !== B[i]) return A[i] < B[i] ? -1 : 1; return A.length - B.length; };
+const isSortedUnique = arr => { for (let i = 1; i < arr.length; i++) if (!(codepointSort(arr[i - 1], arr[i]) < 0)) return false; return true; };
+const normConfirmed = x => (Array.isArray(x) && x.length ? JSON.stringify(x) : '');   // 缺键与 [] 视为相同
+/* 写入 confirmed：去重、按码点排序。文件原本没有这个键且结果为空时不加键 */
+function setConfirmed(list) {
+  const s = Array.from(new Set(list.filter(x => typeof x === 'string'))).sort(codepointSort);
+  if (s.length || 'confirmed' in state.data) state.data.confirmed = s;
+}
 
 /* ======================================================================
    4. 客户端校验镜像（§9）与 canonical 文本
@@ -207,6 +245,11 @@ function validateData(data, ctx) {
   if (typeof data.reviewed !== 'boolean') errors.push('reviewed 必须是 true 或 false');
   const ra = data.reviewed_at ?? null;
   if (ra !== null && !(typeof ra === 'string' && TIME_RE.test(ra))) errors.push('reviewed_at 必须为 null 或 ISO 8601 时间');
+  const conf = data.confirmed ?? null;
+  if (conf != null) {
+    if (!Array.isArray(conf) || !conf.every(c => typeof c === 'string')) errors.push('confirmed 必须是字符串列表');
+    else if (new Set(conf).size !== conf.length || !isSortedUnique(conf)) errors.push('confirmed 必须去重并排序');
+  }
   const rm = data.reviewed_members ?? null;
   if (rm !== null) {
     if (typeof rm !== 'object' || Array.isArray(rm)) errors.push('reviewed_members 必须是对象');
@@ -300,6 +343,7 @@ function canonicalText(data) {
     const rm = data.reviewed_members || {};
     head.push('  "reviewed_members": {' + Object.keys(rm).sort().map(k => `${s(k)}: ${s(rm[k])}`).join(', ') + '}');
   }
+  if ('confirmed' in data) head.push('  "confirmed": [' + (data.confirmed || []).map(s).join(', ') + ']');
   out += head.join(',\n');
   const list = data.share_list || [];
   if (!list.length) return out + ',\n  "share_list": []\n}';
@@ -395,10 +439,14 @@ function renameKey(resIdx, newKey) {
   }
   for (const i of group) for (const u of list[i].use) u.level = keyLevel(list[i].key);
 }
-/* 撤销栈（§6.4） */
-function snapshot() { return clone(state.data.share_list); }
+/* 撤销栈（§6.4）：快照包含 share_list 和 confirmed（确认/撤销确认也是一个撤销步骤；confirmed 为 null 表示文件里没有这个键） */
+function snapshot() { return { list: clone(state.data.share_list), confirmed: 'confirmed' in state.data ? clone(state.data.confirmed) : null }; }
+function applySnapshot(snap) {
+  state.data.share_list = clone(snap.list);
+  if (snap.confirmed == null) delete state.data.confirmed; else state.data.confirmed = clone(snap.confirmed);
+}
 function pushUndo(label, before) {
-  state.undo.push({ label, before, after: clone(state.data.share_list) });
+  state.undo.push({ label, before, after: snapshot() });
   if (state.undo.length > 100) state.undo.shift();
   state.redo = [];
   state.serverErrors = [];   // 数据已改动，重新以客户端校验为准
@@ -407,14 +455,14 @@ function undo() {
   const step = state.undo.pop();
   if (!step) return;
   state.redo.push(step);
-  state.data.share_list = step.before;
+  applySnapshot(step.before);
   afterEdit('undo');
 }
 function redo() {
   const step = state.redo.pop();
   if (!step) return;
   state.undo.push(step);
-  state.data.share_list = step.after;
+  applySnapshot(step.after);
   afterEdit('redo');
 }
 /* 任何 share_list 变化之后：关闭弹层（含 DOM）、重建索引并重绘 */
@@ -439,7 +487,8 @@ function sameShareList(a, b) {
 }
 function rebuild() {
   state.index = buildIndex();
-  state.save.dirty = !sameShareList(state.data.share_list, state.savedShareList);
+  /* dirty：share_list 不同，或 confirmed 与上次保存时不同（缺键与 [] 视为相同） */
+  state.save.dirty = !sameShareList(state.data.share_list, state.savedShareList) || normConfirmed(state.data.confirmed) !== normConfirmed(state.savedConfirmed);
   /* 焦点资源已被删除/改名时取消选中，避免整页变淡 */
   const fk = state.view.focusKey;
   if (fk != null && !state.index.keyToIdx.has(fk)) state.view.focusKey = null;
@@ -584,7 +633,7 @@ function buildIndex() {
     }
   }
   idx.toConfirm.notes = unit.notes || [];
-  /* 客户端校验镜像 + 与服务端警告合并 */
+  /* 客户端校验镜像 + 待确认清单（含确认状态） */
   const ctx = validationCtx();
   const v = validateData(state.data, ctx);
   /* 服务端错误（打开时的 /api/unit 或 PUT 被拒绝）与客户端错误一起阻止保存；
@@ -593,9 +642,62 @@ function buildIndex() {
   idx.serverErrors = serverErrs.length && serverErrs.length !== v.errors.length ? serverErrs : [];
   idx.clientErrors = [...v.errors, ...idx.serverErrors];
   idx.clientWarnings = v.warnings;
-  idx.toConfirm.errors = idx.clientErrors;
-  idx.toConfirm.warnings = mergeWarnings(unit.warnings || [], v.warnings, statusWarnings(races, idx.raceStatus));
+  idx.toConfirm = buildTodo(idx, unit, v, statusWarnings(races, idx.raceStatus), serverErrs);
   return idx;
+}
+/* 解析校验警告文本，用来配对"同一件事"的客户端版本（中文）与服务端版本（英文） */
+function parseClientWarning(text) {
+  let m;
+  if ((m = text.match(/^(\S+?)：第 (\d+) 行标为/))) return { key: m[1], line: +m[2] };
+  if ((m = text.match(/^race GT 未覆盖：(.+?)（([AB]) 侧）第 ([\d, ]+) 行/))) return { race: m[1], side: m[2], lines: m[3].split(/,\s*/).map(Number).sort() };
+  return null;
+}
+function parseServerWarning(text) {
+  let m;
+  if ((m = text.match(/^(\S+): line (\S+?):(\d+) is marked/))) return { key: m[1], file: m[2], line: +m[3] };
+  if ((m = text.match(/^race GT not covered: (.+) \(([AB])\) at any of (\S+):\[(.*?)\]/))) return { race: m[1], side: m[2], file: m[3], lines: m[4].split(/,\s*/).map(Number).sort() };
+  return null;
+}
+function sameWarning(pc, ps) {
+  if (!pc || !ps) return false;
+  if (pc.key) return pc.key === ps.key && pc.line === ps.line && (!ps.file || (state.unit.members.find(p => basename(p) === ps.file) || state.member) === state.member);
+  if (pc.race) return pc.race === ps.race && pc.side === ps.side && JSON.stringify(pc.lines) === JSON.stringify(ps.lines);
+  return false;
+}
+/* 待确认清单（§4.8）：四个分组 + 错误，每项带稳定 id 与确认状态。
+   - A 类使用点从当前数据算（id = A:<key>@<line>），新加的 A 使用点立即算待确认；
+   - 分析备注 / 预分析 flags / 服务端校验警告来自 unit.todo（带 id）；旧服务端没有 todo 时退回旧数据、不提供确认；
+   - 客户端镜像的校验警告与 race 未覆盖：id = W: + 文本 SHA-1 前 12 位（= schema.todo_id），
+     与服务端关于同一资源同一行的警告互为"孪生"：确认一个同时确认另一个，否则列表角标（按服务端计数）不会消失。 */
+function buildTodo(idx, unit, v, raceWarnings, serverErrs) {
+  const conf = confirmedSet();
+  const raw = idx.toConfirm;
+  const t = { supported: !!unit.todo, errors: [], aUses: [], notes: [], warnings: [], serverWarnings: [], flags: [], pending: 0, byGroup: {}, anyConfirmed: false };
+  t.errors = [...v.errors.filter(e => !serverErrs.includes(e)).map(text => ({ text })), ...serverErrs.map(text => ({ text, server: true }))];
+  t.aUses = raw.aUses.map(a => {
+    const id = 'A:' + idx.key[a.resIdx] + '@' + locOf(a.loc.path, a.loc.line);
+    return { ...a, id, confirmed: conf.has(id) };
+  });
+  const srcNotes = unit.todo ? (unit.todo.notes || []) : (raw.notes || []).map(n => ({ ...n, id: null }));
+  t.notes = srcNotes.map(n => ({ ...n, id: n.id ?? null, confirmed: !!(n.id && conf.has(n.id)) }));
+  const srcFlags = unit.todo ? (unit.todo.flags || []) : raw.flags.map(f => ({ id: null, file: f.member, line: f.line, kind: f.kind, detail: f.detail }));
+  t.flags = srcFlags.map(f => ({ ...f, id: f.id ?? null, confirmed: !!(f.id && conf.has(f.id)) }));
+  const clientItems = [...v.warnings, ...raceWarnings.map(w => w.text)].map(text => ({ id: todoId('W', text), text, client: true, twins: [], hidden: false }));
+  const serverSrc = unit.todo ? (unit.todo.warnings || []).map(w => ({ id: w.id ?? null, text: w.text })) : (unit.warnings || []).map(text => ({ id: null, text }));
+  const serverItems = serverSrc.map(w => ({ ...w, client: false, twins: [], hidden: false }));
+  for (const s of serverItems) {
+    if (s.id == null) continue;
+    const ps = parseServerWarning(s.text);
+    const c = clientItems.find(ci => sameWarning(parseClientWarning(ci.text), ps));
+    if (c) { c.twins.push(s.id); s.twins.push(c.id); s.hidden = true; }   // 服务端版本由客户端版本代表显示
+  }
+  const mark = it => ({ ...it, confirmed: it.id != null && (conf.has(it.id) || it.twins.some(x => conf.has(x))) });
+  t.warnings = [...clientItems, ...serverItems.filter(s => !s.hidden)].map(mark);
+  t.serverWarnings = serverItems.map(mark);
+  t.byGroup = { errors: t.errors.length, a: t.aUses.filter(x => !x.confirmed).length, notes: t.notes.filter(x => !x.confirmed).length, warnings: t.warnings.filter(x => !x.confirmed).length, flags: t.flags.filter(x => !x.confirmed).length };
+  t.pending = Object.values(t.byGroup).reduce((a, b) => a + b, 0);
+  t.anyConfirmed = [...t.aUses, ...t.notes, ...t.warnings, ...t.serverWarnings, ...t.flags].some(x => x.confirmed);
+  return t;
 }
 /* 校验上下文：行数用 /api/unit 的 nlines（未加载源码的成员也能查行范围），源码文本只对已加载的成员 */
 function validationCtx() {
@@ -618,25 +720,6 @@ function statusWarnings(races, status) {
   });
   return out;
 }
-/* 合并：客户端能算的（已加载成员的直接/间接、race 覆盖）用客户端版本；其余服务端警告保留。
-   服务端的 race 警告只在客户端对同一条 race（文件、变量、侧）已给出结论时才丢弃 */
-function mergeWarnings(server, client, raceWarnings) {
-  const out = [...client, ...raceWarnings.map(w => w.text)];
-  const loaded = state.source;
-  for (const w of server) {
-    let m;
-    if ((m = w.match(/^race GT not covered: (.+) \(([AB])\) at any of (\S+):\[/))) {
-      const file = (state.unit ? state.unit.members : []).find(p => basename(p) === m[3]);
-      if (raceWarnings.some(r => r.side === m[2] && r.race.shared_variable === m[1] && (!file || r.race.file === file))) continue;
-    } else if ((m = w.match(/^(\S+): line (\S+):(\d+) is marked (?:in)?direct/))) {
-      const path = (state.unit ? state.unit.members : []).find(p => basename(p) === m[2]);
-      if (path && loaded.has(path)) continue; // 客户端已重算
-    }
-    out.push(w);
-  }
-  return Array.from(new Set(out));
-}
-
 /* ======================================================================
    7. hints（§8）：行文本推断 op / type / decl，行内标识符
    ====================================================================== */
@@ -1097,7 +1180,8 @@ function unitWarnings(u) {
 function unitHasWarnings(u) {
   return unitWarnings(u) > 0 || u.uncertain > 0 || u.a_uses > 0 || u.races_covered < u.races;
 }
-function unitTodoCount(u) { return u.uncertain + u.a_uses + unitWarnings(u); }
+/* 列表行的待确认数：服务端给的 todo（不含已确认）；旧服务端没有 todo 时按三项之和 */
+function unitTodoCount(u) { return u.todo != null ? u.todo : u.uncertain + u.a_uses + unitWarnings(u); }
 function suitesOf() {
   const out = new Map();
   for (const u of state.units) { if (!out.has(u.suite)) out.set(u.suite, []); out.get(u.suite).push(u); }
@@ -1268,7 +1352,7 @@ function renderStatus() {
   const nUses = resList().reduce((a, r) => a + (r.use ? r.use.length : 0), 0);
   const nFields = idx.level.filter(l => l > 1).length;
   const races = state.unit.races.length, covered = idx.raceStatus.filter(s => s.covered).length;
-  const warns = idx.toConfirm.warnings.length;
+  const warns = idx.toConfirm.byGroup.warnings;
   $('#sbStats').textContent = `${idx.n} 个资源${nFields ? `（字段 ${nFields}）` : ''} · ${nUses} 处使用点 · race ${covered}/${races} 已覆盖 · 警告 ${warns}${idx.clientErrors.length ? ` · 错误 ${idx.clientErrors.length}` : ''}`;
   const job = state.job;
   $('#sbJob').textContent = job ? `最近提交任务 #${job.id}：${jobMessage(job)}` : '';
@@ -1358,7 +1442,7 @@ function renderBanners() {
 function renderTabs() {
   const idx = state.index;
   const races = state.unit.races.length;
-  const todo = idx.toConfirm.aUses.length + idx.toConfirm.notes.length + idx.toConfirm.warnings.length + idx.toConfirm.flags.length;
+  const todo = idx.toConfirm.pending - idx.clientErrors.length;   // 四个分组的待处理数（错误另算）
   const errs = idx.clientErrors.length;
   $('#cntRes').textContent = idx.n;
   $('#cntRace').textContent = races || '';
@@ -1373,7 +1457,7 @@ function renderTabs() {
 }
 function resWarnings(idx, resIdx) {
   const key = idx.key[resIdx];
-  return idx.toConfirm.warnings.filter(w => w.startsWith(key + '：') || w.startsWith(key + ': ') || w.startsWith(key + '（'));
+  return idx.toConfirm.warnings.filter(w => !w.confirmed && (w.text.startsWith(key + '：') || w.text.startsWith(key + ': ') || w.text.startsWith(key + '（')));
 }
 /* decl/impl 的显示：本成员显示行号（可点），其他成员显示短名（可点切换），单元外只显示路径 */
 function locLink(idx, resIdx, kind) {
@@ -1403,7 +1487,7 @@ function renderCards() {
     const res = resList()[r];
     const cls = ['card', 'res-' + idx.color[r], root != null ? 'field' : '', 'lv' + idx.level[r],
       fk === idx.key[r] ? 'sel' : '', fk != null && fk !== idx.key[r] ? 'dim' : '',
-      resWarnings(idx, r).length || idx.toConfirm.aUses.some(a => a.resIdx === r) || idx.toConfirm.notes.some(n => n.key === idx.key[r]) ? 'has-warning' : '',
+      resWarnings(idx, r).length || idx.toConfirm.aUses.some(a => a.resIdx === r && !a.confirmed) || idx.toConfirm.notes.some(n => n.key === idx.key[r] && !n.confirmed) ? 'has-warning' : '',
       state.cardEdit && state.cardEdit.resIdx === r ? 'editing' : '', state.cardEdit && state.cardEdit.resIdx === r && state.cardEdit.invalid ? 'invalid' : ''].join(' ');
     const kids = root == null ? (idx.children.get(r) || []) : [];
     const group = [...resourceGroup(r)];           // 删除时会一起移除的资源（本资源 + 其后代字段）
@@ -1473,51 +1557,119 @@ function renderRaces() {
   host.innerHTML = html + '</div>';
 }
 /* 4.8 待确认面板 */
+/* 待确认分组（§4.8）：错误置顶，然后四个可确认的分组。只列待处理项，除非打开了「显示已确认」 */
+const GROUP_TITLES = { a: 'A 类使用点', notes: '分析备注', warn: '校验警告', flags: '预分析 flags' };
 function todoGroups() {
   const idx = state.index;
+  const t = idx.toConfirm;
+  const showDone = state.view.showConfirmed;
+  const pick = items => showDone ? items : items.filter(x => !x.confirmed);
   const groups = [];
-  if (idx.clientErrors.length) groups.push({ id: 'errors', title: '错误（必须修复才能保存）', cls: 'err', icon: 'error', items: [...idx.clientErrors.filter(e => !idx.serverErrors.includes(e)).map(e => ({ kind: 'error', text: e })), ...idx.serverErrors.map(e => ({ kind: 'error', text: e, server: true }))] });
-  groups.push({ id: 'a', title: 'A 类使用点', cls: '', icon: 'dot', items: idx.toConfirm.aUses.map(a => ({ kind: 'a', resIdx: a.resIdx, loc: a.loc, op: a.op, type: a.type })) });
-  groups.push({ id: 'notes', title: '分析备注', cls: '', icon: 'info', items: idx.toConfirm.notes.map(n => ({ kind: 'note', note: n })) });
-  groups.push({ id: 'warn', title: '校验警告', cls: 'warn', icon: 'warn', items: idx.toConfirm.warnings.map(w => ({ kind: 'warning', text: w })) });
-  groups.push({ id: 'flags', title: '预分析 flags', cls: '', icon: 'flag', items: idx.toConfirm.flags.map(f => ({ kind: 'flag', flag: f })) });
+  if (idx.clientErrors.length) groups.push({ id: 'errors', title: '错误（必须修复才能保存）', cls: 'err', icon: 'error', items: t.errors.map(e => ({ kind: 'error', text: e.text, server: e.server })) });
+  groups.push({ id: 'a', title: GROUP_TITLES.a, cls: '', icon: 'dot', items: pick(t.aUses).map(a => ({ kind: 'a', item: a })) });
+  groups.push({ id: 'notes', title: GROUP_TITLES.notes, cls: '', icon: 'info', items: pick(t.notes).map(n => ({ kind: 'note', item: n })) });
+  groups.push({ id: 'warn', title: GROUP_TITLES.warn, cls: 'warn', icon: 'warn', items: pick(t.warnings).map(w => ({ kind: 'warning', item: w })) });
+  groups.push({ id: 'flags', title: GROUP_TITLES.flags, cls: '', icon: 'flag', items: pick(t.flags).map(f => ({ kind: 'flag', item: f })) });
   return groups;
 }
+/* 确认 / 撤销确认：改动 confirmed 列表，是一个普通的撤销步骤，不自动保存 */
+function confirmIds(ids, label) {
+  ids = ids.filter(Boolean);
+  if (!ids.length) return;
+  const before = snapshot();
+  setConfirmed([...confirmedList(), ...ids]);
+  pushUndo(label, before);
+  rebuild(); renderAll();
+}
+function unconfirmIds(ids, label) {
+  ids = ids.filter(Boolean);
+  if (!ids.length) return;
+  const before = snapshot();
+  const rm = new Set(ids);
+  setConfirmed(confirmedList().filter(id => !rm.has(id)));
+  pushUndo(label, before);
+  rebuild(); renderAll();
+}
+/* 一项连同它的孪生（客户端/服务端对同一件事的两种文案） */
+const idsWithTwins = it => [it.id, ...(it.twins || [])];
+/* 按 id 找待确认条目（含被客户端版本代表的服务端警告） */
+function findTodoItem(id) {
+  const t = state.index.toConfirm;
+  return [...t.aUses, ...t.notes, ...t.warnings, ...t.serverWarnings, ...t.flags].find(x => x.id === id) || null;
+}
+function pendingIdsOf(groupId) {
+  const t = state.index.toConfirm;
+  const src = groupId === 'a' ? t.aUses : groupId === 'notes' ? t.notes : groupId === 'warn' ? t.warnings : groupId === 'flags' ? t.flags : [...t.aUses, ...t.notes, ...t.warnings, ...t.flags];
+  const ids = new Set();
+  src.filter(x => !x.confirmed && x.id != null).forEach(x => idsWithTwins(x).forEach(id => ids.add(id)));
+  return [...ids];
+}
+/* 尚未保存的确认：confirmed 与上次保存时不同 */
+const unsavedConfirms = () => normConfirmed(state.data.confirmed) !== normConfirmed(state.savedConfirmed);
 function renderTodo() {
   const idx = state.index;
+  const t = idx.toConfirm;
   const host = $('#p-todo');
   const groups = todoGroups();
-  const total = groups.reduce((a, g) => a + g.items.length, 0);
-  if (!total) { host.innerHTML = '<div class="empty">没有待确认条目。</div>'; return; }
-  let html = '<div class="todo">';
+  const shown = groups.reduce((a, g) => a + g.items.length, 0);
+  const showDone = state.view.showConfirmed;
+  const doneCount = [...t.aUses, ...t.notes, ...t.warnings, ...t.flags].filter(x => x.confirmed).length;
+  const todoPending = t.pending - idx.clientErrors.length;
+  const unsaved = unsavedConfirms();
+  let head = `<div class="rp-head todo-head"><span class="t">待确认 <small>待处理 ${todoPending}${doneCount ? ` · 已确认 ${doneCount}` : ''}${idx.clientErrors.length ? ` · 错误 ${idx.clientErrors.length}` : ''}</small></span>`;
+  if (t.supported && todoPending) head += `<button class="btn sm primary" data-confirm-all="all" title="把所有待处理条目标记为已确认（需要保存才会写入文件）">全部确认</button>`;
+  if (unsaved) head += `<button class="btn sm" data-todo-save="1" title="保存（含已确认的条目）并提交 (Ctrl+S)">保存</button><button class="btn sm ok" data-todo-mark="1" title="保存并标记已审阅：服务端会把剩余待确认条目一并记为已确认 (Ctrl+M)">保存并标记已审阅</button>`;
+  if (t.supported && doneCount) head += `<button class="btn sm${showDone ? ' on' : ''}" data-toggle-confirmed="1" title="${showDone ? '隐藏已确认的条目' : '显示已确认的条目（可撤销确认）'}">${icon(showDone ? 'check' : 'circle', 'sm')}显示已确认</button>`;
+  head += '</div>';
+  if (!shown) {
+    host.innerHTML = head + (doneCount && !showDone ? '<div class="empty">没有待处理的条目。<br>已确认的条目可用「显示已确认」查看或撤销。</div>' : '<div class="empty">没有待确认条目。</div>');
+    return;
+  }
+  let html = head + '<div class="todo">';
   for (const g of groups) {
+    if (!g.items.length) continue;
     const closed = todoCollapsed.has(g.id);
-    html += `<div class="grp${closed ? ' closed' : ''}"><div class="gh" data-group="${g.id}">${icon('chev', 'sm chev')}${esc(g.title)} <span class="cnt${g.cls ? ' ' + g.cls : ''}${g.items.length ? '' : ' zero'}">${g.items.length}</span></div><div class="items">`;
+    const pending = g.id === 'errors' ? g.items.length : t.byGroup[g.id];
+    const done = g.id === 'errors' ? 0 : (g.id === 'a' ? t.aUses : g.id === 'notes' ? t.notes : g.id === 'warn' ? t.warnings : t.flags).filter(x => x.confirmed).length;
+    html += `<div class="grp${closed ? ' closed' : ''}"><div class="gh" data-group="${g.id}">${icon('chev', 'sm chev')}${esc(g.title)} <span class="cnt${g.cls ? ' ' + g.cls : ''}${pending ? '' : ' zero'}">${pending}</span>${done ? `<span class="cnt done">${done} 已确认</span>` : ''}${g.id !== 'errors' && pending && t.supported ? `<button class="gh-act" data-confirm-all="${g.id}" title="确认本组全部待处理条目">全部确认</button>` : ''}</div><div class="items">`;
     if (!g.items.length) html += '<div class="empty">无</div>';
-    for (const it of g.items) {
-      if (it.kind === 'error') html += `<div class="item e">${icon('error', 'sm')}<span class="txt">${esc(it.text)}${it.server ? '<span class="tag">服务端</span>' : ''}</span></div>`;
-      else if (it.kind === 'a') {
-        const stale = !resList()[it.resIdx] || !resList()[it.resIdx].use.some(u => u.line === locOf(it.loc.path, it.loc.line));
-        html += `<div class="item a${stale ? ' stale' : ''}" data-use-edit="${esc(locOf(it.loc.path, it.loc.line))}" data-res="${it.resIdx}">${icon('dot', 'sm')}<span class="txt"><b>A</b> ${esc(idx.key[it.resIdx] ?? '?')} 第 <span class="ln">${it.loc.line}</span> 行 · ${it.type} · 资源 ${idx.letter[it.resIdx] ?? '?'}${stale ? '<span class="tag">已失效</span>' : ''}</span></div>`;
-      } else if (it.kind === 'note') {
-        const n = it.note;
-        const stale = n.line != null && !(idx.keyToIdx.get(n.key) || []).some(ri => resList()[ri].use.some(u => { const l = parseLoc(u.line); return l && l.path === n.file && l.line === n.line; }));
-        html += `<div class="item${stale ? ' stale' : ' static'}" data-note="${esc(n.file + ':' + n.key + ':' + (n.line ?? ''))}">${icon('info', 'sm')}<span class="txt"><b>${esc(n.key)}</b>${n.line != null ? ` 第 <span class="ln">${n.line}</span> 行` : ''}：${esc(n.issue || '')}${stale ? '<span class="tag">已失效</span>' : ''}${isDirUnit() && n.file !== state.member ? ` <span class="tag">${esc(shorten(basename(n.file), 18))}</span>` : ''}</span></div>`;
-      } else if (it.kind === 'warning') {
-        /* 服务端英文格式 / 客户端中文格式 / race 未覆盖：能解析出行号的加跳转 */
-        let m, ref = null, key = null;
-        if ((m = it.text.match(/^(\S+?): line (\S+?):(\d+)\s+is\s+marked/))) { ref = ((state.unit.members.find(p => basename(p) === m[2])) || state.member) + ':' + m[3]; key = m[1]; }
-        else if ((m = it.text.match(/^(\S+?)：第 (\d+) 行标为/))) { ref = state.member + ':' + m[2]; key = m[1]; }
-        else if ((m = it.text.match(/^race GT 未覆盖：(.+?)（([AB]) 侧）第 (\d+) 行/))) { const race = state.unit.races.find(r => r.shared_variable === m[1] && r.file === state.member); ref = state.member + ':' + m[3]; key = race ? race.key : null; }
-        html += `<div class="item w${ref ? '' : ' static'}" ${ref ? `data-warn-ln="${esc(ref)}" data-warn-key="${esc(key || '')}"` : ''} title="${esc(it.text)}">${icon('warn', 'sm')}<span class="txt">${esc(translateWarning(it.text))}</span></div>`;
-      } else if (it.kind === 'flag') {
-        const f = it.flag;
-        html += `<div class="item" data-flag-ln="${esc(f.member)}:${f.line}" title="${esc(f.detail || '')}">${icon('flag', 'sm')}<span class="txt">${esc(FLAG_TEXT[f.kind] || f.kind)} · 第 <span class="ln">${f.line}</span> 行${isDirUnit() && f.member !== state.member ? ` · ${esc(shorten(basename(f.member), 18))}` : ''}${f.detail ? ' · ' + esc(shorten(f.detail.replace(/\s+/g, ' '), 90)) : ''}</span></div>`;
-      }
-    }
+    for (const it of g.items) html += todoItemHtml(idx, it, t);
     html += '</div></div>';
   }
   host.innerHTML = html + '</div>';
+}
+function todoItemHtml(idx, it, t) {
+  if (it.kind === 'error') return `<div class="item e">${icon('error', 'sm')}<span class="txt">${esc(it.text)}${it.server ? '<span class="tag">服务端</span>' : ''}</span></div>`;
+  const item = it.item;
+  const conf = item.confirmed;
+  const act = item.id != null && t.supported
+    ? (conf ? `<button class="item-act" data-unconfirm="${esc(item.id)}" title="撤销确认（重新变为待处理）">撤销确认</button>` : `<button class="item-act" data-confirm="${esc(item.id)}" title="标记为已确认（需要保存）">确认</button>`)
+    : '';
+  const cls = `item${conf ? ' confirmed' : ''}`;
+  if (it.kind === 'a') {
+    const a = item, loc = a.loc;
+    const stale = !resList()[a.resIdx] || !resList()[a.resIdx].use.some(u => u.line === locOf(loc.path, loc.line));
+    return `<div class="${cls} a${stale ? ' stale' : ''}" data-use-edit="${esc(locOf(loc.path, loc.line))}" data-res="${a.resIdx}">${icon('dot', 'sm')}<span class="txt"><b>A</b> ${esc(idx.key[a.resIdx] ?? '?')} 第 <span class="ln">${loc.line}</span> 行 · ${a.type} · 资源 ${idx.letter[a.resIdx] ?? '?'}${stale ? '<span class="tag">已失效</span>' : ''}${isDirUnit() && loc.path !== state.member ? ` <span class="tag">${esc(shorten(basename(loc.path), 18))}</span>` : ''}</span>${act}</div>`;
+  }
+  if (it.kind === 'note') {
+    const n = item;
+    const stale = n.line != null && !(idx.keyToIdx.get(n.key) || []).some(ri => resList()[ri].use.some(u => { const l = parseLoc(u.line); return l && l.path === n.file && l.line === n.line; }));
+    return `<div class="${cls}${stale ? ' stale' : ' static'}" data-note="${esc((n.file || '') + ':' + (n.key || '') + ':' + (n.line ?? ''))}">${icon('info', 'sm')}<span class="txt"><b>${esc(n.key || '')}</b>${n.line != null ? ` 第 <span class="ln">${n.line}</span> 行` : ''}：${esc(n.issue || '')}${stale ? '<span class="tag">已失效</span>' : ''}${isDirUnit() && n.file && n.file !== state.member ? ` <span class="tag">${esc(shorten(basename(n.file), 18))}</span>` : ''}</span>${act}</div>`;
+  }
+  if (it.kind === 'warning') {
+    /* 服务端英文格式 / 客户端中文格式 / race 未覆盖：能解析出行号的加跳转 */
+    const text = item.text;
+    let m, ref = null, key = null;
+    if ((m = text.match(/^(\S+?): line (\S+?):(\d+)\s+is\s+marked/))) { ref = ((state.unit.members.find(p => basename(p) === m[2])) || state.member) + ':' + m[3]; key = m[1]; }
+    else if ((m = text.match(/^(\S+?)：第 (\d+) 行标为/))) { ref = state.member + ':' + m[2]; key = m[1]; }
+    else if ((m = text.match(/^race GT 未覆盖：(.+?)（([AB]) 侧）第 (\d+) 行/))) { const race = state.unit.races.find(r => r.shared_variable === m[1] && r.file === state.member); ref = state.member + ':' + m[3]; key = race ? race.key : null; }
+    else if ((m = text.match(/^race GT not covered: (.+) \(([AB])\) at any of (\S+):\[(\d+)/))) { const race = state.unit.races.find(r => r.shared_variable === m[1] && basename(r.file) === m[3]); ref = (race ? race.file : state.member) + ':' + m[4]; key = race ? race.key : null; }
+    else if ((m = text.match(/^(\S+): (?:global|static) variable declared at (\S+?):(\d+) has no resource$/))) { ref = ((state.unit.members.find(p => basename(p) === m[2])) || state.member) + ':' + m[3]; key = m[1]; }
+    const tags = item.client ? '' : '<span class="tag">服务端</span>';
+    return `<div class="${cls} w${ref ? '' : ' static'}" ${ref ? `data-warn-ln="${esc(ref)}" data-warn-key="${esc(key || '')}"` : ''} title="${esc(text)}">${icon('warn', 'sm')}<span class="txt">${esc(translateWarning(text))}${tags}</span>${act}</div>`;
+  }
+  const f = item;
+  return `<div class="${cls}" data-flag-ln="${esc(f.file || state.member)}:${f.line}" title="${esc(f.detail || '')}">${icon('flag', 'sm')}<span class="txt">${esc(FLAG_TEXT[f.kind] || f.kind)} · 第 <span class="ln">${f.line}</span> 行${isDirUnit() && f.file && f.file !== state.member ? ` · ${esc(shorten(basename(f.file), 18))}` : ''}${f.detail ? ' · ' + esc(shorten(f.detail.replace(/\s+/g, ' '), 90)) : ''}</span>${act}</div>`;
 }
 /* 服务端英文警告 → 中文（与服务端文案结构对应） */
 function translateWarning(w) {
@@ -2030,10 +2182,12 @@ function applyJson() {
   if (!j.parse) { validateJsonText(); return false; }
   if (j.errors.length) return false;
   if (!Array.isArray(j.parse.share_list)) { toast('share_list 必须是数组', 'err'); return false; }
-  const changed = !sameShareList(j.parse.share_list, state.data.share_list);
+  const changed = !sameShareList(j.parse.share_list, state.data.share_list)
+    || ('confirmed' in j.parse) !== ('confirmed' in state.data) || normConfirmed(j.parse.confirmed) !== normConfirmed(state.data.confirmed);
   if (changed) {
     const before = snapshot();
     state.data.share_list = clone(j.parse.share_list);
+    if ('confirmed' in j.parse) state.data.confirmed = clone(j.parse.confirmed); else delete state.data.confirmed;   // 编辑器里删掉 confirmed 键 = 清空
     pushUndo('编辑 JSON', before);
   }
   state.json = null;
@@ -2076,10 +2230,12 @@ async function loadUnit(resp, opts = {}) {
     unit: resp.unit, members: resp.members || [], dir_unit: !!resp.dir_unit, exists: !!resp.exists,
     nlines: resp.nlines || {},
     races: resp.races || [], hints: resp.hints || {}, notes: resp.notes || [], errors: resp.errors || [], warnings: resp.warnings || [],
+    todo: resp.todo || null,   // 待确认清单（带 id 与确认状态）；旧服务端没有
   };
   state.data = clone(resp.data);
   state.loadedShareList = clone(resp.data.share_list);
   state.savedShareList = clone(resp.data.share_list);
+  state.savedConfirmed = 'confirmed' in resp.data ? clone(resp.data.confirmed) : null;
   state.undo = []; state.redo = [];
   state.popup = null; popupEl.hidden = true; popupEl.innerHTML = '';
   state.cardEdit = null; state.cardDelete = null;
@@ -2168,11 +2324,13 @@ async function save(mark = [], unmark = [], opts = {}) {
     state.save.phase = 'put';
     renderTopbar();
     const put = await API.put('/api/unit', { unit: state.unit.unit, data: state.data, mark_reviewed: mark, unmark_reviewed: unmark });
-    state.data = put.data;
+    state.data = put.data;                                   // 服务端已排序、去重；标记审阅时 confirmed 已含全部待确认项
     state.loadedShareList = clone(put.data.share_list);
     state.savedShareList = clone(put.data.share_list);
+    state.savedConfirmed = 'confirmed' in put.data ? clone(put.data.confirmed) : null;
     state.save.dirty = false; state.save.lastError = null; state.serverErrors = [];
     state.unit.exists = true;
+    if (put.todo) state.unit.todo = put.todo;                // 保存后重新计算的待确认清单：已确认项立即消失
     state.job = put.job;
     startJobPolling();
     if (state.view.mode === 'json') setMode('code');
@@ -2197,7 +2355,7 @@ async function save(mark = [], unmark = [], opts = {}) {
     renderTopbar();
   }
 }
-/* 保存后向服务端重新取校验结果（check_file 含客户端算不了的变量清单警告） */
+/* 保存后向服务端重新取校验结果（check_file 含客户端算不了的变量清单警告）和待确认清单 */
 async function refreshServerChecks() {
   const unit = state.unit && state.unit.unit;
   try {
@@ -2206,6 +2364,7 @@ async function refreshServerChecks() {
     state.unit.warnings = resp.warnings || [];
     state.unit.errors = resp.errors || [];
     state.unit.nlines = resp.nlines || state.unit.nlines;
+    if (resp.todo) state.unit.todo = resp.todo;
     if (!state.save.dirty && !state.save.saving) { state.serverErrors = resp.errors || []; rebuild(); renderAll(); }
   } catch (e) { /* 静默：下次打开时重算 */ }
 }
@@ -2215,9 +2374,14 @@ function updateUnitSummary() {
   const d = state.data;
   u.exists = true; u.reviewed = !!d.reviewed; u.reviewed_at = d.reviewed_at;
   u.reviewed_members = Object.keys(d.reviewed_members || {}).sort();
-  u.a_uses = resList().reduce((a, r) => a + r.use.filter(x => x.op.includes('A')).length, 0);
   u.races_covered = state.index.raceStatus.filter(s => s.covered).length;
   u.races = state.unit.races.length;
+  /* 列表角标只数尚未确认的条目（与服务端 /api/units 的口径一致） */
+  const c = state.unit.todo ? state.unit.todo.counts : null;
+  u.a_uses = c ? c.a_uses : resList().reduce((a, r) => a + r.use.filter(x => x.op.includes('A')).length, 0);
+  u.uncertain = c ? c.notes : u.uncertain;
+  if (c) u.warnings = c.warnings;
+  if (u.todo != null) u.todo = u.a_uses + u.uncertain + (u.warnings || 0);
 }
 /* §6.7 提交任务轮询 */
 function startJobPolling() {
@@ -2555,6 +2719,16 @@ function bindEvents() {
     if (cre) { const race = state.unit.races[+cre.dataset.raceCreate]; const line = race.A[0] || race.B[0]; openPopup({ line, key: race.key, why: 'race GT 引用的资源不存在' }); }
   });
   $('#p-todo').addEventListener('click', e => {
+    /* 确认 / 撤销确认 / 全部确认 / 显示已确认 / 保存（都只改内存，保存由用户触发） */
+    const cf = e.target.closest('[data-confirm]');
+    if (cf) { const it = findTodoItem(cf.dataset.confirm); confirmIds(idsWithTwins(it || { id: cf.dataset.confirm }), `确认待确认条目 ${cf.dataset.confirm}`); return; }
+    const uc = e.target.closest('[data-unconfirm]');
+    if (uc) { const it = findTodoItem(uc.dataset.unconfirm); unconfirmIds(idsWithTwins(it || { id: uc.dataset.unconfirm }), `撤销确认 ${uc.dataset.unconfirm}`); return; }
+    const ca = e.target.closest('[data-confirm-all]');
+    if (ca) { const ids = pendingIdsOf(ca.dataset.confirmAll); confirmIds(ids, ca.dataset.confirmAll === 'all' ? '全部确认' : `全部确认（${GROUP_TITLES[ca.dataset.confirmAll] || ''}）`); return; }
+    if (e.target.closest('[data-toggle-confirmed]')) { state.view.showConfirmed = !state.view.showConfirmed; renderTodo(); return; }
+    if (e.target.closest('[data-todo-save]')) { save(); return; }
+    if (e.target.closest('[data-todo-mark]')) { markReviewed(); return; }
     const gh = e.target.closest('[data-group]');
     if (gh) { const s = todoCollapsed; s.has(gh.dataset.group) ? s.delete(gh.dataset.group) : s.add(gh.dataset.group); renderTodo(); return; }
     const goLine = (ref, key) => {
@@ -2647,9 +2821,15 @@ async function boot() {
   if (hash.get('demo') === 'popup' && hash.get('line')) openPopup({ line: +hash.get('line'), selText: hash.get('sel') || '' });
   if (hash.get('demo') === 'select' && hash.get('line')) demoSelect(+hash.get('line'), +(hash.get('to') || hash.get('line')));
   if (hash.get('demo') === 'accept' && hash.get('line')) demoAccept(+hash.get('line'));
+  if (hash.get('demo') === 'confirm') {   // 测试钩子：在内存里确认第一条待处理条目（不保存）
+    const t = state.index.toConfirm;
+    const it = [...t.aUses, ...t.notes, ...t.warnings, ...t.flags].find(x => !x.confirmed && x.id != null);
+    if (it) confirmIds(idsWithTwins(it), '确认 ' + it.id);
+  }
+  if (hash.get('showconfirmed')) { state.view.showConfirmed = true; renderTodo(); }
   if (hash.get('focus') && state.index) { state.view.focusKey = hash.get('focus'); applyFocusClasses(); renderCards(); renderCodeHeader(); }
   if (hash.get('suite') && suitesOf().has(hash.get('suite'))) setSuiteScope(hash.get('suite'));   // 启动时限定「下一个未审阅」的套件范围
-  if (hash.get('debug') && !/DEBUG/.test(document.title)) document.title = 'DEBUG ' + JSON.stringify(state.popup ? { popup: [state.popup.lineFrom, state.popup.lineTo], cands: state.popup.candidates.map(c => c.kind + ':' + c.key) } : { popup: null });
+  if (hash.get('debug') && !/DEBUG/.test(document.title)) document.title = 'DEBUG ' + JSON.stringify({ dirty: state.save.dirty, pending: state.index ? state.index.toConfirm.pending : null, confirmed: state.data ? (state.data.confirmed || null) : null, popup: state.popup ? [state.popup.lineFrom, state.popup.lineTo] : null });
   setInterval(() => refreshUnits(true), 60000);
 }
 /* 测试钩子（#demo=select&line=A&to=B）：用真实布局在 A–B 行之间构造一个选区并派发 mouseup，

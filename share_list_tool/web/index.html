@@ -12,7 +12,9 @@
     #demo=popup&line=N               启动后在第 N 行打开提示弹层（需要 #path）
     #demo=select&line=A&to=B          启动后在 A–B 行构造真实选区并派发 mouseup，测试划选打开弹层（需要 #path）
     #demo=accept&line=N               启动后滚动、在第 N 行接受弹层（只改内存，不保存），把滚动位置写进 document.title
-    #debug                           把弹层状态写进 document.title（配合 --dump-dom 检查）
+    #demo=confirm                    启动后在内存里确认第一条待处理条目（不保存），用于截图/检查
+    #showconfirmed=1                 启动时打开待确认面板的「显示已确认」
+    #debug                           把弹层 / dirty / 待处理数写进 document.title（配合 --dump-dom 检查）
     #demo=json                       启动后切换到 JSON 模式
     #tab=resources|race|todo         启动时选中的右栏标签页
     #focus=<key>                     启动时选中该资源（强调显示）
