@@ -185,6 +185,8 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:729",
       "impl": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:729",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:598", "op": ["A"], "type": "indirect", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:617", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:742", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:748", "op": ["R"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-driver-races/char_generic_nvram_nvram_llseek_write_nvram.c:784", "op": ["W"], "type": "direct", "level": 1}
