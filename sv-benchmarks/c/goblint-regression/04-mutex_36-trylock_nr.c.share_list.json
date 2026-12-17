@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-17T14:40:47+08:00",
+  "confirmed": ["F:pointer_from_call@sv-benchmarks/c/goblint-regression/04-mutex_36-trylock_nr.c:74"],
   "share_list": [
     {
       "key": "mutex",
