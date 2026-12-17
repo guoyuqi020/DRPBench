@@ -8,8 +8,9 @@
       "decl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:29",
       "impl": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:29",
       "use": [
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:19", "op": ["A"], "type": "indirect", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:20", "op": ["R"], "type": "indirect", "level": 1},
-        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:33", "op": ["R", "W"], "type": "direct", "level": 1},
+        {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:33", "op": ["W"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:34", "op": ["R", "A"], "type": "direct", "level": 1},
         {"line": "DRPBench/sv-benchmarks/c/pthread-race-challenges/per-thread-array-init.c:43", "op": ["R"], "type": "direct", "level": 1}
       ]
