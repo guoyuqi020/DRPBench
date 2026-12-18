@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-18T09:47:38+08:00",
+  "confirmed": ["A:data.x@DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:26", "A:data.y@DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:27", "A:data@DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:26", "A:data@DRPBench/sv-benchmarks/c/goblint-regression/05-lval_ls_15-fldunknown_access.c:27"],
   "share_list": [
     {
       "key": "data.x",
