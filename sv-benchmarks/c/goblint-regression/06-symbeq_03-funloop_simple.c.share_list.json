@@ -1,6 +1,7 @@
 {
-  "reviewed": false,
-  "reviewed_at": null,
+  "reviewed": true,
+  "reviewed_at": "2026-12-18T10:00:05+08:00",
+  "confirmed": ["A:cache@DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_03-funloop_simple.c:25", "A:cache@DRPBench/sv-benchmarks/c/goblint-regression/06-symbeq_03-funloop_simple.c:37"],
   "share_list": [
     {
       "key": "cache.refs",
