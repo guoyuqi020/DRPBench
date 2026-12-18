@@ -1,7 +1,7 @@
 {
   "reviewed": true,
-  "reviewed_at": "2026-12-17T14:50:16+08:00",
-  "confirmed": ["N:23672483ae69"],
+  "reviewed_at": "2026-12-18T09:35:17+08:00",
+  "confirmed": ["A:a@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:32", "A:a@DRPBench/sv-benchmarks/c/goblint-regression/04-mutex_44-malloc_sound.c:34", "N:23672483ae69"],
   "share_list": [
     {
       "key": "glob",
